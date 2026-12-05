@@ -3,6 +3,7 @@ import { useAtomValue } from "jotai";
 import { translationAtom } from "@/atoms/translations-atom";
 import { Button } from "@/components/sharpen/controls";
 import { api } from "@/lib/api";
+import { toast } from "sonner";
 
 type CustomModelsFolderSelectProps = {
   customModelsPath: string;
@@ -36,6 +37,9 @@ export function CustomModelsFolderSelect({
 
           if (customModelPath !== null) {
             setCustomModelsPath(customModelPath);
+            toast(t("SETTINGS.CUSTOM_MODELS.LICENSE_WARNING_TITLE"), {
+              description: t("SETTINGS.CUSTOM_MODELS.LICENSE_WARNING"),
+            });
             api.requestCustomModels(customModelPath);
           } else {
             setCustomModelsPath("");

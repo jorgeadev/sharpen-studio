@@ -22,7 +22,9 @@
       "TITLE": "AÑADIR MODELOS PERSONALIZADOS",
       "BUTTON_FOLDER": "Seleccionar carpeta",
       "DESCRIPTION": "Puedes añadir tus propios modelos fácilmente. Para más detalles:",
-      "LINK_TITLE": "Repositorio de Modelos Personalizados"
+      "LINK_TITLE": "Repositorio de Modelos Personalizados",
+      "LICENSE_WARNING_TITLE": "Revisa las licencias de los modelos",
+      "LICENSE_WARNING": "Los modelos personalizados tienen sus propias licencias. Muchos solo permiten uso personal. Revisa la licencia de cada modelo antes de usar sus resultados con fines comerciales."
     },
     "CUSTOM_INPUT_RESOLUTION": {
       "TITLE": "ANCHO DE SALIDA PERSONALIZADO",

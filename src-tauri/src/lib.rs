@@ -2,60 +2,90 @@
 //!
 //! The UI (renderer/lib/api/tauri.ts) can only call the commands registered
 //! below; it has no shell or file-system access of its own. The engine runs as
-//! a sidecar spawned from Rust, and progress streams back over a Channel.
+//! a sidecar spawned from Rust (jobs.rs), and progress streams back over a
+//! Channel.
 //!
 //! Local images reach the page through the asset protocol, whose scope starts
-//! empty: only files the user picked or dropped, and the outputs, are allowed.
+//! empty: only files the user picked, dropped or pasted, and the outputs, are
+//! allowed.
 
 mod engine;
+mod jobs;
 
-use engine::{friendly_error, parse_percent, ImageRequest};
+use engine::{BatchRequest, ImageRequest, Pass};
+use jobs::{Line, Outcome, Runner};
 use serde::Serialize;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Mutex;
 use std::time::Instant;
-use tauri::ipc::Channel;
+use tauri::ipc::{Channel, InvokeBody, Request};
 use tauri::{AppHandle, DragDropEvent, Emitter, Manager, State, WindowEvent};
 use tauri_plugin_dialog::DialogExt;
+use tauri_plugin_notification::NotificationExt;
 use tauri_plugin_opener::OpenerExt;
-use tauri_plugin_shell::process::{CommandChild, CommandEvent};
-use tauri_plugin_shell::ShellExt;
 
 /// Everything the page hears about a job, in order.
 #[derive(Clone, Serialize)]
 // rename_all only renames the variants; the fields need rename_all_fields.
 #[serde(tag = "kind", rename_all = "camelCase", rename_all_fields = "camelCase")]
 pub enum JobEvent {
-    Started { pid: u32 },
+    /// Overall progress of the job, 0–100.
     Progress { percent: f32 },
+    /// Double upscale: pass 1 or 2 is starting.
+    Pass { number: u8 },
+    /// Batch: image `index` (1-based) of `total` is starting.
+    File { index: usize, total: usize, name: String },
+    /// The engine finished the tiles and is resizing / writing the file.
     Stage { name: String },
     Log { line: String },
+    Warning { message: String },
+    MetadataError { message: String },
+    /// `output` is the image, or the output folder for a batch.
     Done { output: String, elapsed_ms: u128 },
     Cancelled,
     Failed { message: String },
 }
 
-/// The one engine job that may run at a time (one GPU job).
+/// The custom models folder the UI last chose (it sends it at startup).
 #[derive(Default)]
-struct Job {
-    child: Mutex<Option<CommandChild>>,
-    cancelled: AtomicBool,
-}
+struct CustomModels(Mutex<Option<PathBuf>>);
 
-fn models_dir(app: &AppHandle) -> Result<PathBuf, String> {
+fn bundled_models(app: &AppHandle) -> Result<PathBuf, String> {
     let dir = app.path().resource_dir().map_err(|e| e.to_string())?.join("models");
     Ok(dunce::simplified(&dir).to_path_buf())
 }
 
-/// Lets the page show this file (or folder) through the asset protocol.
+fn models_for(app: &AppHandle, custom: &CustomModels, model: &str) -> Result<PathBuf, String> {
+    let custom = custom.0.lock().unwrap().clone();
+    engine::find_model(model, &bundled_models(app)?, custom.as_deref())
+}
+
+/// Lets the page show this file (or the files in this folder).
 fn allow(app: &AppHandle, path: &Path) {
     let scope = app.asset_protocol_scope();
-    let _ = if path.is_dir() {
-        scope.allow_directory(path, false)
-    } else {
-        scope.allow_file(path)
+    let _ = if path.is_dir() { scope.allow_directory(path, false) } else { scope.allow_file(path) };
+}
+
+fn send(channel: &Channel<JobEvent>, event: JobEvent) {
+    let _ = channel.send(event);
+}
+
+fn notify(app: &AppHandle, title: &str, body: &str) {
+    let _ = app.notification().builder().title(title).body(body).show();
+}
+
+/// Copies EXIF data from `from` to `to`. Images without EXIF are left alone.
+fn copy_metadata(from: &Path, to: &Path) -> Result<(), String> {
+    let metadata = match little_exif::metadata::Metadata::new_from_path(from) {
+        Ok(m) => m,
+        Err(_) => return Ok(()), // nothing to copy
     };
+    if (&metadata).into_iter().next().is_none() {
+        return Ok(());
+    }
+    metadata
+        .write_to_file(to)
+        .map_err(|e| format!("Could not copy the metadata of {}: {e}", from.display()))
 }
 
 fn picked(app: &AppHandle, path: Option<tauri_plugin_dialog::FilePath>) -> Option<String> {
@@ -65,13 +95,15 @@ fn picked(app: &AppHandle, path: Option<tauri_plugin_dialog::FilePath>) -> Optio
     Some(path.to_string_lossy().into_owned())
 }
 
+// ---------------------------------------------------------------- pickers --
+
 #[tauri::command]
 async fn select_image(app: AppHandle) -> Option<String> {
     let file = app
         .dialog()
         .file()
         .set_title("Select an image")
-        .add_filter("Images", &["png", "jpg", "jpeg", "jfif", "webp"])
+        .add_filter("Images", &engine::INPUT_FORMATS)
         .blocking_pick_file();
     picked(&app, file)
 }
@@ -81,6 +113,28 @@ async fn select_folder(app: AppHandle) -> Option<String> {
     let folder = app.dialog().file().set_title("Select a folder").blocking_pick_folder();
     picked(&app, folder)
 }
+
+#[tauri::command]
+async fn select_custom_models_folder(app: AppHandle) -> Option<String> {
+    let folder = app.dialog().file().set_title("Select your custom models folder").blocking_pick_folder();
+    let path = folder?.into_path().ok()?;
+    Some(dunce::simplified(&path).to_string_lossy().into_owned())
+}
+
+/// Lists the models in `folder` and remembers it for later upscales.
+#[tauri::command]
+fn list_custom_models(custom: State<'_, CustomModels>, folder: String) -> Result<Vec<String>, String> {
+    let dir = dunce::simplified(Path::new(&folder)).to_path_buf();
+    if !dir.is_dir() {
+        *custom.0.lock().unwrap() = None;
+        return Err("The custom models folder no longer exists. Choose it again in Settings.".into());
+    }
+    let models = engine::list_models(&dir)?;
+    *custom.0.lock().unwrap() = Some(dir);
+    Ok(models)
+}
+
+// ------------------------------------------------------------------ other --
 
 #[tauri::command]
 fn open_folder(app: AppHandle, path: String) -> Result<(), String> {
@@ -110,137 +164,227 @@ fn system_info() -> serde_json::Value {
     })
 }
 
+/// Saves a pasted image. The bytes arrive as the raw request body; the file
+/// name and folder as URL-encoded headers.
+#[tauri::command]
+fn paste_image(app: AppHandle, request: Request<'_>) -> Result<String, String> {
+    let header = |name: &str| -> Result<String, String> {
+        let raw = request.headers().get(name).and_then(|v| v.to_str().ok()).ok_or("The pasted image is incomplete.")?;
+        Ok(percent_encoding::percent_decode_str(raw).decode_utf8_lossy().into_owned())
+    };
+    let InvokeBody::Raw(bytes) = request.body() else {
+        return Err("The pasted image is incomplete.".into());
+    };
+    let folder = PathBuf::from(header("x-folder")?);
+    let target = engine::paste_target(&folder, &header("x-name")?)?;
+    std::fs::write(&target, bytes).map_err(|e| format!("Could not save the pasted image: {e}"))?;
+    allow(&app, &target);
+    Ok(target.to_string_lossy().into_owned())
+}
+
+// ------------------------------------------------------------------- jobs --
+
 #[tauri::command]
 async fn upscale_image(
     app: AppHandle,
-    job: State<'_, Job>,
+    runner: State<'_, Runner>,
+    custom: State<'_, CustomModels>,
     request: ImageRequest,
     on_event: Channel<JobEvent>,
 ) -> Result<(), String> {
-    let models = models_dir(&app)?;
-    request.validate(&models)?;
-    request.check_output_length()?;
+    request.validate()?;
+    let models = models_for(&app, &custom, &request.settings.model)?;
+    let input = PathBuf::from(&request.image_path);
     let output = request.output_file();
+    let _busy = runner.begin()?;
 
-    // Same as the Electron build: an existing result is reused unless the
-    // user asked to overwrite it.
+    // As in the Electron build: an existing result is reused unless the user
+    // asked to overwrite it.
     if output.is_file() && !request.overwrite {
         allow(&app, &output);
-        let _ = on_event.send(JobEvent::Log { line: format!("Already upscaled: {}", output.display()) });
-        let _ = on_event.send(JobEvent::Done { output: output.to_string_lossy().into_owned(), elapsed_ms: 0 });
+        send(&on_event, JobEvent::Log { line: format!("Already upscaled: {}", output.display()) });
+        send(&on_event, JobEvent::Done { output: output.to_string_lossy().into_owned(), elapsed_ms: 0 });
         return Ok(());
     }
 
-    let args = request.engine_args(&models);
-    // Holding the lock across the check and the spawn keeps it one job at a
-    // time. The block ends before the first await (the guard is not Send).
-    let mut rx = {
-        let mut slot = job.child.lock().unwrap();
-        if slot.is_some() {
-            return Err("An upscale is already running. Wait for it or stop it first.".into());
-        }
-        // A leftover file would make a failed run look successful.
-        let _ = std::fs::remove_file(&output);
-        let (rx, child) = app
-            .shell()
-            .sidecar("upscayl-bin")
-            .map_err(|e| e.to_string())?
-            .args(&args)
-            .spawn()
-            .map_err(|e| format!("Could not start the engine: {e}"))?;
-        let _ = on_event.send(JobEvent::Started { pid: child.pid() });
-        let _ = on_event.send(JobEvent::Log { line: format!("Engine arguments: {}", args.join(" ")) });
-        job.cancelled.store(false, Ordering::SeqCst);
-        *slot = Some(child);
-        rx
-    };
+    let started = Instant::now();
+    let args = request.settings.engine_args(&input, &output, &models, Pass::Single);
+    let outcome = runner
+        .run(&app, &args, &output, |line| match line {
+            Line::Percent(p) => send(&on_event, JobEvent::Progress { percent: p }),
+            Line::Resizing => send(&on_event, JobEvent::Stage { name: "resizing".into() }),
+            Line::Text(t) => send(&on_event, JobEvent::Log { line: t.into() }),
+        })
+        .await;
+    finish_one(&app, &on_event, outcome, &request, &output, started);
+    Ok(())
+}
+
+#[tauri::command]
+async fn upscale_double(
+    app: AppHandle,
+    runner: State<'_, Runner>,
+    custom: State<'_, CustomModels>,
+    request: ImageRequest,
+    on_event: Channel<JobEvent>,
+) -> Result<(), String> {
+    request.validate()?;
+    let models = models_for(&app, &custom, &request.settings.model)?;
+    let input = PathBuf::from(&request.image_path);
+    let output = request.output_file();
+    let _busy = runner.begin()?;
     let started = Instant::now();
 
-    // The exit code alone is not trustworthy: a missing input exits 0.
-    // A run succeeds only with exit 0, no "Error" line, and an output file.
-    let mut error_line: Option<String> = None;
-    let mut tail: Vec<String> = Vec::new();
-    let mut exit_code: Option<i32> = None;
+    let mut outcome = Outcome::Done;
+    for (number, pass, from) in [(1u8, Pass::DoubleFirst, &input), (2, Pass::DoubleSecond, &output)] {
+        send(&on_event, JobEvent::Pass { number });
+        let args = request.settings.engine_args(from, &output, &models, pass);
+        outcome = runner
+            .run(&app, &args, &output, |line| match line {
+                // Each pass reports 0–100 on its own; the UI shows "pass n" beside it.
+                Line::Percent(p) => send(&on_event, JobEvent::Progress { percent: p }),
+                Line::Resizing => send(&on_event, JobEvent::Stage { name: "resizing".into() }),
+                Line::Text(t) => send(&on_event, JobEvent::Log { line: t.into() }),
+            })
+            .await;
+        if !matches!(outcome, Outcome::Done) {
+            break;
+        }
+    }
+    finish_one(&app, &on_event, outcome, &request, &output, started);
+    Ok(())
+}
 
-    while let Some(event) = rx.recv().await {
-        match event {
-            CommandEvent::Stderr(bytes) | CommandEvent::Stdout(bytes) => {
-                for line in String::from_utf8_lossy(&bytes).lines() {
-                    let line = line.trim();
-                    if line.is_empty() {
-                        continue;
-                    }
-                    if let Some(p) = parse_percent(line) {
-                        let _ = on_event.send(JobEvent::Progress { percent: p });
-                        continue;
-                    }
-                    if line.contains("Resizing") {
-                        let _ = on_event.send(JobEvent::Stage { name: "resizing".into() });
-                    } else if line.contains("Error") || line.contains("failed") {
-                        error_line.get_or_insert(line.to_string());
-                    }
-                    let _ = on_event.send(JobEvent::Log { line: line.to_string() });
-                    tail.push(line.to_string());
-                    if tail.len() > 8 {
-                        tail.remove(0);
+/// The end of a single or double upscale.
+fn finish_one(app: &AppHandle, on_event: &Channel<JobEvent>, outcome: Outcome, request: &ImageRequest, output: &Path, started: Instant) {
+    match outcome {
+        Outcome::Done => {
+            if request.settings.copy_metadata {
+                if let Err(message) = copy_metadata(Path::new(&request.image_path), output) {
+                    send(on_event, JobEvent::MetadataError { message });
+                }
+            }
+            allow(app, output);
+            log::info!("done in {} ms: {}", started.elapsed().as_millis(), output.display());
+            send(on_event, JobEvent::Done { output: output.to_string_lossy().into_owned(), elapsed_ms: started.elapsed().as_millis() });
+            notify(app, "Upscale complete", "Image upscaled successfully.");
+        }
+        Outcome::Cancelled => send(on_event, JobEvent::Cancelled),
+        Outcome::Failed(message) => send(on_event, JobEvent::Failed { message }),
+    }
+}
+
+/// Upscales every image in a folder, one at a time. A failed image is
+/// reported and skipped; stopping ends the whole batch.
+#[tauri::command]
+async fn upscale_folder(
+    app: AppHandle,
+    runner: State<'_, Runner>,
+    custom: State<'_, CustomModels>,
+    request: BatchRequest,
+    on_event: Channel<JobEvent>,
+) -> Result<(), String> {
+    request.validate()?;
+    let models = models_for(&app, &custom, &request.settings.model)?;
+    let inputs = engine::batch_inputs(Path::new(&request.batch_folder_path))?;
+    let folder = request.output_folder();
+    std::fs::create_dir_all(&folder).map_err(|e| format!("Could not create the output folder: {e}"))?;
+    let _busy = runner.begin()?;
+    let started = Instant::now();
+    let total = inputs.len();
+    let mut failed: Vec<String> = Vec::new();
+
+    for (i, input) in inputs.iter().enumerate() {
+        let name = input.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+        send(&on_event, JobEvent::File { index: i + 1, total, name: name.clone() });
+        let output = match request.output_for(input) {
+            Ok(o) => o,
+            Err(message) => {
+                failed.push(format!("{name}: {message}"));
+                continue;
+            }
+        };
+        let args = request.settings.engine_args(input, &output, &models, Pass::Single);
+        let outcome = runner
+            .run(&app, &args, &output, |line| match line {
+                Line::Percent(p) => send(&on_event, JobEvent::Progress { percent: (i as f32 * 100.0 + p) / total as f32 }),
+                Line::Resizing => send(&on_event, JobEvent::Stage { name: "resizing".into() }),
+                Line::Text(t) => send(&on_event, JobEvent::Log { line: t.into() }),
+            })
+            .await;
+        match outcome {
+            Outcome::Done => {
+                if request.settings.copy_metadata {
+                    if let Err(message) = copy_metadata(input, &output) {
+                        send(&on_event, JobEvent::MetadataError { message });
                     }
                 }
             }
-            CommandEvent::Terminated(payload) => {
-                exit_code = payload.code;
-                break;
+            Outcome::Cancelled => {
+                log::info!("batch stopped after {i} of {total} images");
+                send(&on_event, JobEvent::Cancelled);
+                return Ok(());
             }
-            CommandEvent::Error(e) => {
-                error_line.get_or_insert(e);
+            Outcome::Failed(message) => {
+                send(&on_event, JobEvent::Log { line: format!("{name}: {message}") });
+                failed.push(format!("{name}: {message}"));
             }
-            _ => {}
         }
     }
-    job.child.lock().unwrap().take();
 
-    if job.cancelled.swap(false, Ordering::SeqCst) {
-        let _ = std::fs::remove_file(&output);
-        let _ = on_event.send(JobEvent::Cancelled);
+    if failed.len() == total {
+        send(&on_event, JobEvent::Failed { message: format!("No image could be upscaled. First error: {}", failed[0]) });
         return Ok(());
     }
-    if exit_code == Some(0) && error_line.is_none() && output.is_file() {
-        allow(&app, &output);
-        let _ = on_event.send(JobEvent::Done {
-            output: output.to_string_lossy().into_owned(),
-            elapsed_ms: started.elapsed().as_millis(),
-        });
+    allow(&app, &folder);
+    if failed.is_empty() {
+        notify(&app, "Upscale complete", "Images upscaled successfully.");
     } else {
-        let _ = on_event.send(JobEvent::Failed { message: friendly_error(error_line.as_deref(), exit_code, &tail) });
+        send(&on_event, JobEvent::Warning {
+            message: format!("{} of {total} images could not be upscaled. First error: {}", failed.len(), failed[0]),
+        });
+        notify(&app, "Upscale finished with errors", "Some images could not be upscaled. Check the logs.");
     }
+    log::info!("batch done in {} ms: {} of {total} images", started.elapsed().as_millis(), total - failed.len());
+    send(&on_event, JobEvent::Done { output: folder.to_string_lossy().into_owned(), elapsed_ms: started.elapsed().as_millis() });
     Ok(())
 }
 
 /// Stops the running job, if any.
 #[tauri::command]
-fn stop(job: State<'_, Job>) -> bool {
-    match job.child.lock().unwrap().take() {
-        Some(child) => {
-            job.cancelled.store(true, Ordering::SeqCst);
-            child.kill().is_ok()
-        }
-        None => false,
-    }
+fn stop(runner: State<'_, Runner>) -> bool {
+    runner.cancel()
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .plugin(
+            // A log file in %LOCALAPPDATA%\com.jorgeadev.sharpenstudio\logs, for bug reports.
+            tauri_plugin_log::Builder::new()
+                .level(log::LevelFilter::Info)
+                .max_file_size(2_000_000)
+                .rotation_strategy(tauri_plugin_log::RotationStrategy::KeepOne)
+                .build(),
+        )
         .plugin(tauri_plugin_shell::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
-        .manage(Job::default())
+        .plugin(tauri_plugin_notification::init())
+        .manage(Runner::default())
+        .manage(CustomModels::default())
         .invoke_handler(tauri::generate_handler![
             select_image,
             select_folder,
+            select_custom_models_folder,
+            list_custom_models,
             open_folder,
             open_url,
             system_info,
+            paste_image,
             upscale_image,
+            upscale_double,
+            upscale_folder,
             stop
         ])
         .on_window_event(|window, event| {
@@ -259,9 +403,7 @@ pub fn run() {
         .run(|app, event| {
             // Never leave the engine running after the window is gone.
             if let tauri::RunEvent::Exit = event {
-                if let Some(child) = app.state::<Job>().child.lock().unwrap().take() {
-                    let _ = child.kill();
-                }
+                app.state::<Runner>().cancel();
             }
         });
 }

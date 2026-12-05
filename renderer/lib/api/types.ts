@@ -38,6 +38,8 @@ export type BackendEvents = {
   metadataError: string;
   customModels: string[];
   pasteSaved: string;
+  /** Batch: image `index` (1-based) of `total` is starting. Tauri only. */
+  batchFile: { index: number; total: number };
   pasteFailed: string;
 };
 

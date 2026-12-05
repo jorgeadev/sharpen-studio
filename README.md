@@ -47,9 +47,9 @@ pnpm dist         # build the Windows installer into dist/
 ```
 
 The app is moving from Electron to Tauri. The Tauri build lives in
-`src-tauri/` and needs [Rust](https://rustup.rs) as well. For now it upscales
-single images only; batch, double upscale, paste and custom models still need
-the Electron build.
+`src-tauri/` and needs [Rust](https://rustup.rs) as well. It has every feature
+of the Electron build; the move finishes when the installer and updater move
+over too (Phase 4).
 
 ```sh
 pnpm tauri:dev    # run the Tauri app with hot reload

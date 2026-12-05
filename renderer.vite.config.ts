@@ -29,5 +29,24 @@ export const rendererConfig: UserConfig = {
 export default defineConfig({
   ...rendererConfig,
   clearScreen: false,
-  server: { host: "127.0.0.1", port: 1430, strictPort: true },
+  server: {
+    host: "127.0.0.1",
+    port: 1430,
+    strictPort: true,
+    watch: {
+      // The UI is served from the repo root, so keep the watcher off the
+      // Rust side: Cargo writes src-tauri/target while the dev server runs,
+      // and Windows locks the .exe being written (EBUSY crashes the watcher).
+      ignored: [
+        "**/src-tauri/**",
+        "**/export/**",
+        "**/renderer/out/**",
+        "**/resources/**",
+        "**/bench/**",
+        "**/spike/**",
+        "**/docs/**",
+        "**/dist/**",
+      ],
+    },
+  },
 });

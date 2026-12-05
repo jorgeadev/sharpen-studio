@@ -19,7 +19,7 @@ import { ImageFormat, VALID_IMAGE_FORMATS } from "@/lib/valid-formats";
 import { initCustomModels } from "@/components/hooks/use-custom-models";
 import { OnboardingDialog } from "@/components/main-content/onboarding-dialog";
 import useSystemInfo from "@/components/hooks/use-system-info";
-import { ELECTRON_COMMANDS } from "@common/electron-commands";
+import { api } from "@/lib/api";
 import { toast } from "sonner";
 
 const App = () => {
@@ -48,7 +48,7 @@ const App = () => {
 
   const selectImageHandler = async () => {
     resetImagePaths();
-    const path = await window.electron.invoke(ELECTRON_COMMANDS.SELECT_FILE);
+    const path = await api.selectImage();
     if (path === null) return;
     logit("🖼 Selected Image Path: ", path);
     setImagePath(path);
@@ -64,7 +64,7 @@ const App = () => {
 
   const selectFolderHandler = async () => {
     resetImagePaths();
-    const path = await window.electron.invoke(ELECTRON_COMMANDS.SELECT_FOLDER);
+    const path = await api.selectFolder();
     if (path !== null) {
       logit("🖼 Selected Folder Path: ", path);
       setBatchFolderPath(path);
@@ -96,7 +96,7 @@ const App = () => {
     }
   };
 
-  // ELECTRON EVENT LISTENERS
+  // BACKEND EVENTS
   useEffect(() => {
     const handleErrors = (data: string) => {
       if (data.includes("Invalid GPU")) {
@@ -138,83 +138,7 @@ const App = () => {
         resetImagePaths();
       }
     };
-    // LOG
-    window.electron.on(ELECTRON_COMMANDS.LOG, (_, data: string) => {
-      logit(`🎒 BACKEND REPORTED: `, data);
-    });
-    // SCALING AND CONVERTING
-    window.electron.on(
-      ELECTRON_COMMANDS.SCALING_AND_CONVERTING,
-      (_, data: string) => {
-        setProgress(t("APP.PROGRESS.PROCESSING_TITLE"));
-      },
-    );
-    // UPSCAYL WARNING
-    window.electron.on(ELECTRON_COMMANDS.UPSCAYL_WARNING, (_, data: string) => {
-      toast(t("WARNING.GENERIC_WARNING.TITLE"), {
-        description: data,
-      });
-    });
-    // METADATA ERROR
-    window.electron.on(ELECTRON_COMMANDS.METADATA_ERROR, (_, data: string) => {
-      toast(t("ERRORS.METADATA_ERROR.TITLE"), {
-        description: data,
-      });
-    });
-    // UPSCAYL ERROR
-    window.electron.on(ELECTRON_COMMANDS.UPSCAYL_ERROR, (_, data: string) => {
-      toast(t("ERRORS.GENERIC_ERROR.TITLE"), {
-        description: data,
-      });
-      resetImagePaths();
-    });
-    // UPSCAYL PROGRESS
-    window.electron.on(
-      ELECTRON_COMMANDS.UPSCAYL_PROGRESS,
-      (_, data: string) => {
-        if (data.length > 0 && data.length < 10) {
-          setProgress(data);
-        } else if (data.includes("converting")) {
-          setProgress(t("APP.PROGRESS.SCALING_CONVERTING_TITLE"));
-        } else if (data.includes("Successful")) {
-          setProgress(t("APP.PROGRESS.SUCCESS_TITLE"));
-        }
-        handleErrors(data);
-        logit(`🚧 UPSCAYL_PROGRESS: `, data);
-      },
-    );
-    // FOLDER UPSCAYL PROGRESS
-    window.electron.on(
-      ELECTRON_COMMANDS.FOLDER_UPSCAYL_PROGRESS,
-      (_, data: string) => {
-        if (data.includes("Successful")) {
-          setProgress(t("APP.PROGRESS.SUCCESS_TITLE"));
-        }
-        if (data.length > 0 && data.length < 10) {
-          setProgress(data);
-        }
-        handleErrors(data);
-        logit(`🚧 FOLDER_UPSCAYL_PROGRESS: `, data);
-      },
-    );
-    // DOUBLE UPSCAYL PROGRESS
-    window.electron.on(
-      ELECTRON_COMMANDS.DOUBLE_UPSCAYL_PROGRESS,
-      (_, data: string) => {
-        if (data.length > 0 && data.length < 10) {
-          if (data === "0.00%") {
-            setDoubleUpscaylCounter(doubleUpscaylCounter + 1);
-          }
-          setProgress(data);
-        }
-        handleErrors(data);
-        logit(`🚧 DOUBLE_UPSCAYL_PROGRESS: `, data);
-      },
-    );
-    // UPSCAYL DONE
-    window.electron.on(ELECTRON_COMMANDS.UPSCAYL_DONE, (_, data: string) => {
-      setProgress("");
-      setUpscaledImagePath(data);
+    const recordStats = () =>
       setUserStats((prev) => ({
         ...prev,
         lastUpscaylDuration: new Date().getTime() - prev.lastUsedAt,
@@ -223,53 +147,57 @@ const App = () => {
             (new Date().getTime() - prev.lastUsedAt)) /
           (prev.totalUpscayls + 1),
       }));
-      logit("upscaledImagePath: ", data);
-      logit(`💯 UPSCAYL_DONE: `, data);
-    });
-    // FOLDER UPSCAYL DONE
-    window.electron.on(
-      ELECTRON_COMMANDS.FOLDER_UPSCAYL_DONE,
-      (_, data: string) => {
+
+    const offs = [
+      api.on("log", (data) => {
+        logit(`🎒 BACKEND REPORTED: `, data);
+      }),
+      api.on("finishing", () => {
+        setProgress(t("APP.PROGRESS.PROCESSING_TITLE"));
+      }),
+      api.on("warning", (data) => {
+        toast(t("WARNING.GENERIC_WARNING.TITLE"), { description: data });
+      }),
+      api.on("metadataError", (data) => {
+        toast(t("ERRORS.METADATA_ERROR.TITLE"), { description: data });
+      }),
+      api.on("error", (data) => {
+        toast(t("ERRORS.GENERIC_ERROR.TITLE"), { description: data });
+        resetImagePaths();
+      }),
+      api.on("progress", ({ mode, data }) => {
+        if (data.length > 0 && data.length < 10) {
+          if (mode === "double" && data === "0.00%") {
+            setDoubleUpscaylCounter((n) => n + 1);
+          }
+          setProgress(data);
+        } else if (mode === "image" && data.includes("converting")) {
+          setProgress(t("APP.PROGRESS.SCALING_CONVERTING_TITLE"));
+        } else if (mode !== "double" && data.includes("Successful")) {
+          setProgress(t("APP.PROGRESS.SUCCESS_TITLE"));
+        }
+        handleErrors(data);
+        logit(`🚧 ${mode.toUpperCase()}_PROGRESS: `, data);
+      }),
+      api.on("done", ({ mode, path }) => {
         setProgress("");
-        setUpscaledBatchFolderPath(data);
-        logit(`💯 FOLDER_UPSCAYL_DONE: `, data);
-        setUserStats((prev) => ({
-          ...prev,
-          lastUpscaylDuration: new Date().getTime() - prev.lastUsedAt,
-          averageUpscaylTime:
-            (prev.averageUpscaylTime * prev.totalUpscayls +
-              (new Date().getTime() - prev.lastUsedAt)) /
-            (prev.totalUpscayls + 1),
-        }));
-      },
-    );
-    // DOUBLE UPSCAYL DONE
-    window.electron.on(
-      ELECTRON_COMMANDS.DOUBLE_UPSCAYL_DONE,
-      (_, data: string) => {
-        setProgress("");
-        setTimeout(() => setUpscaledImagePath(data), 500);
-        setDoubleUpscaylCounter(0);
-        logit(`💯 DOUBLE_UPSCAYL_DONE: `, data);
-        setUserStats((prev) => ({
-          ...prev,
-          lastUpscaylDuration: new Date().getTime() - prev.lastUsedAt,
-          averageUpscaylTime:
-            (prev.averageUpscaylTime * prev.totalUpscayls +
-              (new Date().getTime() - prev.lastUsedAt)) /
-            (prev.totalUpscayls + 1),
-        }));
-      },
-    );
-    // CUSTOM FOLDER LISTENER
-    window.electron.on(
-      ELECTRON_COMMANDS.CUSTOM_MODEL_FILES_LIST,
-      (_, data: string[]) => {
+        if (mode === "batch") {
+          setUpscaledBatchFolderPath(path);
+        } else if (mode === "double") {
+          setTimeout(() => setUpscaledImagePath(path), 500);
+          setDoubleUpscaylCounter(0);
+        } else {
+          setUpscaledImagePath(path);
+        }
+        recordStats();
+        logit(`💯 ${mode.toUpperCase()}_DONE: `, path);
+      }),
+      api.on("customModels", (data) => {
         logit(`📜 CUSTOM_MODEL_FILES_LIST: `, data);
-        console.log("🚀 => data:", data);
         setModelIds(data);
-      },
-    );
+      }),
+    ];
+    return () => offs.forEach((off) => off());
   }, []);
 
   // LOADING STATE

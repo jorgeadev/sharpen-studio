@@ -1,16 +1,11 @@
+import { api, type SystemInfo } from "@/lib/api";
 import { useEffect, useState } from "react";
 
 const useSystemInfo = () => {
-  const [systemInfo, setSystemInfo] = useState<Awaited<
-    ReturnType<typeof window.electron.getSystemInfo>
-  > | null>(null);
+  const [systemInfo, setSystemInfo] = useState<SystemInfo | null>(null);
 
   useEffect(() => {
-    const getSystemInfo = async () => {
-      const systemInfo = await window.electron.getSystemInfo();
-      setSystemInfo(systemInfo);
-    };
-    getSystemInfo();
+    api.getSystemInfo().then(setSystemInfo);
   }, []);
   return { systemInfo };
 };

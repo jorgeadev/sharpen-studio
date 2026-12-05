@@ -1,12 +1,10 @@
 /// <reference types="vite/client" />
 
-import { IpcRenderer } from "electron";
-
+/** The Electron preload bridge (electron/preload.ts). Only renderer/lib/api uses it. */
 export interface IElectronAPI {
-  on: (command, func?) => IpcRenderer;
-  off: (command, func?) => IpcRenderer;
-  send: <T>(command, func?: T) => IpcRenderer;
-  invoke: (command, func?) => any;
+  on: (command: string, func: (event: unknown, data: any) => void) => () => void;
+  send: (command: string, payload?: unknown) => void;
+  invoke: (command: string, payload?: unknown) => Promise<any>;
   platform: "mac" | "win" | "linux";
   getSystemInfo: () => Promise<{
     platform: string | undefined;
@@ -17,10 +15,12 @@ export interface IElectronAPI {
     gpu: Record<string, any>;
   }>;
   getAppVersion: () => Promise<string>;
+  getPathForFile: (file: File) => string;
 }
 
 declare global {
   interface Window {
-    electron: IElectronAPI;
+    /** Present only when running inside Electron. */
+    electron?: IElectronAPI;
   }
 }

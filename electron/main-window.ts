@@ -30,8 +30,11 @@ const createMainWindow = () => {
     titleBarStyle: getPlatform() === "mac" ? "hiddenInset" : "default",
   });
 
-  const url = electronIsDev
-    ? process.env["ELECTRON_RENDERER_URL"]!
+  // `pnpm dev` serves the UI; `pnpm start` (preview) and packaged builds load
+  // the built files. Unpackaged counts as "dev", so check the URL itself.
+  const devServer = process.env["ELECTRON_RENDERER_URL"];
+  const url = devServer
+    ? devServer
     : format({
         pathname: join(__dirname, "../../renderer/out/index.html"),
         protocol: "file:",

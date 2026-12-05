@@ -2,6 +2,7 @@ import React from "react";
 import { ELECTRON_COMMANDS } from "@common/electron-commands";
 import { useAtomValue } from "jotai";
 import { translationAtom } from "@/atoms/translations-atom";
+import { Button } from "@/components/sharpen/controls";
 
 type CustomModelsFolderSelectProps = {
   customModelsPath: string;
@@ -21,15 +22,15 @@ export function CustomModelsFolderSelect({
         {t("SETTINGS.CUSTOM_MODELS.DESCRIPTION")}{" "}
         <a
           href="https://github.com/upscayl/custom-models/blob/main/README.md"
-          className="link uppercase underline"
+          className="ss-link uppercase"
           target="_blank"
         >
           {t("SETTINGS.CUSTOM_MODELS.LINK_TITLE")}
         </a>
       </p>
       <p className="text-sm text-base-content/60">{customModelsPath}</p>
-      <button
-        className="btn btn-primary"
+      <Button
+        
         onClick={async () => {
           const customModelPath = await window.electron.invoke(
             ELECTRON_COMMANDS.SELECT_CUSTOM_MODEL_FOLDER,
@@ -44,10 +45,9 @@ export function CustomModelsFolderSelect({
           } else {
             setCustomModelsPath("");
           }
-        }}
-      >
+        }}>
         {t("SETTINGS.CUSTOM_MODELS.BUTTON_FOLDER")}
-      </button>
+      </Button>
     </div>
   );
 }

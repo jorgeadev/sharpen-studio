@@ -8,12 +8,12 @@ import {
   DialogTitle,
 } from "../ui/dialog";
 import { cn } from "@/lib/utils";
-import SelectTheme from "@/components/sidebar/settings-tab/select-theme";
 import { autoUpdateAtom } from "@/atoms/user-settings-atom";
 import { useAtom, useAtomValue } from "jotai";
 import useTranslation from "../hooks/use-translation";
 import LanguageSwitcher from "../sidebar/settings-tab/language-switcher";
 import { localeAtom } from "@/atoms/translations-atom";
+import { Button, CheckBox, Range, Toggle } from "@/components/sharpen/controls";
 
 type OnboardingStep = {
   title: string;
@@ -48,7 +48,7 @@ export function OnboardingDialog() {
             type: "component",
             label: t("SETTINGS.LANGUAGE.TITLE"),
             component: <LanguageSwitcher hideLabel={true} />,
-            key: "theme",
+            key: "language",
           },
         ],
       },
@@ -61,12 +61,6 @@ export function OnboardingDialog() {
             type: "switch",
             label: t("SETTINGS.AUTO_UPDATE.TITLE"),
             key: "autoUpdate",
-          },
-          {
-            type: "component",
-            label: t("SETTINGS.THEME.TITLE"),
-            component: <SelectTheme hideLabel={true} />,
-            key: "theme",
           },
         ],
       },
@@ -143,21 +137,15 @@ export function OnboardingDialog() {
                   </label>
                 )}
                 {option.type === "switch" && (
-                  <input
-                    type="checkbox"
-                    className="toggle"
-                    id={option.key}
-                    checked={option.key === "autoUpdate" ? autoUpdate : false}
-                    onChange={(e) => {
+                  <Toggle checked={option.key === "autoUpdate" ? autoUpdate : false} onChange={(checked) => {
                       if (option.key === "autoUpdate") {
-                        setAutoUpdate(e.target.checked);
+                        setAutoUpdate(checked);
                       }
-                    }}
-                  />
+                    }} />
                 )}
                 {option.type === "input" && (
                   <input
-                    className="input input-bordered"
+                    className="ss-input"
                     id={option.key}
                     value={settings[option.key] || ""}
                     onChange={(e) =>
@@ -178,18 +166,16 @@ export function OnboardingDialog() {
 
         <DialogFooter className="gap-2 space-x-2 border-none bg-inherit md:gap-0">
           {!isFirstStep && (
-            <button
-              onClick={() => setCurrentStep((prev) => prev - 1)}
-              className="btn btn-primary w-40"
-            >
+            <Button className="w-40"
+              onClick={() => setCurrentStep((prev) => prev - 1)}>
               {t("ONBOARDING_DIALOG.BACK_BUTTON_TITLE")}
-            </button>
+            </Button>
           )}
-          <button onClick={handleNext} className="btn btn-secondary w-40">
+          <Button variant="primary" className="w-40" onClick={handleNext}>
             {isLastStep
               ? t("ONBOARDING_DIALOG.GET_STARTED_BUTTON_TITLE")
               : t("ONBOARDING_DIALOG.NEXT_BUTTON_TITLE")}
-          </button>
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

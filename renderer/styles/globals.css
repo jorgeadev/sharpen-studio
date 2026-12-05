@@ -1,20 +1,9 @@
 @import "tailwindcss";
-/* 
----break--- */
-@plugin "daisyui" {
-  themes:
-    dark, light, cupcake, bumblebee, emerald, corporate, synthwave, retro,
-    cyberpunk, valentine, halloween, garden, forest, aqua, lofi, pastel,
-    fantasy, wireframe, black, luxury, dracula, cmyk, autumn, business, acid,
-    lemonade, night, coffee, winter, dim, nord, sunset, caramellatte, abyss,
-    silk;
-}
-
-@plugin "daisyui/theme" {
-  name: "sharpen";
-  default: true;
-  prefersdark: true;
-  color-scheme: "dark";
+/* Sharpen Studio colour tokens. These replace daisyUI's theme: the names
+   match what the components already use (bg-base-100, text-secondary,
+   rounded-field...). The Liquid Glass controls read these colours from the
+   page, and take the amber as a literal (see components/sharpen/controls). */
+@theme {
   --color-base-100: #0d0d10;
   --color-base-200: #08080a;
   --color-base-300: #101014;
@@ -35,53 +24,20 @@
   --color-warning-content: #191307;
   --color-error: #e08a86;
   --color-error-content: #1a0d0c;
+
   --radius-selector: 999px;
   --radius-field: 8px;
   --radius-box: 10px;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
 }
 
-@plugin "daisyui/theme" {
-  name: "upscayl";
-  default: false;
-  prefersdark: false;
-  color-scheme: "dark";
-  --color-base-100: oklch(27.95% 0.0368 260);
-  --color-base-200: oklch(20.77% 0.0398 265.8);
-  --color-base-300: oklch(12.88% 0.0406 264.7);
-  --color-base-content: oklch(100% 0 0);
-  --color-primary: oklch(37.17% 0.0392 257.3);
-  --color-primary-content: oklch(100% 0 0);
-  --color-secondary: oklch(51.06% 0.2301 277);
-  --color-secondary-content: oklch(100% 0 0);
-  --color-accent: oklch(49.07% 0.2412 292.6);
-  --color-accent-content: oklch(100% 0 0);
-  --color-neutral: oklch(44.55% 0.0374 257.3);
-  --color-neutral-content: oklch(100% 0 0);
-  --color-info: oklch(87.1% 0.079 241.68);
-  --color-info-content: oklch(40% 0.079 241.68);
-  --color-success: oklch(83.9% 0.201 136.87);
-  --color-success-content: oklch(30% 0.201 136.87);
-  --color-warning: oklch(83.9% 0.165 80);
-  --color-warning-content: oklch(40% 0.165 80);
-  --color-error: oklch(75.1% 0.199 22.37);
-  --color-error-content: oklch(20% 0.199 22.37);
-  --radius-selector: 2rem;
-  --radius-field: 2rem;
-  --radius-box: 1rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
+/* daisyUI used to set these on the page; plain text inherits them. */
+@layer base {
+  html {
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+  }
 }
 
-@plugin "@tailwindcss/typography";
-@plugin "tailwind-scrollbar";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
@@ -183,10 +139,8 @@
   }
 }
 
-/* 1. Global Mappings: Connect Shadcn to whatever the CURRENT DaisyUI theme is */
+/* shadcn components (dialog, select, sonner) read these names. */
 :root {
-  /* Map Shadcn Variables to the generic DaisyUI variables */
-  /* This allows Shadcn to adapt to ANY DaisyUI theme automatically */
   --background: var(--color-base-100);
   --foreground: var(--color-base-content);
   --card: var(--color-base-100);
@@ -205,7 +159,7 @@
   --destructive-foreground: var(--color-error-content);
   --input: var(--color-base-content);
   --ring: var(--color-base-content);
-  --radius: var(--rounded-field);
+  --radius: var(--radius-field);
 }
 
 .dark {
@@ -227,7 +181,7 @@
   --destructive-foreground: var(--color-error-content);
   --input: var(--color-base-content);
   --ring: var(--color-base-content);
-  --radius: var(--rounded-field);
+  --radius: var(--radius-field);
 }
 
 /* Upscayl Custom Theme Fonts */
@@ -292,56 +246,6 @@
 
 /* Legacy Utility Overrides */
 @layer utilities {
-  .react-select-container {
-    width: 10rem;
-  }
-  .full-width {
-    width: 100%;
-  }
-
-  .react-select-container .react-select__control {
-    border-radius: var(--rounded-field);
-    background-color: var(--color-primary);
-    height: 3rem;
-    cursor: pointer;
-    border: none !important;
-    box-shadow: none;
-  }
-
-  [data-theme="upscayl"] .react-select-container .react-select__control {
-    height: 2.5rem;
-  }
-
-  .react-select-container .react-select__single-value {
-    color: var(--color-primary-content);
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-transform: uppercase;
-  }
-
-  .react-select-container .react-select__menu {
-    background-color: var(--color-primary);
-    border-radius: 0.5rem;
-    padding: 0.25rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-transform: uppercase;
-  }
-
-  .react-select-container .react-select__option {
-    background-color: var(--color-primary);
-    color: var(--color-primary-content);
-    margin-block: 0.25rem;
-    cursor: pointer;
-    border-radius: 0.375rem;
-    word-break: break-all;
-  }
-
-  .react-select-container .react-select__option--is-selected {
-    background-color: var(--color-accent);
-    color: var(--color-accent-content);
-  }
-
   .outline-title {
     text-shadow:
       0px 0px 10px rgba(255, 255, 255, 0.5),
@@ -349,33 +253,6 @@
   }
   .outline-title-none {
     text-shadow: none;
-  }
-
-  [data-theme="upscayl"] .btn {
-    @apply h-10 min-h-min! px-3 py-2 font-medium normal-case;
-  }
-
-  [data-theme="upscayl"] input[type="range"] {
-    @apply rounded-full;
-  }
-
-  [data-theme="upscayl"] .react-select-container .react-select__control {
-    @apply bg-primary h-10 cursor-pointer border-0! border-none! border-transparent! shadow-none;
-    border-radius: var(--rounded-field);
-  }
-
-  [data-theme="upscayl"] .react-select-container .react-select__single-value {
-    @apply text-primary-content font-medium normal-case;
-  }
-
-  [data-theme="upscayl"]
-    .react-select-container
-    .react-select__input-container {
-    @apply text-primary-content text-xs font-medium normal-case;
-  }
-
-  [data-theme="upscayl"] .react-select-container .react-select__menu {
-    @apply bg-primary rounded-lg p-1 font-medium normal-case;
   }
 
   .__rcs-handle-button {
@@ -387,7 +264,7 @@
    Sharpen Studio theme: dark studio UI with hairline borders.
    Tokens follow the Darkslide reference: near-black surfaces,
    1px lines at 7.5% / 14% white, amber accent, serif headings,
-   mono for metadata. Scoped so the other daisyUI themes are untouched.
+   mono for metadata.
    =================================================================== */
 [data-theme="sharpen"] {
   --ss-line: rgba(255, 255, 255, 0.075);
@@ -453,188 +330,137 @@
   color: var(--ss-faint);
 }
 
-/* ---------------------------------------------------------- buttons */
-[data-theme="sharpen"] .btn {
-  height: 34px;
-  min-height: 34px;
-  padding: 0 14px;
-  border: 1px solid var(--ss-line-strong);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.035);
-  color: #ecebe7;
+/* ---------------------------------------------------------- glass controls
+   Buttons, switches, checkbox, sliders and tabs are Liquid Glass components
+   (components/sharpen/controls.tsx). These rules only set type and size;
+   the glass draws itself. */
+[data-theme="sharpen"] .ss-btn {
   font-size: 12.5px;
   font-weight: 500;
-  text-transform: none;
-  box-shadow: none;
-  transition:
-    background 0.15s,
-    border-color 0.15s,
-    transform 0.1s;
+  letter-spacing: 0.01em;
+  color: #ecebe7;
 }
-[data-theme="sharpen"] .btn:hover {
-  background: rgba(255, 255, 255, 0.075);
-  border-color: rgba(255, 255, 255, 0.22);
-}
-[data-theme="sharpen"] .btn:active {
-  transform: translateY(1px);
-}
-[data-theme="sharpen"] .btn-secondary,
-[data-theme="sharpen"] .btn-accent {
-  height: 40px;
-  min-height: 40px;
-  border-color: var(--ss-amber);
-  background: var(--ss-amber);
+[data-theme="sharpen"] .ss-btn-primary {
   color: #191307;
   font-size: 13.5px;
   font-weight: 650;
 }
-[data-theme="sharpen"] .btn-secondary:hover,
-[data-theme="sharpen"] .btn-accent:hover {
-  border-color: #eec07a;
-  background: #eec07a;
+[data-theme="sharpen"] .ss-btn-ghost {
+  color: var(--ss-muted);
 }
-[data-theme="sharpen"] .btn-outline {
-  background: transparent;
-}
-[data-theme="sharpen"] .bg-gradient-blue {
-  background-image: none;
-}
-
-/* ---------------------------------------------------------- tabs: underline */
-[data-theme="sharpen"] .tabs-box {
+[data-theme="sharpen"] .ss-tabs {
   width: calc(100% - 28px);
-  margin: 0 14px 4px;
-  padding: 0;
-  gap: 4px;
+  margin: 12px 14px 4px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--ss-line);
-  border-radius: 0;
-  background: transparent;
 }
-[data-theme="sharpen"] .tabs-box .tab {
-  height: auto;
-  margin-bottom: -1px;
-  padding: 14px 10px 11px;
-  border-bottom: 1px solid transparent;
-  border-radius: 0;
-  background: transparent;
-  color: var(--ss-faint);
+[data-theme="sharpen"] .ss-tabs [role="radio"],
+[data-theme="sharpen"] .ss-tabs [role="tab"] {
   font-size: 11px;
-  text-transform: uppercase;
   letter-spacing: 0.13em;
-}
-[data-theme="sharpen"] .tabs-box .tab-active,
-[data-theme="sharpen"] .tabs-box .tab-active:not(.tab-disabled):not([disabled]) {
-  border-bottom-color: var(--ss-amber);
-  background: transparent !important;
-  color: #ecebe7 !important;
+  text-transform: uppercase;
 }
 
-/* ---------------------------------------------------------- form controls */
-[data-theme="sharpen"] .select,
-[data-theme="sharpen"] .input,
-[data-theme="sharpen"] .textarea {
-  min-height: 32px;
+/* ---------------------------------------------------------- inputs (plain, hairline) */
+[data-theme="sharpen"] .ss-input,
+[data-theme="sharpen"] textarea {
   height: 32px;
+  padding: 0 10px;
   border: 1px solid var(--ss-line);
   border-radius: 7px;
   background-color: #0d0d10;
+  color: #ecebe7;
   font-size: 12px;
   outline: none;
+  transition: border-color 0.15s;
 }
-[data-theme="sharpen"] .textarea {
+[data-theme="sharpen"] textarea {
   height: auto;
+  padding: 8px 10px;
 }
-[data-theme="sharpen"] .select:focus,
-[data-theme="sharpen"] .input:focus,
-[data-theme="sharpen"] .textarea:focus {
+[data-theme="sharpen"] .ss-input:focus,
+[data-theme="sharpen"] textarea:focus {
   border-color: var(--ss-amber);
-  outline: none;
 }
-[data-theme="sharpen"] .toggle {
-  border: 1px solid var(--ss-line-strong);
-  color: var(--ss-muted);
-}
-[data-theme="sharpen"] .toggle:checked {
-  border-color: var(--ss-amber);
+[data-theme="sharpen"] .ss-link {
   color: var(--ss-amber);
-}
-[data-theme="sharpen"] .checkbox {
-  border: 1px solid var(--ss-line-strong);
-  border-radius: 4px;
-}
-[data-theme="sharpen"] .checkbox:checked {
-  --input-color: #e2b269;
-  background-color: #e2b269;
-  color: #191307;
-  border-color: var(--ss-amber);
-}
-[data-theme="sharpen"] input[type="range"] {
-  accent-color: var(--ss-amber);
-}
-[data-theme="sharpen"] .range {
-  color: var(--ss-amber);
-  --range-bg: rgba(255, 255, 255, 0.07);
-  --range-thumb: #ecebe7;
-  --range-fill: 1;
+  text-decoration: underline;
+  text-decoration-color: rgba(226, 178, 105, 0.4);
+  text-underline-offset: 3px;
 }
 
-/* react-select (model picker) */
-[data-theme="sharpen"] .react-select-container .react-select__control {
-  height: 34px;
-  min-height: 34px;
-  border: 1px solid var(--ss-line-strong) !important;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.035);
-}
-[data-theme="sharpen"] .react-select-container .react-select__single-value,
-[data-theme="sharpen"] .react-select-container .react-select__input-container {
-  font-size: 12.5px;
-  font-weight: 500;
-  text-transform: none;
-  color: #ecebe7;
-}
-[data-theme="sharpen"] .react-select-container .react-select__menu {
-  border: 1px solid var(--ss-line-strong);
-  border-radius: 9px;
-  background: #101014;
-  font-weight: 500;
-  text-transform: none;
-}
-[data-theme="sharpen"] .react-select-container .react-select__option {
-  background: transparent;
-}
-[data-theme="sharpen"] .react-select-container .react-select__option--is-selected {
-  background: var(--ss-amber-soft);
-  color: var(--ss-amber);
-}
-
-/* ---------------------------------------------------------- badges, chips */
-[data-theme="sharpen"] .badge {
+/* model picker entries: cards, not buttons */
+[data-theme="sharpen"] .ss-option {
+  display: flex;
+  gap: 6px;
   border: 1px solid var(--ss-line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  color: #ecebe7;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+[data-theme="sharpen"] .ss-option:hover {
+  border-color: var(--ss-line-strong);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+/* ---------------------------------------------------------- badges, stats */
+[data-theme="sharpen"] .ss-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border: 1px solid var(--ss-line);
+  border-radius: 999px;
   background: rgba(255, 255, 255, 0.022);
   color: var(--ss-muted);
   font-size: 10.5px;
 }
-[data-theme="sharpen"] .badge-primary {
+[data-theme="sharpen"] .ss-badge-outline {
+  background: transparent;
+}
+[data-theme="sharpen"] .ss-badge-accent {
+  height: 24px;
   border-color: rgba(226, 178, 105, 0.4);
   background: var(--ss-amber-soft);
   color: var(--ss-amber);
   font-family: var(--ss-mono);
 }
+[data-theme="sharpen"] .ss-stats {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ss-line);
+  border-radius: 10px;
+}
+[data-theme="sharpen"] .ss-stat {
+  padding: 12px 16px;
+}
+[data-theme="sharpen"] .ss-stat + .ss-stat {
+  border-top: 1px solid var(--ss-line);
+}
+[data-theme="sharpen"] .ss-stat-title {
+  color: var(--ss-faint);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+[data-theme="sharpen"] .ss-stat-value {
+  font-family: var(--ss-serif);
+  font-weight: 400;
+}
 
 /* ---------------------------------------------------------- surfaces */
-[data-theme="sharpen"] .modal-box,
 [data-theme="sharpen"] [role="dialog"] {
   border: 1px solid var(--ss-line-strong);
   border-radius: 14px;
   background: #0c0c10;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
 }
-[data-theme="sharpen"] .modal-backdrop,
-[data-theme="sharpen"] .modal {
-  background-color: rgba(0, 0, 0, 0.62);
-}
-[data-theme="sharpen"] .toast,
 [data-theme="sharpen"] li[role="status"] {
   border: 1px solid var(--ss-line-strong);
   border-radius: 8px;

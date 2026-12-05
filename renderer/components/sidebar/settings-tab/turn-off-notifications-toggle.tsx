@@ -1,6 +1,7 @@
 import { translationAtom } from "@/atoms/translations-atom";
 import { turnOffNotificationsAtom } from "@/atoms/user-settings-atom";
 import { useAtom, useAtomValue } from "jotai";
+import { CheckBox, Range, Toggle } from "@/components/sharpen/controls";
 
 const TurnOffNotificationsToggle = () => {
   const [turnOffNotifications, setTurnOffNotifications] = useAtom(
@@ -16,14 +17,9 @@ const TurnOffNotificationsToggle = () => {
       <p className="text-xs text-base-content/80">
         {t("SETTINGS.TURN_OFF_NOTIFICATIONS.DESCRIPTION")}
       </p>
-      <input
-        type="checkbox"
-        className="toggle"
-        checked={turnOffNotifications}
-        onClick={() => {
+      <Toggle checked={turnOffNotifications} onChange={() => {
           setTurnOffNotifications(!turnOffNotifications);
-        }}
-      />
+        }} />
     </div>
   );
 };

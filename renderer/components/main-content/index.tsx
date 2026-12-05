@@ -24,6 +24,7 @@ import ImageViewer from "./image-viewer";
 import useTranslation from "../hooks/use-translation";
 import SliderView from "./slider-view";
 import { toast } from "sonner";
+import { Button } from "@/components/sharpen/controls";
 
 type MainContentProps = {
   imagePath: string;
@@ -312,12 +313,11 @@ const MainContent = ({
           <p className="text-base-content py-4 font-bold select-none">
             {t("APP.PROGRESS.BATCH.DONE_TITLE")}
           </p>
-          <button
-            className="bg-gradient-blue btn btn-primary rounded-field p-3 font-medium text-white/90 transition-colors"
-            onClick={openFolderHandler}
-          >
+          <Button className="rounded-field p-3 font-medium text-white/90 transition-colors"
+            
+            onClick={openFolderHandler}>
             {t("APP.PROGRESS.BATCH.OPEN_UPSCAYLED_FOLDER_TITLE")}
-          </button>
+          </Button>
         </div>
       )}
 

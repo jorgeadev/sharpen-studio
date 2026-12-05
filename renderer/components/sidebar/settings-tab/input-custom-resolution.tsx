@@ -5,6 +5,7 @@ import {
 import { useAtom, useAtomValue } from "jotai";
 import React from "react";
 import { translationAtom } from "@/atoms/translations-atom";
+import { CheckBox, Range, Toggle } from "@/components/sharpen/controls";
 
 export function InputCustomResolution() {
   const [useCustomWidth, setUseCustomWidth] = useAtom(useCustomWidthAtom);
@@ -24,17 +25,12 @@ export function InputCustomResolution() {
         </p>
       </div>
       <div className="mt-2 flex items-center gap-2">
-        <input
-          type="checkbox"
-          className="toggle"
-          checked={useCustomWidth}
-          onClick={(e) => {
-            if (!e.currentTarget.checked) {
+        <Toggle checked={useCustomWidth} onChange={(checked) => {
+            if (!checked) {
               localStorage.removeItem("customWidth");
             }
             setUseCustomWidth(!useCustomWidth);
-          }}
-        />
+          }} />
         <input
           type="number"
           value={customWidth}
@@ -50,7 +46,7 @@ export function InputCustomResolution() {
           }}
           step="1"
           min="1"
-          className="input input-primary h-7 w-32 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="ss-input h-7 w-32 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
       </div>
     </div>

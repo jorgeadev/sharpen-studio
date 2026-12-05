@@ -24,7 +24,7 @@ export function InputGpuId({ gpuId, handleGpuIdChange }) {
       <input
         type="text"
         placeholder="Type here"
-        className="input input-bordered w-full max-w-xs"
+        className="ss-input w-full max-w-xs"
         value={gpuId}
         onChange={handleGpuIdChange}
       />

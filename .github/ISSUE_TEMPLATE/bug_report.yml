@@ -1,77 +1,69 @@
-name: Bug Report
-description: Bugs in the app itself
+name: Bug report
+description: Something in Sharpen Studio doesn't work as expected
 labels: [bug]
 body:
-- type: checkboxes
-  attributes:
-    label: Checklist
-    options:
-      - label: I have **tried ALL** of the steps mentioned in the [troubleshooting guide](https://github.com/upscayl/upscayl/wiki/Troubleshooting).
-        required: true
-      - label: I have **searched** for this in the [issues tab](https://github.com/upscayl/upscayl/issues?q=).
-        required: true
-- type: textarea
-  attributes: 
-    label: Describe the Bug
-    description: 💥 Say it in words. Don't put the logs here.
-  validations:
-    required: true
-    
-- type: textarea
-  attributes: 
-    label: To Reproduce 
-    description: 🧙 How can we emulate the bug on our own machine? (Please write in steps)
-  validations:
-    required: true
+  - type: checkboxes
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched the [existing issues](https://github.com/jorgeadev/sharpen-studio/issues?q=) for this problem.
+          required: true
+        - label: My GPU supports Vulkan and its driver is up to date.
+          required: true
 
-- type: input
-  attributes:
-    label: Upscayl Version (or commit hash)
-    description: ✍️ What version of Upscayl did you use?
-  validations:
-    required: true
+  - type: textarea
+    attributes:
+      label: What happened
+      description: Describe the problem in words. Put the logs in the Logs field below.
+    validations:
+      required: true
 
-- type: dropdown
-  attributes:
-    label: Platform
-    description: 🧑‍💻 What operating system or distribution platform do you use? Select the last one that applies.
-    options:
-      - Linux
-      - Mac App Store
-      - Mac DMG / Homebrew
-      - Flatpak
-      - Windows
-  validations:
-    required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps, starting from opening the app.
+      placeholder: |
+        1. Select image ...
+        2. Choose model ...
+        3. Click Upscale ...
+    validations:
+      required: true
 
-- type: input
-  attributes:
-    label: OS Version
-    description: "✍️ For example: Ubuntu 22.04.03, macOS 12.7.3, Windows 11 23H2"
-  validations:
-    required: true
+  - type: textarea
+    attributes:
+      label: Expected behavior
+      description: What should have happened instead?
 
-- type: input
-  attributes:
-    label: GPU Name
-    description: 📝 What GPU do you have? If you do not know, please just write the name of your device. If the name is something like "Intel Core", "Intel Graphics" or "AMD Vega" and you can't Upscayl images, [STOP and read the 4th point in the FAQ](https://github.com/upscayl/upscayl?tab=readme-ov-file#-faq). 
-  validations:
-    required: true
-    
-- type: textarea
-  attributes:
-    label: Expected Behavior
-    description: 🤓 What should've happened?
-    
-- type: textarea
-  attributes:
-    label: Screenshots
-    description: 🤳 Share us your screen!
+  - type: input
+    attributes:
+      label: Sharpen Studio version
+      description: Shown next to the app name in the sidebar header (for example 0.1.0), or a commit hash if you built it yourself.
+    validations:
+      required: true
 
-- type: textarea
-  attributes: 
-    label: Logs
-    description: 💥 Paste the logs below. [Here's a Guide if you don't know how to do that](https://github.com/upscayl/upscayl/wiki/Guide#logs).
-    render: sh
-  validations:
-    required: true
+  - type: input
+    attributes:
+      label: Windows version
+      description: "For example: Windows 11 24H2, Windows 10 22H2."
+    validations:
+      required: true
+
+  - type: input
+    attributes:
+      label: GPU and driver version
+      description: "For example: NVIDIA RTX 3060, driver 566.36. Settings → System info shows the GPU."
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Logs
+      description: Settings → Logs → Copy logs, then paste here.
+      render: sh
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Screenshots
+      description: Optional. Drag images here.

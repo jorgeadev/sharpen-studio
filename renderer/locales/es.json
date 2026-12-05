@@ -244,6 +244,22 @@
         "FAILED": "Error",
         "NOTPROCESSED": "Sin procesar"
       }
+    },
+    "PRESETS": {
+      "TITLE": "Ajuste guardado",
+      "EMPTY": "Aún no hay ajustes guardados",
+      "CUSTOM": "Ajustes actuales",
+      "SAVE_AS": "Guardar ajustes",
+      "NAME_LABEL": "Nombre del ajuste",
+      "NAME_PLACEHOLDER": "p. ej. Fotos para imprimir",
+      "SAVE": "Guardar",
+      "CANCEL": "Cancelar",
+      "DELETE": "Eliminar",
+      "DELETE_LABEL": "Eliminar el ajuste {name}",
+      "SAVED": "Ajuste «{name}» guardado",
+      "DELETED": "Ajuste «{name}» eliminado",
+      "MISSING_MODEL_TITLE": "Modelo no encontrado",
+      "MISSING_MODEL": "Este ajuste usa {model}, que no está disponible. Se aplicaron los demás ajustes."
     }
   },
   "ERRORS": {

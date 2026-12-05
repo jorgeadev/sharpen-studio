@@ -9,10 +9,7 @@ import {
 } from "../ui/dialog";
 import { cn } from "@/lib/utils";
 import SelectTheme from "@/components/sidebar/settings-tab/select-theme";
-import {
-  autoUpdateAtom,
-  enableContributionAtom,
-} from "@/atoms/user-settings-atom";
+import { autoUpdateAtom } from "@/atoms/user-settings-atom";
 import { useAtom, useAtomValue } from "jotai";
 import useTranslation from "../hooks/use-translation";
 import LanguageSwitcher from "../sidebar/settings-tab/language-switcher";
@@ -24,10 +21,9 @@ type OnboardingStep = {
   type: "info" | "settings";
   configurationOptions?: {
     key: string;
-    type: "switch" | "input" | "video" | "component";
+    type: "switch" | "input" | "component";
     label?: string;
     description?: string;
-    videoSrc?: string;
     component?: any;
   }[];
 };
@@ -67,29 +63,10 @@ export function OnboardingDialog() {
             key: "autoUpdate",
           },
           {
-            type: "switch",
-            label: t("SETTINGS.ENABLE_CONTRIBUTION.TITLE"),
-            description: t("SETTINGS.ENABLE_CONTRIBUTION.DESCRIPTION"),
-            key: "improveUpscayl",
-          },
-          {
             type: "component",
             label: t("SETTINGS.THEME.TITLE"),
             component: <SelectTheme hideLabel={true} />,
             key: "theme",
-          },
-        ],
-      },
-      {
-        type: "info",
-        title: t("ONBOARDING_DIALOG.STEP_3.TITLE"),
-        description: t("ONBOARDING_DIALOG.STEP_3.DESCRIPTION"),
-        configurationOptions: [
-          {
-            key: "video",
-            type: "video",
-            videoSrc:
-              "https://www.youtube-nocookie.com/embed/3M77flVZlVY?autoplay=1",
           },
         ],
       },
@@ -106,10 +83,6 @@ export function OnboardingDialog() {
   const isLastStep = currentStep === onboardingSteps.length - 1;
   const isFirstStep = currentStep === 0;
   const [autoUpdate, setAutoUpdate] = useAtom(autoUpdateAtom);
-  const [enableContribution, setEnableContribution] = useAtom(
-    enableContributionAtom,
-  );
-
   useEffect(() => {
     const storedValue = localStorage.getItem("showOnboarding");
     if (storedValue !== null) {
@@ -154,20 +127,12 @@ export function OnboardingDialog() {
             className={cn(
               "bg-primary flex h-full w-full flex-col rounded-2xl p-8",
               "h-auto w-auto gap-8",
-              currentStepData.configurationOptions[0].type === "video" &&
-                "h-full w-full gap-0 p-0",
             )}
           >
             {currentStepData.configurationOptions.map((option) => (
               <div
                 key={option.key}
                 className="flex h-full w-full items-center justify-between gap-4"
-                data-tooltip-id="tooltip"
-                data-tooltip-content={
-                  option.key === "improveUpscayl"
-                    ? t("SETTINGS.ENABLE_CONTRIBUTION.DESCRIPTION")
-                    : null
-                }
               >
                 {option.label && (
                   <label
@@ -182,18 +147,10 @@ export function OnboardingDialog() {
                     type="checkbox"
                     className="toggle"
                     id={option.key}
-                    checked={
-                      option.key === "autoUpdate"
-                        ? autoUpdate
-                        : option.key === "improveUpscayl"
-                          ? enableContribution
-                          : false
-                    }
+                    checked={option.key === "autoUpdate" ? autoUpdate : false}
                     onChange={(e) => {
                       if (option.key === "autoUpdate") {
                         setAutoUpdate(e.target.checked);
-                      } else if (option.key === "improveUpscayl") {
-                        setEnableContribution(e.target.checked);
                       }
                     }}
                   />
@@ -206,17 +163,6 @@ export function OnboardingDialog() {
                     onChange={(e) =>
                       handleSettingChange(option.key, e.target.value)
                     }
-                  />
-                )}
-                {option.type === "video" && (
-                  <iframe
-                    className="h-full w-full rounded-sm"
-                    src={option.videoSrc}
-                    title="YouTube video player"
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
                   />
                 )}
                 {option.type === "component" && option.component}

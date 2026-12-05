@@ -108,7 +108,7 @@ const App = () => {
           },
           cancel: {
             label: t("ERRORS.OPEN_DOCS_BUTTON_TITLE"),
-            onClick: ()=> window.open("https://docs.upscayl.org/", "_blank")
+            onClick: ()=> window.open("https://github.com/jorgeadev/sharpen-studio/issues", "_blank")
           }
         })
         resetImagePaths();
@@ -122,7 +122,7 @@ const App = () => {
           },
           cancel: {
             label: t("ERRORS.OPEN_DOCS_BUTTON_TITLE"),
-            onClick: ()=> window.open("https://docs.upscayl.org/", "_blank")
+            onClick: ()=> window.open("https://github.com/jorgeadev/sharpen-studio/issues", "_blank")
           }
         })
         resetImagePaths();

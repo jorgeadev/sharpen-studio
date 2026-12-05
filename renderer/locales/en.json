@@ -243,6 +243,22 @@
         "FAILED": "Failed",
         "NOTPROCESSED": "Not processed"
       }
+    },
+    "PRESETS": {
+      "TITLE": "Preset",
+      "EMPTY": "No presets yet",
+      "CUSTOM": "Current settings",
+      "SAVE_AS": "Save as preset",
+      "NAME_LABEL": "Preset name",
+      "NAME_PLACEHOLDER": "e.g. Photos for print",
+      "SAVE": "Save",
+      "CANCEL": "Cancel",
+      "DELETE": "Delete",
+      "DELETE_LABEL": "Delete preset {name}",
+      "SAVED": "Preset \"{name}\" saved",
+      "DELETED": "Preset \"{name}\" deleted",
+      "MISSING_MODEL_TITLE": "Model not found",
+      "MISSING_MODEL": "This preset uses {model}, which is not available. The other settings were applied."
     }
   },
   "ERRORS": {

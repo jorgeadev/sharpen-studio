@@ -12,6 +12,7 @@ import {
 } from "../../../atoms/user-settings-atom";
 import { FEATURE_FLAGS } from "@common/feature-flags";
 import { translationAtom } from "@/atoms/translations-atom";
+import { Presets } from "./presets";
 import { toast } from "sonner";
 import { SelectImageScale } from "../settings-tab/select-image-scale";
 import SelectModelDialog from "./select-model-dialog";
@@ -124,6 +125,8 @@ function UpscaylSteps({
           {t("APP.BATCH_MODE.TITLE")}
         </p>
       </div>
+
+      <Presets />
 
       {/* STEP 1 */}
       <div className="animate-step-in">

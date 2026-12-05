@@ -26,7 +26,7 @@ export function LogArea({
   return (
     <div className="relative flex flex-col gap-2">
       <div className="flex items-center gap-2">
-        <p className="text-sm font-medium">LOGS</p>
+        <p className="text-sm font-medium">{t("SETTINGS.LOG_AREA.TITLE")}</p>
         <Button size="xs"  onClick={copyOnClickHandler}>
           {isCopied ? (
             <span>{t("SETTINGS.LOG_AREA.ON_COPY")}</span>
@@ -45,9 +45,9 @@ export function LogArea({
           </p>
         )}
 
-        {logData.map((logLine: any) => {
-          return <p className="">{logLine}</p>;
-        })}
+        {logData.map((logLine: string, i: number) => (
+          <p key={i}>{logLine}</p>
+        ))}
       </code>
     </div>
   );

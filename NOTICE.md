@@ -39,5 +39,4 @@ Each bundled model keeps its own license. See
 - 4x HFA2k ("High Fidelity") by Helaman
 - 4x Remacri by FoolhardyVEVO
 - 4x UltraSharp and 4x UltraMix Balanced by Kim2091
-- realesr-animevideov3 by Xintao Wang
 - Upscayl Standard, Upscayl Lite, and Digital Art by the Upscayl team

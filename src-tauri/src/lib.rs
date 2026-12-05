@@ -11,6 +11,7 @@
 
 mod engine;
 mod jobs;
+mod system;
 
 use engine::{BatchRequest, ImageRequest, Pass};
 use jobs::{Line, Outcome, Runner};
@@ -156,10 +157,13 @@ fn open_url(app: AppHandle, url: String) -> Result<(), String> {
 
 #[tauri::command]
 fn system_info() -> serde_json::Value {
+    let gpus = system::gpus();
     serde_json::json!({
         "platform": std::env::consts::OS,
+        "release": system::os_release(),
         "arch": std::env::consts::ARCH,
         "cpuCount": std::thread::available_parallelism().map(|n| n.get()).unwrap_or(0),
+        "gpu": if gpus.is_empty() { "unknown".to_string() } else { gpus.join("; ") },
         "shell": "tauri",
     })
 }

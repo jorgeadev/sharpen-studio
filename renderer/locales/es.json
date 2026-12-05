@@ -57,9 +57,10 @@
       "ADDITIONAL_WARNING": "¡Esto puede causar problemas de rendimiento en algunos dispositivos!"
     },
     "LOG_AREA": {
-      "ON_COPY": "COPIADO ✅",
-      "BUTTON_TITLE": "COPIAR REGISTROS 📋",
-      "NO_LOGS": "No hay registros para mostrar"
+      "ON_COPY": "Copiado",
+      "BUTTON_TITLE": "Copiar registro",
+      "NO_LOGS": "Aún no hay registros",
+      "TITLE": "REGISTRO"
     },
     "OVERWRITE_TOGGLE": {
       "TITLE": "SOBREESCRIBIR AUMENTO ANTERIOR",
@@ -90,7 +91,10 @@
     },
     "SUPPORT": {
       "TITLE": "¿Tienes problemas?",
-      "DOCS_BUTTON_TITLE": "🙏 OBTENER AYUDA"
+      "DOCS_BUTTON_TITLE": "Reportar un problema",
+      "DIAGNOSTICS_BUTTON_TITLE": "Copiar diagnóstico",
+      "DIAGNOSTICS_COPIED": "Copiado",
+      "DIAGNOSTICS_NOTE": "Copia al portapapeles la versión de la app, tu sistema, los ajustes y el registro reciente para reportar un error. No se envía nada. El registro puede incluir nombres de archivos, así que revísalo antes de compartirlo."
     },
     "TTA_MODE": {
       "TITLE": "Modo TTA",
@@ -98,6 +102,18 @@
     },
     "SYSTEM_INFO": {
       "TITLE": "Información del sistema"
+    },
+    "ABOUT": {
+      "TITLE": "ACERCA DE",
+      "DESCRIPTION": "Un ampliador de imágenes con IA que funciona por completo en tu computadora. Tus imágenes nunca salen de ella. Software libre bajo la GNU AGPL-3.0.",
+      "NOTICES": "Avisos",
+      "CREDITS": "Créditos",
+      "BASED_ON": "Basado en",
+      "AND_CONTRIBUTORS": "y colaboradores",
+      "ENGINE": "Motor:",
+      "ENGINE_BASED_ON": "basado en",
+      "MODELS": "Modelos:",
+      "MODEL_LICENSES": "Licencias de los modelos"
     }
   },
   "APP": {

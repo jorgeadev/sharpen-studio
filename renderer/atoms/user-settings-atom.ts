@@ -69,7 +69,10 @@ export const useCustomWidthAtom = atomWithStorage<boolean>(
   false,
 );
 
-export const tileSizeAtom = atomWithStorage<number | null>("tileSize", null);
+/** Engine tile size. 256 by default: with automatic sizing (0) the engine
+ * sometimes corrupts a tile on large images (docs/phase-2/gate-results.md). */
+export const DEFAULT_TILE_SIZE = 256;
+export const tileSizeAtom = atomWithStorage<number | null>("tileSize", DEFAULT_TILE_SIZE);
 
 // CLIENT SIDE ONLY
 export const showSidebarAtom = atomWithStorage("showSidebar", true);

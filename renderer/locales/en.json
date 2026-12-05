@@ -81,8 +81,8 @@
       "TITLE": "LANGUAGE"
     },
     "CUSTOM_TILE_SIZE": {
-      "TITLE": "CUSTOM TILE SIZE",
-      "DESCRIPTION": "Use a custom tile size for segmenting the image. This can help process images faster by reducing the number of tiles generated."
+      "TITLE": "TILE SIZE",
+      "DESCRIPTION": "The image is upscaled in square tiles of this size. 256 works on most graphics cards. Use a smaller number if you run out of GPU memory, or 0 to let the engine choose (it sometimes damages part of large images)."
     },
     "TURN_OFF_NOTIFICATIONS": {
       "TITLE": "TURN OFF NOTIFICATIONS",

@@ -81,8 +81,8 @@
       "TITLE": "IDIOMA"
     },
     "CUSTOM_TILE_SIZE": {
-      "TITLE": "TAMAÑO DE MOSAICO PERSONALIZADO",
-      "DESCRIPTION": "Usa un tamaño de mosaico personalizado para segmentar la imagen. Esto puede ayudar a procesar las imágenes más rápido al reducir el número de mosaicos generados."
+      "TITLE": "TAMAÑO DE MOSAICO",
+      "DESCRIPTION": "La imagen se amplía en mosaicos cuadrados de este tamaño. 256 funciona en la mayoría de las tarjetas gráficas. Usa un número menor si se agota la memoria de la GPU, o 0 para que el motor elija (a veces daña parte de las imágenes grandes)."
     },
     "TURN_OFF_NOTIFICATIONS": {
       "TITLE": "APAGAR NOTIFICACIONES",

@@ -1,5 +1,5 @@
 import { translationAtom } from "@/atoms/translations-atom";
-import { tileSizeAtom } from "@/atoms/user-settings-atom";
+import { DEFAULT_TILE_SIZE, tileSizeAtom } from "@/atoms/user-settings-atom";
 import { useAtom, useAtomValue } from "jotai";
 import React from "react";
 
@@ -21,16 +21,14 @@ export function InputTileSize() {
       <div className="mt-2 flex items-center gap-2">
         <input
           type="number"
-          value={tileSize}
+          min={0}
+          value={tileSize ?? DEFAULT_TILE_SIZE}
           onChange={(e) => {
-            if (e.currentTarget.value === "") {
-              setTileSize(null);
-              localStorage.removeItem("customWidth");
-              return;
-            }
-            setTileSize(parseInt(e.currentTarget.value));
+            const value = parseInt(e.currentTarget.value);
+            // Empty or invalid goes back to the default; 0 means automatic.
+            setTileSize(Number.isFinite(value) && value >= 0 ? value : DEFAULT_TILE_SIZE);
           }}
-          placeholder="0 = Auto"
+          placeholder={String(DEFAULT_TILE_SIZE)}
           className="ss-input [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
       </div>

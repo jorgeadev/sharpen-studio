@@ -29,5 +29,5 @@ export const rendererConfig: UserConfig = {
 export default defineConfig({
   ...rendererConfig,
   clearScreen: false,
-  server: { port: 1420, strictPort: true },
+  server: { host: "127.0.0.1", port: 1430, strictPort: true },
 });

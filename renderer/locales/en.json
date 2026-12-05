@@ -57,9 +57,10 @@
       "ADDITIONAL_WARNING": "This may cause performance issues on some devices!"
     },
     "LOG_AREA": {
-      "ON_COPY": "COPIED ✅",
-      "BUTTON_TITLE": "COPY LOGS 📋",
-      "NO_LOGS": "No logs to show"
+      "ON_COPY": "Copied",
+      "BUTTON_TITLE": "Copy log",
+      "NO_LOGS": "Nothing logged yet",
+      "TITLE": "LOG"
     },
     "OVERWRITE_TOGGLE": {
       "TITLE": "OVERWRITE PREVIOUS UPSCALE",
@@ -89,8 +90,11 @@
       "DESCRIPTION": "If enabled, Sharpen Studio will not send any system notifications on success or failure."
     },
     "SUPPORT": {
-      "TITLE": "Having issues?",
-      "DOCS_BUTTON_TITLE": "🙏 GET HELP"
+      "TITLE": "Having problems?",
+      "DOCS_BUTTON_TITLE": "Report a problem",
+      "DIAGNOSTICS_BUTTON_TITLE": "Copy diagnostics",
+      "DIAGNOSTICS_COPIED": "Copied",
+      "DIAGNOSTICS_NOTE": "Copies the app version, your system, settings and recent log to the clipboard for a bug report. Nothing is sent anywhere. The log can include file names, so read it before you share it."
     },
     "TTA_MODE": {
       "TITLE": "TTA Mode",
@@ -98,6 +102,18 @@
     },
     "SYSTEM_INFO": {
       "TITLE": "System Info"
+    },
+    "ABOUT": {
+      "TITLE": "ABOUT",
+      "DESCRIPTION": "An AI image upscaler that runs entirely on your computer. Your images never leave it. Free software under the GNU AGPL-3.0.",
+      "NOTICES": "Notices",
+      "CREDITS": "Credits",
+      "BASED_ON": "Based on",
+      "AND_CONTRIBUTORS": "and contributors",
+      "ENGINE": "Engine:",
+      "ENGINE_BASED_ON": "based on",
+      "MODELS": "Models:",
+      "MODEL_LICENSES": "Model licences"
     }
   },
   "APP": {

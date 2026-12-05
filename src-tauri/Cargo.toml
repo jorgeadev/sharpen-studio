@@ -34,3 +34,6 @@ percent-encoding = "2.3.2"
 lto = true
 codegen-units = 1
 strip = true
+
+[target."cfg(windows)".dependencies]
+winreg = "0.56"

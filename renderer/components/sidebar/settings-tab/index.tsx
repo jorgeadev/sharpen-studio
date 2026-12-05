@@ -21,6 +21,8 @@ import { ImageFormat } from "@/lib/valid-formats";
 import AutoUpdateToggle from "./auto-update-toggle";
 import TTAModeToggle from "./tta-mode-toggle";
 import SystemInfo from "./system-info";
+import { About } from "./about";
+import { buildDiagnostics } from "@/lib/diagnostics";
 import CopyMetadataToggle from "./copy-metadata-toggle";
 import { Button } from "@/components/sharpen/controls";
 
@@ -67,6 +69,8 @@ function SettingsTab({
     localStorage.setItem("gpuId", e.target.value);
   };
 
+  const [diagnosticsCopied, setDiagnosticsCopied] = useState(false);
+
   const copyOnClickHandler = () => {
     navigator.clipboard.writeText(logData.join("\n"));
     setIsCopied(true);
@@ -112,16 +116,30 @@ function SettingsTab({
         enableScrolling();
       }}
     >
-      <div className="flex flex-col gap-2 text-sm font-medium uppercase">
-        <p>{t("SETTINGS.SUPPORT.TITLE")}</p>
-        <Button asChild>
-          <a
-            href="https://github.com/jorgeadev/sharpen-studio/issues"
-            target="_blank"
+      <div className="flex flex-col gap-2">
+        <p className="text-sm font-medium uppercase">{t("SETTINGS.SUPPORT.TITLE")}</p>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild>
+            <a
+              href="https://github.com/jorgeadev/sharpen-studio/issues"
+              target="_blank"
+            >
+              {t("SETTINGS.SUPPORT.DOCS_BUTTON_TITLE")}
+            </a>
+          </Button>
+          <Button
+            onClick={async () => {
+              await navigator.clipboard.writeText(await buildDiagnostics(logData));
+              setDiagnosticsCopied(true);
+              setTimeout(() => setDiagnosticsCopied(false), 2000);
+            }}
           >
-            {t("SETTINGS.SUPPORT.DOCS_BUTTON_TITLE")}
-          </a>
-        </Button>
+            {diagnosticsCopied
+              ? t("SETTINGS.SUPPORT.DIAGNOSTICS_COPIED")
+              : t("SETTINGS.SUPPORT.DIAGNOSTICS_BUTTON_TITLE")}
+          </Button>
+        </div>
+        <p className="text-base-content/60 text-xs">{t("SETTINGS.SUPPORT.DIAGNOSTICS_NOTE")}</p>
       </div>
 
       <LogArea
@@ -180,6 +198,8 @@ function SettingsTab({
       <ResetSettingsButton />
 
       <SystemInfo />
+
+      <About />
     </div>
   );
 }

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Sharpen Studio Spike",
+  "version": "0.0.0",
+  "identifier": "com.jorgeadev.sharpenstudio.spike",
+  "build": {
+    "beforeDevCommand": "pnpm vite:dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm vite:build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{ "title": "Sharpen Studio · Tauri spike", "width": 900, "height": 640 }],
+    "security": { "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'" }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "externalBin": ["binaries/upscayl-bin"],
+    "resources": {
+      "binaries/vcomp140.dll": "vcomp140.dll",
+      "models/": "models/"
+    }
+  }
+}

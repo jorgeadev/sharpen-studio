@@ -1,6 +1,6 @@
 import useLogger from "../hooks/use-logger";
 import { useState, useMemo, useEffect } from "react";
-import { ELECTRON_COMMANDS } from "@common/electron-commands";
+import { api } from "@/lib/api";
 import { useAtom, useAtomValue } from "jotai";
 import {
   batchModeAtom,
@@ -109,10 +109,7 @@ const MainContent = ({
   const openFolderHandler = (e) => {
     const logit = useLogger();
     logit("📂 OPEN_FOLDER: ", upscaledBatchFolderPath);
-    window.electron.send(
-      ELECTRON_COMMANDS.OPEN_FOLDER,
-      upscaledBatchFolderPath,
-    );
+    api.openFolder(upscaledBatchFolderPath);
   };
 
   const sanitizedImagePath = useMemo(
@@ -120,44 +117,36 @@ const MainContent = ({
     [imagePath],
   );
 
+  // The backend reports the dropped file's path (see api.onFileDrop);
+  // this only stops the browser from opening the file.
   const handleDrop = (e) => {
     e.preventDefault();
-    resetImagePaths();
-    if (
-      e.dataTransfer.items.length === 0 ||
-      e.dataTransfer.files.length === 0
-    ) {
-      logit("👎 No valid files dropped");
-      toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
-        description: t("ERRORS.INVALID_IMAGE_ERROR.ADDITIONAL_DESCRIPTION"),
-      });
-      return;
-    }
-    const type = e.dataTransfer.items[0].type;
-    const filePath = e.dataTransfer.files[0].path;
-    const extension = e.dataTransfer.files[0].name.split(".").at(-1);
-    logit("⤵️ Dropped file: ", JSON.stringify({ type, filePath, extension }));
-    if (
-      !type.includes("image") ||
-      !VALID_IMAGE_FORMATS.includes(extension.toLowerCase())
-    ) {
-      logit("🚫 Invalid file dropped");
-      toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
-        description: t("ERRORS.INVALID_IMAGE_ERROR.ADDITIONAL_DESCRIPTION"),
-      });
-    } else {
-      logit("🖼 Setting image path: ", filePath);
-      setImagePath(filePath);
-      const dirname = getDirectoryFromPath(filePath);
-      logit("🗂 Setting output path: ", dirname);
-      if (!FEATURE_FLAGS.APP_STORE_BUILD) {
-        if (!rememberOutputFolder) {
+  };
+
+  useEffect(
+    () =>
+      api.onFileDrop((filePath) => {
+        resetImagePaths();
+        const extension = filePath.split(".").at(-1)?.toLowerCase() ?? "";
+        logit("⤵️ Dropped file: ", JSON.stringify({ filePath, extension }));
+        if (!VALID_IMAGE_FORMATS.includes(extension as ImageFormat)) {
+          logit("🚫 Invalid file dropped");
+          toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
+            description: t("ERRORS.INVALID_IMAGE_ERROR.ADDITIONAL_DESCRIPTION"),
+          });
+          return;
+        }
+        logit("🖼 Setting image path: ", filePath);
+        setImagePath(filePath);
+        const dirname = getDirectoryFromPath(filePath);
+        logit("🗂 Setting output path: ", dirname);
+        if (!FEATURE_FLAGS.APP_STORE_BUILD && !rememberOutputFolder) {
           setOutputPath(dirname);
         }
-      }
-      validateImagePath(filePath);
-    }
-  };
+        validateImagePath(filePath);
+      }),
+    [t, rememberOutputFolder],
+  );
 
   const handlePaste = (e: React.ClipboardEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -168,48 +157,33 @@ const MainContent = ({
         const currentDate = new Date(Date.now());
         const currentTime = `${currentDate.getHours()}-${currentDate.getMinutes()}-${currentDate.getSeconds()}`;
         const fileName = `.temp-${currentTime}-${fileObject.name || "image"}`;
-        const file = {
-          name: fileName,
-          path: outputPath,
-          extension: fileName.split(".").pop() as ImageFormat,
-          size: fileObject.size,
-          type: fileObject.type.split("/")[0],
-          encodedBuffer: "",
-        };
+        const extension = fileName.split(".").pop()?.toLowerCase() ?? "";
+        const isImage = fileObject.type.split("/")[0] === "image";
 
         logit(
           "📋 Pasted file: ",
-          JSON.stringify({
-            name: file.name,
-            path: file.path,
-            extension: file.extension,
-          }),
+          JSON.stringify({ name: fileName, path: outputPath, extension }),
         );
 
-        if (
-          file.type === "image" &&
-          VALID_IMAGE_FORMATS.includes(file.extension)
-        ) {
+        if (isImage && VALID_IMAGE_FORMATS.includes(extension as ImageFormat)) {
           const reader = new FileReader();
-          reader.onload = async (event) => {
+          reader.onload = (event) => {
             const result = event.target?.result;
-            if (typeof result === "string") {
-              file.encodedBuffer = Buffer.from(result, "utf-8").toString(
-                "base64",
-              );
-            } else if (result instanceof ArrayBuffer) {
-              file.encodedBuffer = Buffer.from(new Uint8Array(result)).toString(
-                "base64",
-              );
-            } else {
+            if (!(result instanceof ArrayBuffer)) {
               logit("🚫 Invalid file pasted");
               toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
                 description: t(
                   "ERRORS.INVALID_IMAGE_ERROR.CLIPBOARD_DESCRIPTION",
                 ),
               });
+              return;
             }
-            window.electron.send(ELECTRON_COMMANDS.PASTE_IMAGE, file);
+            api.pasteImage({
+              name: fileName,
+              folder: outputPath,
+              extension,
+              bytes: result,
+            });
           };
           reader.readAsArrayBuffer(fileObject);
         } else {
@@ -234,26 +208,18 @@ const MainContent = ({
   useEffect(() => {
     // Events
     const handlePasteEvent = (e) => handlePaste(e);
-    const handlePasteImageSaveSuccess = (_: any, imageFilePath: string) => {
+    window.addEventListener("paste", handlePasteEvent);
+    const offSaved = api.on("pasteSaved", (imageFilePath) => {
       setImagePath(imageFilePath);
       validateImagePath(imageFilePath);
-    };
-    const handlePasteImageSaveError = (_: any, error: string) => {
-      toast(t("ERRORS.NO_IMAGE_ERROR.TITLE"), {
-        description: error,
-      });
-    };
-    window.addEventListener("paste", handlePasteEvent);
-    window.electron.on(
-      ELECTRON_COMMANDS.PASTE_IMAGE_SAVE_SUCCESS,
-      handlePasteImageSaveSuccess,
-    );
-    window.electron.on(
-      ELECTRON_COMMANDS.PASTE_IMAGE_SAVE_ERROR,
-      handlePasteImageSaveError,
-    );
+    });
+    const offFailed = api.on("pasteFailed", (error) => {
+      toast(t("ERRORS.NO_IMAGE_ERROR.TITLE"), { description: error });
+    });
     return () => {
       window.removeEventListener("paste", handlePasteEvent);
+      offSaved();
+      offFailed();
     };
   }, [t, outputPath]);
 

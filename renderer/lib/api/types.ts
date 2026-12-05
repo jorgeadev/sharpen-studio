@@ -1,0 +1,71 @@
+/**
+ * What the UI needs from a backend. Components import `api` from
+ * "@/lib/api" and never talk to Electron or Tauri directly, so the same UI
+ * runs on Electron today, on Tauri after the port, and in a plain browser
+ * with the mock (for previews and tests).
+ */
+import type {
+  BatchUpscaylPayload,
+  DoubleUpscaylPayload,
+  ImageUpscaylPayload,
+} from "@common/types/types";
+
+export type UpscaleMode = "image" | "batch" | "double";
+
+export type PastedImage = {
+  /** File name to save under, e.g. ".temp-12-30-05-image.png". */
+  name: string;
+  /** Folder to save into. */
+  folder: string;
+  extension: string;
+  bytes: ArrayBuffer;
+};
+
+type InfoValue = string | number | boolean | null;
+/** Shown as-is in Settings → System info: one level of nesting at most. */
+export type SystemInfo = Record<string, InfoValue | Record<string, InfoValue>>;
+
+/** Events a backend sends while it works. Payloads keep the Electron shapes. */
+export type BackendEvents = {
+  log: string;
+  /** Raw engine progress line, e.g. "42.00%", per mode. */
+  progress: { mode: UpscaleMode; data: string };
+  /** The engine finished tiles and is resizing / writing the file. */
+  finishing: void;
+  done: { mode: UpscaleMode; path: string };
+  warning: string;
+  error: string;
+  metadataError: string;
+  customModels: string[];
+  pasteSaved: string;
+  pasteFailed: string;
+};
+
+export type Unsubscribe = () => void;
+
+export interface Backend {
+  readonly kind: "electron" | "tauri" | "mock";
+  readonly platform: "win" | "mac" | "linux";
+
+  selectImage(): Promise<string | null>;
+  selectFolder(): Promise<string | null>;
+  selectCustomModelsFolder(): Promise<string | null>;
+  /** Asks for the models in a folder; the answer arrives as `customModels`. */
+  requestCustomModels(folder: string): void;
+
+  upscaleImage(payload: ImageUpscaylPayload): void;
+  upscaleDouble(payload: DoubleUpscaylPayload): void;
+  upscaleFolder(payload: BatchUpscaylPayload): void;
+  stop(): void;
+
+  openFolder(path: string): void;
+  /** Saves a pasted image; the result arrives as `pasteSaved` / `pasteFailed`. */
+  pasteImage(image: PastedImage): void;
+
+  getAppVersion(): Promise<string | null>;
+  getSystemInfo(): Promise<SystemInfo | null>;
+
+  /** Calls `handler` with the path of each file dropped on the window. */
+  onFileDrop(handler: (path: string) => void): Unsubscribe;
+  on<E extends keyof BackendEvents>(event: E, handler: (payload: BackendEvents[E]) => void): Unsubscribe;
+}

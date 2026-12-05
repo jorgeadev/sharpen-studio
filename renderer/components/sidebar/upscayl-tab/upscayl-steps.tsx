@@ -11,13 +11,13 @@ import {
   useCustomWidthAtom,
 } from "../../../atoms/user-settings-atom";
 import { FEATURE_FLAGS } from "@common/feature-flags";
-import { ELECTRON_COMMANDS } from "@common/electron-commands";
 import { translationAtom } from "@/atoms/translations-atom";
 import { toast } from "sonner";
 import { SelectImageScale } from "../settings-tab/select-image-scale";
 import SelectModelDialog from "./select-model-dialog";
 import { ImageFormat } from "@/lib/valid-formats";
 import { Button, CheckBox, Range, Toggle } from "@/components/sharpen/controls";
+import { api } from "@/lib/api";
 
 interface IProps {
   selectImageHandler: () => Promise<void>;
@@ -58,7 +58,7 @@ function UpscaylSteps({
   const t = useAtomValue(translationAtom);
 
   const outputHandler = async () => {
-    const path = await window.electron.invoke(ELECTRON_COMMANDS.SELECT_FOLDER);
+    const path = await api.selectFolder();
     if (path !== null) {
       logit("🗂 Setting Output Path: ", path);
       setOutputPath(path);

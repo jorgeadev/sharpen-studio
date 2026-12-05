@@ -45,11 +45,11 @@ app.on("ready", async () => {
   createMainWindow();
 
   log.info(
-    "🆙 Upscayl version:",
+    "🆙 Sharpen Studio version:",
     app.getVersion(),
     FEATURE_FLAGS.APP_STORE_BUILD ? "MAC-APP-STORE" : "FOSS",
   );
-  log.info("🚀 UPSCAYL EXEC PATH: ", execPath);
+  log.info("🚀 ENGINE PATH: ", execPath);
   log.info("🚀 MODELS PATH: ", modelsPath);
 
   let closeAccess: Function;

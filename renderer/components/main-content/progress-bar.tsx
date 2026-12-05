@@ -2,9 +2,9 @@ import React, { useEffect } from "react";
 import SharpenLogo from "@/components/icons/sharpen-logo";
 import { useAtomValue } from "jotai";
 import { translationAtom } from "@/atoms/translations-atom";
-import { ELECTRON_COMMANDS } from "@common/electron-commands";
 import useLogger from "../hooks/use-logger";
 import { Button } from "@/components/sharpen/controls";
+import { api } from "@/lib/api";
 
 function ProgressBar({
   progress,
@@ -30,7 +30,7 @@ function ProgressBar({
   }, [progress]);
 
   const stopHandler = () => {
-    window.electron.send(ELECTRON_COMMANDS.STOP);
+    api.stop();
     logit("🛑 Stopping Upscayl");
   };
 

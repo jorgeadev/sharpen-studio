@@ -33,12 +33,12 @@ import Tabs from "../tabs";
 import Header from "../header";
 import { ChevronLeftIcon } from "lucide-react";
 import { logAtom } from "@/atoms/log-atom";
-import { ELECTRON_COMMANDS } from "@common/electron-commands";
 import useUpscaylVersion from "../hooks/use-upscayl-version";
 import useTranslation from "../hooks/use-translation";
 import AppBadge from "./app-badge";
 import SidebarToggleButton from "./sidebar-button";
 import { toast } from "sonner";
+import { api } from "@/lib/api";
 
 const Sidebar = ({
   setUpscaledImagePath,
@@ -98,9 +98,7 @@ const Sidebar = ({
       setProgress(t("APP.PROGRESS.WAIT_TITLE"));
       // Double Upscayl
       if (doubleUpscayl) {
-        window.electron.send<DoubleUpscaylPayload>(
-          ELECTRON_COMMANDS.DOUBLE_UPSCAYL,
-          {
+        api.upscaleDouble({
             imagePath,
             outputPath,
             model: selectedModelId,
@@ -127,9 +125,7 @@ const Sidebar = ({
       } else if (batchMode) {
         // Batch Upscayl
         setDoubleUpscayl(false);
-        window.electron.send<BatchUpscaylPayload>(
-          ELECTRON_COMMANDS.FOLDER_UPSCAYL,
-          {
+        api.upscaleFolder({
             batchFolderPath,
             outputPath,
             model: selectedModelId,
@@ -154,7 +150,7 @@ const Sidebar = ({
         logit("🏁 FOLDER_UPSCAYL");
       } else {
         // Single Image Upscayl
-        window.electron.send<ImageUpscaylPayload>(ELECTRON_COMMANDS.UPSCAYL, {
+        api.upscaleImage({
           imagePath,
           outputPath,
           model: selectedModelId,
@@ -206,7 +202,7 @@ const Sidebar = ({
           <ChevronLeftIcon />
         </button>
 
-        {window.electron.platform === "mac" && (
+        {api.platform === "mac" && (
           <div className="mac-titlebar pt-8"></div>
         )}
 

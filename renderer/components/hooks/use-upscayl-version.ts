@@ -1,13 +1,11 @@
-import { useState, useEffect } from "react";
+import { api } from "@/lib/api";
+import { useEffect, useState } from "react";
 
 const useUpscaylVersion = () => {
   const [version, setVersion] = useState<string | null>(null);
 
   useEffect(() => {
-    const upscaylVersion = navigator?.userAgent?.match(
-      /Upscayl\/([\d\.]+\d+)/,
-    )?.[1];
-    setVersion(upscaylVersion);
+    api.getAppVersion().then(setVersion);
   }, []);
 
   return version;

@@ -1,8 +1,8 @@
 import React from "react";
-import { ELECTRON_COMMANDS } from "@common/electron-commands";
 import { useAtomValue } from "jotai";
 import { translationAtom } from "@/atoms/translations-atom";
 import { Button } from "@/components/sharpen/controls";
+import { api } from "@/lib/api";
 
 type CustomModelsFolderSelectProps = {
   customModelsPath: string;
@@ -32,16 +32,11 @@ export function CustomModelsFolderSelect({
       <Button
         
         onClick={async () => {
-          const customModelPath = await window.electron.invoke(
-            ELECTRON_COMMANDS.SELECT_CUSTOM_MODEL_FOLDER,
-          );
+          const customModelPath = await api.selectCustomModelsFolder();
 
           if (customModelPath !== null) {
             setCustomModelsPath(customModelPath);
-            window.electron.send(
-              ELECTRON_COMMANDS.GET_MODELS_LIST,
-              customModelPath,
-            );
+            api.requestCustomModels(customModelPath);
           } else {
             setCustomModelsPath("");
           }

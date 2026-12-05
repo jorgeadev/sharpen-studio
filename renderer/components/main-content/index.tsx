@@ -1,4 +1,3 @@
-"use client";
 import useLogger from "../hooks/use-logger";
 import { useState, useMemo, useEffect } from "react";
 import { ELECTRON_COMMANDS } from "@common/electron-commands";
@@ -11,7 +10,6 @@ import {
   viewTypeAtom,
   rememberOutputFolderAtom,
 } from "../../atoms/user-settings-atom";
-import { useToast } from "@/components/ui/use-toast";
 import { sanitizePath } from "@common/sanitize-path";
 import getDirectoryFromPath from "@common/get-directory-from-path";
 import { FEATURE_FLAGS } from "@common/feature-flags";
@@ -25,6 +23,7 @@ import LensViewer from "./lens-view";
 import ImageViewer from "./image-viewer";
 import useTranslation from "../hooks/use-translation";
 import SliderView from "./slider-view";
+import { toast } from "sonner";
 
 type MainContentProps = {
   imagePath: string;
@@ -60,7 +59,6 @@ const MainContent = ({
 }: MainContentProps) => {
   const t = useTranslation();
   const logit = useLogger();
-  const { toast } = useToast();
   const version = useUpscaylVersion();
 
   const [outputPath, setOutputPath] = useAtom(savedOutputPathAtom);
@@ -129,8 +127,7 @@ const MainContent = ({
       e.dataTransfer.files.length === 0
     ) {
       logit("👎 No valid files dropped");
-      toast({
-        title: t("ERRORS.INVALID_IMAGE_ERROR.TITLE"),
+      toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
         description: t("ERRORS.INVALID_IMAGE_ERROR.ADDITIONAL_DESCRIPTION"),
       });
       return;
@@ -144,8 +141,7 @@ const MainContent = ({
       !VALID_IMAGE_FORMATS.includes(extension.toLowerCase())
     ) {
       logit("🚫 Invalid file dropped");
-      toast({
-        title: t("ERRORS.INVALID_IMAGE_ERROR.TITLE"),
+      toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
         description: t("ERRORS.INVALID_IMAGE_ERROR.ADDITIONAL_DESCRIPTION"),
       });
     } else {
@@ -206,8 +202,7 @@ const MainContent = ({
               );
             } else {
               logit("🚫 Invalid file pasted");
-              toast({
-                title: t("ERRORS.INVALID_IMAGE_ERROR.TITLE"),
+              toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
                 description: t(
                   "ERRORS.INVALID_IMAGE_ERROR.CLIPBOARD_DESCRIPTION",
                 ),
@@ -218,21 +213,18 @@ const MainContent = ({
           reader.readAsArrayBuffer(fileObject);
         } else {
           logit("🚫 Invalid file pasted");
-          toast({
-            title: t("ERRORS.INVALID_IMAGE_ERROR.TITLE"),
+          toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
             description: t("ERRORS.INVALID_IMAGE_ERROR.CLIPBOARD_DESCRIPTION"),
           });
         }
       } else {
         logit("🚫 Invalid file pasted");
-        toast({
-          title: t("ERRORS.INVALID_IMAGE_ERROR.TITLE"),
+        toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
           description: t("ERRORS.INVALID_IMAGE_ERROR.CLIPBOARD_DESCRIPTION"),
         });
       }
     } else {
-      toast({
-        title: t("ERRORS.NO_OUTPUT_FOLDER_ERROR.TITLE"),
+      toast(t("ERRORS.NO_OUTPUT_FOLDER_ERROR.TITLE"), {
         description: t("ERRORS.NO_OUTPUT_FOLDER_ERROR.DESCRIPTION"),
       });
     }
@@ -246,8 +238,7 @@ const MainContent = ({
       validateImagePath(imageFilePath);
     };
     const handlePasteImageSaveError = (_: any, error: string) => {
-      toast({
-        title: t("ERRORS.NO_IMAGE_ERROR.TITLE"),
+      toast(t("ERRORS.NO_IMAGE_ERROR.TITLE"), {
         description: error,
       });
     };
@@ -307,7 +298,7 @@ const MainContent = ({
       {batchMode &&
         upscaledBatchFolderPath.length === 0 &&
         batchFolderPath.length > 0 && (
-          <p className="select-none text-base-content">
+          <p className="text-base-content select-none">
             <span className="font-bold">
               {t("APP.PROGRESS.BATCH.SELECTED_FOLDER_TITLE")}
             </span>{" "}
@@ -318,11 +309,11 @@ const MainContent = ({
 
       {batchMode && upscaledBatchFolderPath.length > 0 && (
         <div className="z-50 flex flex-col items-center">
-          <p className="select-none py-4 font-bold text-base-content">
+          <p className="text-base-content py-4 font-bold select-none">
             {t("APP.PROGRESS.BATCH.DONE_TITLE")}
           </p>
           <button
-            className="bg-gradient-blue btn btn-primary rounded-btn p-3 font-medium text-white/90 transition-colors"
+            className="bg-gradient-blue btn btn-primary rounded-field p-3 font-medium text-white/90 transition-colors"
             onClick={openFolderHandler}
           >
             {t("APP.PROGRESS.BATCH.OPEN_UPSCAYLED_FOLDER_TITLE")}

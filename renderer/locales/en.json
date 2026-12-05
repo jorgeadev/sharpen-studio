@@ -34,7 +34,8 @@
     "GPU_ID_INPUT": {
       "TITLE": "GPU ID",
       "DESCRIPTION": "Please read the Sharpen Studio documentation for more information.",
-      "ADDITIONAL_DESCRIPTION": "Enable performance mode on Windows for better results."
+      "ADDITIONAL_DESCRIPTION": "Enable performance mode on Windows for better results.",
+      "PLACEHOLDER": "Default (0)"
     },
     "IMAGE_FORMAT": {
       "TITLE": "SAVE IMAGE AS",
@@ -196,7 +197,8 @@
       "TOTAL_DOUBLE_UPSCAYLS": "Total double upscales",
       "AVERAGE_UPSCAYL_TIME": "Average upscale time",
       "LAST_UPSCAYL_DURATION": "Last upscale duration",
-      "LAST_USED_AT": "Last Used At"
+      "LAST_USED_AT": "Last Used At",
+      "TITLE": "More options"
     },
     "PROGRESS_BAR": {
       "BATCH_UPSCAYL_IN_PROGRESS_TITLE": "Batch upscale in progress:",
@@ -259,6 +261,10 @@
       "DELETED": "Preset \"{name}\" deleted",
       "MISSING_MODEL_TITLE": "Model not found",
       "MISSING_MODEL": "This preset uses {model}, which is not available. The other settings were applied."
+    },
+    "SIDEBAR": {
+      "HIDE": "Hide the sidebar",
+      "SHOW": "Show the sidebar"
     }
   },
   "ERRORS": {

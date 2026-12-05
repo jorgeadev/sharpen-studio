@@ -110,7 +110,7 @@ function UpscaylSteps({
     >
       {/* BATCH OPTION */}
       <div className="flex flex-row items-center gap-2">
-        <Toggle checked={batchMode} onChange={() => {
+        <Toggle label={t("APP.BATCH_MODE.TITLE")} checked={batchMode} onChange={() => {
             if (!rememberOutputFolder) {
               setOutputPath("");
             }
@@ -153,7 +153,7 @@ function UpscaylSteps({
 
         {!batchMode && (
           <div className="flex items-center gap-1">
-            <CheckBox checked={doubleUpscayl} onChange={(checked) => {
+            <CheckBox label={t("APP.DOUBLE_UPSCAYL.TITLE")} checked={doubleUpscayl} onChange={(checked) => {
                 if (checked) {
                   setDoubleUpscayl(true);
                 } else {
@@ -169,11 +169,13 @@ function UpscaylSteps({
               {t("APP.DOUBLE_UPSCAYL.TITLE")}
             </p>
             <button
+              type="button"
               className="ss-badge cursor-help"
               data-tooltip-id="tooltip"
               data-tooltip-content={t("APP.DOUBLE_UPSCAYL.DESCRIPTION")}
+              aria-label={t("APP.DOUBLE_UPSCAYL.DESCRIPTION")}
             >
-              ?
+              <span aria-hidden>?</span>
             </button>
           </div>
         )}

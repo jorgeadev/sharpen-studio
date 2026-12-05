@@ -34,7 +34,8 @@
     "GPU_ID_INPUT": {
       "TITLE": "ID de GPU",
       "DESCRIPTION": "Consulta la documentación de Sharpen Studio para más información.",
-      "ADDITIONAL_DESCRIPTION": "Habilita el modo de rendimiento en Windows para obtener mejores resultados."
+      "ADDITIONAL_DESCRIPTION": "Habilita el modo de rendimiento en Windows para obtener mejores resultados.",
+      "PLACEHOLDER": "Predeterminada (0)"
     },
     "IMAGE_FORMAT": {
       "TITLE": "GUARDAR IMAGEN COMO",
@@ -144,7 +145,6 @@
           "DESCRIPTION": "Adecuado para la mayoría de las imágenes. Aumento de velocidad alta con mínima pérdida de calidad."
         },
         "remacri-4x": {
-          "id": "remacri-4x",
           "NAME": "Remacri (No Comercial)",
           "DESCRIPTION": "Para imágenes naturales. Añade nitidez y detalle. No uso comercial."
         },
@@ -197,7 +197,8 @@
       "TOTAL_DOUBLE_UPSCAYLS": "Total de dobles aumentos",
       "AVERAGE_UPSCAYL_TIME": "Tiempo promedio de aumento",
       "LAST_UPSCAYL_DURATION": "Duración del último aumento",
-      "LAST_USED_AT": "Último uso"
+      "LAST_USED_AT": "Último uso",
+      "TITLE": "Más opciones"
     },
     "PROGRESS_BAR": {
       "BATCH_UPSCAYL_IN_PROGRESS_TITLE": "Aumento por lotes en progreso:",
@@ -260,6 +261,10 @@
       "DELETED": "Ajuste «{name}» eliminado",
       "MISSING_MODEL_TITLE": "Modelo no encontrado",
       "MISSING_MODEL": "Este ajuste usa {model}, que no está disponible. Se aplicaron los demás ajustes."
+    },
+    "SIDEBAR": {
+      "HIDE": "Ocultar la barra lateral",
+      "SHOW": "Mostrar la barra lateral"
     }
   },
   "ERRORS": {

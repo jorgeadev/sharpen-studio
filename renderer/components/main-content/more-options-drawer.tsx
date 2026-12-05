@@ -58,21 +58,27 @@ const MoreOptionsDrawer = ({
         openSidebar ? "right-0" : "-right-full translate-x-full"
       }`}
     >
-      <div
+      <button
+        type="button"
         className={`group rounded-field bg-base-100 absolute top-1/2 right-full z-50 flex cursor-pointer items-center gap-2 rounded-r-none p-4 transition-all duration-500`}
         onClick={() => {
           setOpenSidebar(!openSidebar);
         }}
+        aria-label={t("APP.MORE_OPTIONS_DRAWER.TITLE")}
+        aria-expanded={openSidebar}
+        aria-controls="more-options"
       >
         <EllipsisIcon
+          aria-hidden
           className={cn(
             "animate text-base-content text-xl",
             openSidebar ? "rotate-90" : "rotate-0",
           )}
         />
-      </div>
+      </button>
 
-      <div className="flex h-full flex-col overflow-hidden p-5">
+      {/* Closed, it is off screen: keep it out of the Tab order too. */}
+      <div id="more-options" className="flex h-full flex-col overflow-hidden p-5" inert={!openSidebar || undefined}>
         <div className="flex flex-col gap-5">
           <Button  onClick={resetImagePaths}>
             {t("APP.MORE_OPTIONS_DRAWER.RESET_BUTTON_TITLE")}
@@ -82,7 +88,7 @@ const MoreOptionsDrawer = ({
             <p className="text-sm font-medium">
               {t("APP.MORE_OPTIONS_DRAWER.LENS_VIEW_TITLE")}
             </p>
-            <Toggle checked={viewType === "slider"} onChange={(checked) => {
+            <Toggle label={t("APP.MORE_OPTIONS_DRAWER.SLIDER_VIEW_TITLE")} checked={viewType === "slider"} onChange={(checked) => {
                 setViewType(checked ? "slider" : "lens");
               }} />
             <p className="text-sm font-medium">
@@ -97,7 +103,7 @@ const MoreOptionsDrawer = ({
                   {t("APP.MORE_OPTIONS_DRAWER.ZOOM_AMOUNT_TITLE")} ({zoomAmount}
                   %)
                 </p>
-                <Range value={parseInt(zoomAmount)} onChange={(value) => {
+                <Range label={t("APP.MORE_OPTIONS_DRAWER.ZOOM_AMOUNT_TITLE")} value={parseInt(zoomAmount)} onChange={(value) => {
                     setZoomAmount(String(value));
                     localStorage.setItem("zoomAmount", String(value));
                   }} min={100} max={1000} step={10} />

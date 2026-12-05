@@ -7,7 +7,7 @@ import { GlassButton, type GlassButtonProps } from "@/components/liquid-glass";
 import Checkbox from "@/components/liquid-glass/controls/Checkbox";
 import RangeSlider from "@/components/liquid-glass/controls/RangeSlider";
 import Switch from "@/components/liquid-glass/controls/Switch";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 /**
  * The kit's controls keep their own copy of the value and only resync when the
@@ -57,18 +57,34 @@ export function Button({ variant = "default", size = "md", className = "", ...pr
   );
 }
 
+/**
+ * The kit's controls take no accessible name (their `label` prop is visible
+ * text). Name the inner switch, checkbox or slider after each render.
+ */
+function useAccessibleName(label: string, deps: unknown[]) {
+  const ref = useRef<HTMLSpanElement & HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    ref.current
+      ?.querySelectorAll("[role=switch], [role=checkbox], [role=slider]")
+      .forEach((el) => el.setAttribute("aria-label", label));
+  }, [label, ...deps]);
+  return ref;
+}
+
 type ToggleProps = {
   checked: boolean;
   onChange: (checked: boolean) => void;
   disabled?: boolean;
-  "aria-label"?: string;
+  /** What the switch turns on, for screen readers (the visible label sits beside it). */
+  label: string;
 };
 
 /** On/off switch. Put the visible label next to it yourself (the kit shows a demo label otherwise). */
-export function Toggle({ checked, onChange, disabled, ...aria }: ToggleProps) {
+export function Toggle({ checked, onChange, disabled, label }: ToggleProps) {
   const [revision, handle] = useStrictValue(checked, onChange);
+  const ref = useAccessibleName(label, [revision]);
   return (
-    <span className="ss-toggle inline-flex" {...aria}>
+    <span className="ss-toggle inline-flex" ref={ref}>
       <Switch key={revision} label="" checked={checked} onChange={handle} disabled={disabled} color={AMBER} theme="dark" size="sm" />
     </span>
   );
@@ -78,12 +94,16 @@ type CheckBoxProps = {
   checked: boolean;
   onChange: (checked: boolean) => void;
   disabled?: boolean;
+  label: string;
 };
 
-export function CheckBox({ checked, onChange, disabled }: CheckBoxProps) {
+export function CheckBox({ checked, onChange, disabled, label }: CheckBoxProps) {
   const [revision, handle] = useStrictValue(checked, onChange);
+  const ref = useAccessibleName(label, [revision]);
   return (
-    <Checkbox key={revision} label="" checked={checked} onChange={handle} disabled={disabled} color={AMBER} theme="dark" size="sm" />
+    <span className="inline-flex" ref={ref}>
+      <Checkbox key={revision} label="" checked={checked} onChange={handle} disabled={disabled} color={AMBER} theme="dark" size="sm" />
+    </span>
   );
 }
 
@@ -96,12 +116,15 @@ type RangeProps = {
   className?: string;
   /** The kit's slider has no disabled state: block input and dim it here. */
   disabled?: boolean;
+  label: string;
 };
 
 /** Slider without icons or a value bubble; callers show the value in their label. */
-export function Range({ value, onChange, min, max, step = 1, className = "", disabled }: RangeProps) {
+export function Range({ value, onChange, min, max, step = 1, className = "", disabled, label }: RangeProps) {
+  const ref = useAccessibleName(label, []);
   return (
     <div
+      ref={ref}
       className={`ss-range ${disabled ? "pointer-events-none opacity-40" : ""} ${className}`.trim()}
       aria-disabled={disabled || undefined}
       inert={disabled || undefined}

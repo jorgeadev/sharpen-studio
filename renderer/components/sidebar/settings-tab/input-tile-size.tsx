@@ -20,6 +20,7 @@ export function InputTileSize() {
       </div>
       <div className="mt-2 flex items-center gap-2">
         <input
+          aria-label={t("SETTINGS.CUSTOM_TILE_SIZE.TITLE")}
           type="number"
           min={0}
           value={tileSize ?? DEFAULT_TILE_SIZE}

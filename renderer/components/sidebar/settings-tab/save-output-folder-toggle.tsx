@@ -23,7 +23,7 @@ export function SaveOutputFolderToggle() {
       </p>
 
       <p className="font-mono text-sm">{outputPath}</p>
-      <Toggle checked={rememberOutputFolder} onChange={() => {
+      <Toggle label={t("SETTINGS.SAVE_OUTPUT_FOLDER.TITLE")} checked={rememberOutputFolder} onChange={() => {
           setRememberOutputFolder((oldValue) => {
             if (oldValue === true) {
               setOutputPath("");

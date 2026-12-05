@@ -18,7 +18,7 @@ const Tabs = ({ selectedTab, setSelectedTab }: TabsProps) => {
           setSelectedTab(0);
         }}
       >
-        {t("TITLE")}
+        {t("APP.TITLE")}
       </a>
       <a
         className={`tab ${selectedTab === 1 && "tab-active"}`}

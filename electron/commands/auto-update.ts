@@ -7,7 +7,7 @@ const autoUpdate = (event: UpdateDownloadedEvent) => {
   const dialogOpts: MessageBoxOptions = {
     type: "info",
     buttons: ["Install update", "No Thanks", "Check Release Notes"],
-    title: "New Upscayl Update",
+    title: "Sharpen Studio update",
     message: event.releaseName as string,
     detail:
       "A new version has been downloaded. Restart the application to apply the updates.",

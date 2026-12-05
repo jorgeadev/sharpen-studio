@@ -1,18 +1,13 @@
 {
-  "TITLE": "Upscayl",
-  "INTRO": "Introducing Upscayl Cloud!",
+  "TITLE": "Sharpen Studio",
   "HEADER": {
     "GITHUB_BUTTON_TITLE": "Star us on GitHub 😁",
     "DESCRIPTION": "AI Image Upscaler"
   },
   "FOOTER": {
-    "NEWS_TITLE": "UPSCAYL NEWS",
     "COPYRIGHT": "Copyright ©",
-    "TITLE": "By ",
-    "LINK_TITLE": "The Upscayl Team",
     "SOURCE_CODE": "Source code",
-    "BASED_ON": "Based on",
-    "LICENSE": "License"
+    "BASED_ON": "Based on"
   },
   "SETTINGS": {
     "TITLE": "Settings",
@@ -34,13 +29,9 @@
       "RESTART": "REQUIRES RESTART",
       "DESCRIPTION": "Use a custom width for the output images. The height will be adjusted automatically. Enabling this will override the scale setting."
     },
-    "DONATE": {
-      "DESCRIPTION": "If you like what we do :)",
-      "BUTTON_TITLE": "💎 DONATE"
-    },
     "GPU_ID_INPUT": {
       "TITLE": "GPU ID",
-      "DESCRIPTION": "Please read the Upscayl Documentation for more information.",
+      "DESCRIPTION": "Please read the Sharpen Studio documentation for more information.",
       "ADDITIONAL_DESCRIPTION": "Enable performance mode on Windows for better results."
     },
     "IMAGE_FORMAT": {
@@ -59,7 +50,7 @@
     },
     "IMAGE_SCALE": {
       "TITLE": "Image Scale",
-      "DESCRIPTION": "Anything above 4X (except 16X Double Upscayl) only resizes the image and does not use AI upscaling.",
+      "DESCRIPTION": "Anything above 4X (except 16X Double Upscale) only resizes the image and does not use AI upscaling.",
       "WARNING": "Anything above 5X may cause performance issues on some devices!",
       "ADDITIONAL_WARNING": "This may cause performance issues on some devices!"
     },
@@ -70,29 +61,25 @@
     },
     "OVERWRITE_TOGGLE": {
       "TITLE": "OVERWRITE PREVIOUS UPSCALE",
-      "DESCRIPTION": "If enabled, Upscayl will process the image again instead of loading it directly."
+      "DESCRIPTION": "If enabled, Sharpen Studio will process the image again instead of loading it directly."
     },
     "RESET_SETTINGS": {
-      "BUTTON_TITLE": "RESET UPSCAYL",
-      "ALERT": "Upscayl has been reset. Please restart the app."
+      "BUTTON_TITLE": "RESET SETTINGS",
+      "ALERT": "Sharpen Studio has been reset. Please restart the app."
     },
     "SAVE_OUTPUT_FOLDER": {
       "TITLE": "SAVE OUTPUT FOLDER",
       "DESCRIPTION": "If enabled, the output folder will be remembered between sessions."
     },
     "AUTO_UPDATE": {
-      "TITLE": "AUTO UPDATE UPSCAYL",
+      "TITLE": "AUTO UPDATE",
       "DESCRIPTION": "If enabled, the application will check for new updates and notify you."
     },
-    "ENABLE_CONTRIBUTION": {
-      "TITLE": "HELP IMPROVE UPSCAYL",
-      "DESCRIPTION": "If enabled, Upscayl will collect anonymous usage data to improve the application interface and features."
-    },
     "THEME": {
-      "TITLE": "UPSCAYL THEME"
+      "TITLE": "THEME"
     },
     "LANGUAGE": {
-      "TITLE": "UPSCAYL LANGUAGE"
+      "TITLE": "LANGUAGE"
     },
     "CUSTOM_TILE_SIZE": {
       "TITLE": "CUSTOM TILE SIZE",
@@ -100,12 +87,11 @@
     },
     "TURN_OFF_NOTIFICATIONS": {
       "TITLE": "TURN OFF NOTIFICATIONS",
-      "DESCRIPTION": "If enabled, Upscayl will not send any system notifications on success or failure."
+      "DESCRIPTION": "If enabled, Sharpen Studio will not send any system notifications on success or failure."
     },
     "SUPPORT": {
       "TITLE": "Having issues?",
-      "DOCS_BUTTON_TITLE": "🙏 GET HELP",
-      "EMAIL_BUTTON_TITLE": "📧 EMAIL DEVELOPER"
+      "DOCS_BUTTON_TITLE": "🙏 GET HELP"
     },
     "TTA_MODE": {
       "TITLE": "TTA Mode",
@@ -116,10 +102,10 @@
     }
   },
   "APP": {
-    "TITLE": "Upscayl",
+    "TITLE": "Upscale",
     "BATCH_MODE": {
-      "TITLE": "Batch Upscayl",
-      "DESCRIPTION": "This will let you Upscayl all files in a folder at once"
+      "TITLE": "Batch mode",
+      "DESCRIPTION": "Upscale every image in a folder at once"
     },
     "FILE_SELECTION": {
       "TITLE": "Step 1",
@@ -165,12 +151,12 @@
       }
     },
     "DOUBLE_UPSCAYL": {
-      "TITLE": "Double Upscayl",
-      "DESCRIPTION": "Enable this option to run upscayl twice on an image. Note that this may cause a significant increase in processing time and possibly performance issues for scales greater than 4X."
+      "TITLE": "Double upscale",
+      "DESCRIPTION": "Run the model twice on the image. This can take much longer and may cause performance issues for scales greater than 4X."
     },
     "OUTPUT_PATH_SELECTION": {
       "TITLE": "Step 3",
-      "MAC_APP_STORE_ALERT": "Due to MacOS App Store security restrictions, Upscayl requires you to select an output folder everytime you start it.\n\nTo avoid this, you can permanently save a default output folder in the Upscayl 'Settings' tab.",
+      "MAC_APP_STORE_ALERT": "Please select an output folder.",
       "NOT_SELECTED": "Not Selected",
       "DEFAULT_IMG_PATH": "Defaults to Image's path",
       "DEFAULT_FOLDER_PATH": "Defaults to  Folder's path",
@@ -178,28 +164,28 @@
     },
     "SCALE_SELECTION": {
       "TITLE": "Step 4",
-      "FROM_TITLE": "Upscayl from ",
+      "FROM_TITLE": "Upscale from ",
       "TO_TITLE": " to ",
       "NO_OUTPUT_FOLDER_ALERT": "Please select an output folder first",
-      "START_BUTTON_TITLE": "Upscayl 🚀",
-      "IN_PROGRESS_BUTTON_TITLE": "Upscayling ⏳"
+      "START_BUTTON_TITLE": "Upscale",
+      "IN_PROGRESS_BUTTON_TITLE": "Upscaling…"
     },
     "MORE_OPTIONS_DRAWER": {
       "RESET_BUTTON_TITLE": "Reset Image",
       "LENS_VIEW_TITLE": "Lens View",
       "SLIDER_VIEW_TITLE": "Slider View",
       "ZOOM_AMOUNT_TITLE": "Zoom Amount",
-      "TOTAL_UPSCAYLS": "Total Upscayls",
-      "TOTAL_BATCH_UPSCAYLS": "Total Batch Upscayls",
-      "TOTAL_IMAGE_UPSCAYLS": "Total Image Upscayls",
-      "TOTAL_DOUBLE_UPSCAYLS": "Total Double Upscayls",
-      "AVERAGE_UPSCAYL_TIME": "Average Upscayl Time",
-      "LAST_UPSCAYL_DURATION": "Last Upscayl Duration",
+      "TOTAL_UPSCAYLS": "Total upscales",
+      "TOTAL_BATCH_UPSCAYLS": "Total batch upscales",
+      "TOTAL_IMAGE_UPSCAYLS": "Total image upscales",
+      "TOTAL_DOUBLE_UPSCAYLS": "Total double upscales",
+      "AVERAGE_UPSCAYL_TIME": "Average upscale time",
+      "LAST_UPSCAYL_DURATION": "Last upscale duration",
       "LAST_USED_AT": "Last Used At"
     },
     "PROGRESS_BAR": {
-      "BATCH_UPSCAYL_IN_PROGRESS_TITLE": "Batch Upscayl In Progress:",
-      "IN_PROGRESS_TITLE": "Doing the Upscayl magic...",
+      "BATCH_UPSCAYL_IN_PROGRESS_TITLE": "Batch upscale in progress:",
+      "IN_PROGRESS_TITLE": "Sharpening…",
       "STOP_BUTTON_TITLE": "STOP"
     },
     "RESET_BUTTON_TITLE": "Reset",
@@ -214,16 +200,16 @@
       "PROCESSING_TITLE": "Processing the image...",
       "SCALING_CONVERTING_TITLE": "Scaling and converting image...",
       "WAIT_TITLE": "Hold on...",
-      "SUCCESS_TITLE": "Upscayl Successful!",
+      "SUCCESS_TITLE": "Upscale complete",
       "BATCH": {
         "SELECTED_FOLDER_TITLE": "Selected folder:",
         "DONE_TITLE": "All done!",
-        "OPEN_UPSCAYLED_FOLDER_TITLE": "Open Upscayled Folder"
+        "OPEN_UPSCAYLED_FOLDER_TITLE": "Open output folder"
       }
     },
     "SLIDER": {
       "ORIGINAL_TITLE": "Original",
-      "UPSCAYLED_TITLE": "Upscayled"
+      "UPSCAYLED_TITLE": "Upscaled"
     },
     "DIALOG_BOX": {
       "CLOSE": "Close"
@@ -248,7 +234,7 @@
     },
     "EXCEPTION_ERROR": {
       "TITLE": "Exception Error",
-      "DESCRIPTION": "Upscayl encountered an error. Possibly, the upscayl binary failed to execute the commands properly. Try checking the logs to see if you get any information. You can post an issue on Upscayl's GitHub repository for more help."
+      "DESCRIPTION": "Sharpen Studio encountered an error. The upscaling engine may have failed to run the command. Check the logs for details, and open an issue on the Sharpen Studio GitHub repository if you need help."
     },
     "GENERIC_ERROR": {
       "TITLE": "Error"
@@ -283,36 +269,22 @@
       "DESCRIPTION": "On some systems, metadata may not be visible in formats other than JPG. Use specific tools to view metadata if needed."
     }
   },
-  "UPSCAYL_CLOUD": {
-    "COMING_SOON": "Coming soon!",
-    "CATCHY_PHRASE_1": "No more errors, hardware issues, quality compromises or long loading times!",
-    "CATCHY_PHRASE_2": "🌐 Upscayl anywhere, anytime, any device\n☁️ No Graphics Card or hardware required\n👩 Face Enhancement\n🦋 10+ models to choose from\n🏎 5x faster than Upscayl Desktop\n🎞 Video Upscaling\n💰 Commercial Usage\n😴 Upscayl while you sleep",
-    "ALREADY_REGISTERED_ALERT": "Thank you {name}! It seems that your email has already been registered :D If that's not the case, please try again.",
-    "ADD_SUCCESS": "Thank you for joining the waitlist! We will notify you when Upscayl Cloud is ready for you.",
-    "INCORRECT_FIELDS_ALERT": "Please fill in all the fields correctly.",
-    "JOIN_WAITLIST": "Join the waitlist",
-    "DONT_SHOW_AGAIN": "DON'T SHOW AGAIN"
-  },
   "ONBOARDING_DIALOG": {
     "NEXT_BUTTON_TITLE": "Next",
     "BACK_BUTTON_TITLE": "Back",
     "GET_STARTED_BUTTON_TITLE": "Get Started",
     "SETTINGS_NOTE": "You can always change these settings later.",
     "STEP_1": {
-      "TITLE": "Welcome to Upscayl 🎉",
+      "TITLE": "Welcome to Sharpen Studio",
       "DESCRIPTION": "Let's get you started with a few quick steps."
     },
     "STEP_2": {
       "TITLE": "Choose Your Preferences 🎨",
       "DESCRIPTION": "Configure your initial settings."
     },
-    "STEP_3": {
-      "TITLE": "How do I use Upscayl? 🚀",
-      "DESCRIPTION": "Watch this short video to learn about the new features."
-    },
     "STEP_4": {
       "TITLE": "You're All Set! 🎉",
-      "DESCRIPTION": "You're ready to start upscaling images with Upscayl!"
+      "DESCRIPTION": "You're ready to start upscaling images with Sharpen Studio."
     }
   }
 }

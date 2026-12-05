@@ -9,7 +9,7 @@ import {
   userStatsAtom,
 } from "@/atoms/user-settings-atom";
 import useLogger from "@/components/hooks/use-logger";
-import UpscaylSVGLogo from "@/components/icons/upscayl-logo-svg";
+import SharpenLogo from "@/components/icons/sharpen-logo";
 import { translationAtom } from "@/atoms/translations-atom";
 import Sidebar from "@/components/sidebar";
 import MainContent from "@/components/main-content";
@@ -298,7 +298,7 @@ const App = () => {
 
   if (isLoading) {
     return (
-      <UpscaylSVGLogo className="absolute top-1/2 left-1/2 w-36 -translate-x-1/2 -translate-y-1/2 animate-pulse" />
+      <SharpenLogo className="absolute top-1/2 left-1/2 w-36 -translate-x-1/2 -translate-y-1/2 animate-pulse" />
     );
   }
 

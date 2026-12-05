@@ -1,48 +1,18 @@
 import { atom } from "jotai";
-import ar from "../locales/ar.json";
 import en from "../locales/en.json";
-import tr from "../locales/tr.json";
-import ru from "../locales/ru.json";
-import uk from "../locales/uk.json";
-import ja from "../locales/ja.json";
-import zh from "../locales/zh.json";
 import es from "../locales/es.json";
-import fr from "../locales/fr.json";
-import de from "../locales/de.json";
-import vi from "../locales/vi.json";
-import id from "../locales/id.json";
-import pt from "../locales/pt.json";
-import ptBR from "../locales/pt-br.json";
-import caVAL from "../locales/ca-val.json";
-import hu from "../locales/hu.json";
-import pl from "../locales/pl.json";
 import { atomWithStorage } from "jotai/utils";
 
 // Define the shape of the translations
 type Translations = typeof en;
-type Locales = "ar" | "en" | "tr" | "ru" | "uk" | "ja" | "zh" | "es" | "fr" | "de" | "vi" | "pt" | "ptBR" | "id" | "caVAL" | "hu" | "pl";
+type Locales = "en" | "es";
 
 // Every locale may lag behind English; missing strings fall back to English.
 type DeepPartial<T> = { [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K] };
 
 const translations: Record<Locales, DeepPartial<Translations>> = {
-  ar,
   en,
-  tr,
-  ru,
-  uk,
-  ja,
-  zh,
   es,
-  fr,
-  de,
-  vi,
-  id,
-  pt,
-  ptBR,
-  caVAL,
-  hu,
-  pl,
 };
 
 // Create a type for nested key paths

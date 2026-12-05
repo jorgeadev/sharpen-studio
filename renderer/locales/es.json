@@ -1,18 +1,13 @@
 {
-  "TITLE": "Upscayl",
-  "INTRO": "¡Presentamos Upscayl Cloud!",
+  "TITLE": "Sharpen Studio",
   "HEADER": {
     "GITHUB_BUTTON_TITLE": "Danos una estrella en GitHub 😁",
     "DESCRIPTION": "Aumentador de imágenes con AI"
   },
   "FOOTER": {
-    "NEWS_TITLE": "NOTICIAS DE UPSCAYL",
     "COPYRIGHT": "Copyright ©",
-    "TITLE": "Por ",
-    "LINK_TITLE": "El equipo de Upscayl",
     "SOURCE_CODE": "Código fuente",
-    "BASED_ON": "Basado en",
-    "LICENSE": "Licencia"
+    "BASED_ON": "Basado en"
   },
   "SETTINGS": {
     "TITLE": "Ajustes",
@@ -34,13 +29,9 @@
       "RESTART": "REQUIERE REINICIO",
       "DESCRIPTION": "Usa un ancho personalizado para las imágenes de salida. La altura se ajustará automáticamente. Al habilitar esto, se anulará la configuración de escala."
     },
-    "DONATE": {
-      "DESCRIPTION": "Si te gusta lo que hacemos :)",
-      "BUTTON_TITLE": "💎 DONAR"
-    },
     "GPU_ID_INPUT": {
       "TITLE": "ID de GPU",
-      "DESCRIPTION": "Por favor, lee la documentación de Upscayl para más información.",
+      "DESCRIPTION": "Consulta la documentación de Sharpen Studio para más información.",
       "ADDITIONAL_DESCRIPTION": "Habilita el modo de rendimiento en Windows para obtener mejores resultados."
     },
     "IMAGE_FORMAT": {
@@ -59,7 +50,7 @@
     },
     "IMAGE_SCALE": {
       "TITLE": "Escala de imagen",
-      "DESCRIPTION": "Cualquier cosa por encima de 4X (excepto 16X Double Upscayl) solo redimensiona la imagen y no usa aumento con IA.",
+      "DESCRIPTION": "Por encima de 4X (excepto 16X con doble aumento) solo se redimensiona la imagen, sin aumento con IA.",
       "WARNING": "¡Cualquier cosa por encima de 5X puede causar problemas de rendimiento en algunos dispositivos!",
       "ADDITIONAL_WARNING": "¡Esto puede causar problemas de rendimiento en algunos dispositivos!"
     },
@@ -70,29 +61,25 @@
     },
     "OVERWRITE_TOGGLE": {
       "TITLE": "SOBREESCRIBIR AUMENTO ANTERIOR",
-      "DESCRIPTION": "Si está habilitado, Upscayl procesará la imagen de nuevo en lugar de cargarla directamente."
+      "DESCRIPTION": "Si está activado, Sharpen Studio procesará la imagen de nuevo en lugar de cargarla directamente."
     },
     "RESET_SETTINGS": {
-      "BUTTON_TITLE": "REINICIAR UPSCAYL",
-      "ALERT": "Upscayl ha sido reiniciado. Por favor, reinicia la aplicación."
+      "BUTTON_TITLE": "RESTABLECER AJUSTES",
+      "ALERT": "Sharpen Studio se ha restablecido. Reinicia la aplicación."
     },
     "SAVE_OUTPUT_FOLDER": {
       "TITLE": "GUARDAR CARPETA DE SALIDA",
       "DESCRIPTION": "Si está habilitado, la carpeta de salida se recordará entre sesiones."
     },
     "AUTO_UPDATE": {
-      "TITLE": "ACTUALIZACIÓN AUTOMÁTICA DE UPSCAYL",
+      "TITLE": "ACTUALIZACIÓN AUTOMÁTICA",
       "DESCRIPTION": "Si está habilitado, la aplicación buscará nuevas actualizaciones y te notificará."
     },
-    "ENABLE_CONTRIBUTION": {
-      "TITLE": "AYUDA A MEJORAR UPSCAYL",
-      "DESCRIPTION": "Si está habilitado, Upscayl recopilará datos de uso anónimos para mejorar la interfaz y las características de la aplicación."
-    },
     "THEME": {
-      "TITLE": "TEMA DE UPSCAYL"
+      "TITLE": "TEMA"
     },
     "LANGUAGE": {
-      "TITLE": "IDIOMA DE UPSCAYL"
+      "TITLE": "IDIOMA"
     },
     "CUSTOM_TILE_SIZE": {
       "TITLE": "TAMAÑO DE MOSAICO PERSONALIZADO",
@@ -100,12 +87,11 @@
     },
     "TURN_OFF_NOTIFICATIONS": {
       "TITLE": "APAGAR NOTIFICACIONES",
-      "DESCRIPTION": "Si está habilitado, Upscayl no enviará notificaciones del sistema al tener éxito o fallar."
+      "DESCRIPTION": "Si está activado, Sharpen Studio no enviará notificaciones del sistema al terminar o fallar."
     },
     "SUPPORT": {
       "TITLE": "¿Tienes problemas?",
-      "DOCS_BUTTON_TITLE": "🙏 OBTENER AYUDA",
-      "EMAIL_BUTTON_TITLE": "📧 CORREO AL DESARROLLADOR"
+      "DOCS_BUTTON_TITLE": "🙏 OBTENER AYUDA"
     },
     "TTA_MODE": {
       "TITLE": "Modo TTA",
@@ -116,10 +102,10 @@
     }
   },
   "APP": {
-    "TITLE": "Upscayl",
+    "TITLE": "Aumentar",
     "BATCH_MODE": {
-      "TITLE": "Aumento por lotes",
-      "DESCRIPTION": "Esto te permitirá aumentar todas las imágenes en una carpeta a la vez"
+      "TITLE": "Modo por lotes",
+      "DESCRIPTION": "Aumenta todas las imágenes de una carpeta a la vez"
     },
     "FILE_SELECTION": {
       "TITLE": "Paso 1",
@@ -166,12 +152,12 @@
       }
     },
     "DOUBLE_UPSCAYL": {
-      "TITLE": "Doble Upscayl",
-      "DESCRIPTION": "Habilita esta opción para realizar dos aumentos en una imagen. Ten en cuenta que esto puede causar un aumento significativo en el tiempo de procesamiento y posiblemente problemas de rendimiento para escalas superiores a 4X."
+      "TITLE": "Doble aumento",
+      "DESCRIPTION": "Ejecuta el modelo dos veces sobre la imagen. Puede tardar mucho más y causar problemas de rendimiento en escalas mayores de 4X."
     },
     "OUTPUT_PATH_SELECTION": {
       "TITLE": "Paso 3",
-      "MAC_APP_STORE_ALERT": "Debido a las restricciones de seguridad de la MacOS App Store, Upscayl requiere que selecciones una carpeta de salida cada vez que lo inicies.\n\nPara evitar esto, puedes guardar permanentemente una carpeta de salida predeterminada en la pestaña 'Ajustes' de Upscayl.",
+      "MAC_APP_STORE_ALERT": "Selecciona una carpeta de salida.",
       "NOT_SELECTED": "No seleccionado",
       "DEFAULT_IMG_PATH": "Ruta predeterminada de la imagen",
       "DEFAULT_FOLDER_PATH": "Ruta predeterminada de la carpeta",
@@ -179,11 +165,11 @@
     },
     "SCALE_SELECTION": {
       "TITLE": "Paso 4",
-      "FROM_TITLE": "Aumentar desde ",
+      "FROM_TITLE": "Aumentar de ",
       "TO_TITLE": " a ",
       "NO_OUTPUT_FOLDER_ALERT": "Por favor, selecciona primero una carpeta de salida",
-      "START_BUTTON_TITLE": "Upscayl 🚀",
-      "IN_PROGRESS_BUTTON_TITLE": "Aumentando ⏳"
+      "START_BUTTON_TITLE": "Aumentar",
+      "IN_PROGRESS_BUTTON_TITLE": "Aumentando…"
     },
     "MORE_OPTIONS_DRAWER": {
       "RESET_BUTTON_TITLE": "Restablecer imagen",
@@ -200,7 +186,7 @@
     },
     "PROGRESS_BAR": {
       "BATCH_UPSCAYL_IN_PROGRESS_TITLE": "Aumento por lotes en progreso:",
-      "IN_PROGRESS_TITLE": "Haciendo la magia de Upscayl...",
+      "IN_PROGRESS_TITLE": "Afinando…",
       "STOP_BUTTON_TITLE": "DETENER"
     },
     "RESET_BUTTON_TITLE": "Restablecer",
@@ -215,11 +201,11 @@
       "PROCESSING_TITLE": "Procesando la imagen...",
       "SCALING_CONVERTING_TITLE": "Escalando y convirtiendo la imagen...",
       "WAIT_TITLE": "Espera un momento...",
-      "SUCCESS_TITLE": "¡Aumento exitoso!",
+      "SUCCESS_TITLE": "Aumento completado",
       "BATCH": {
         "SELECTED_FOLDER_TITLE": "Carpeta seleccionada:",
         "DONE_TITLE": "¡Todo listo!",
-        "OPEN_UPSCAYLED_FOLDER_TITLE": "Abrir carpeta con imágenes aumentadas"
+        "OPEN_UPSCAYLED_FOLDER_TITLE": "Abrir carpeta de salida"
       }
     },
     "SLIDER": {
@@ -249,7 +235,7 @@
     },
     "EXCEPTION_ERROR": {
       "TITLE": "Error de excepción",
-      "DESCRIPTION": "Upscayl encontró un error. Es posible que el binario de Upscayl no haya ejecutado los comandos correctamente. Intenta revisar los registros para ver si obtienes alguna información. Puedes publicar un problema en el repositorio de GitHub de Upscayl para obtener más ayuda."
+      "DESCRIPTION": "Sharpen Studio encontró un error. Es posible que el motor de aumento no haya ejecutado el comando. Revisa los registros y abre un issue en el repositorio de GitHub de Sharpen Studio si necesitas ayuda."
     },
     "GENERIC_ERROR": {
       "TITLE": "Error"
@@ -284,36 +270,22 @@
       "DESCRIPTION": "En algunos sistemas, los metadatos pueden no ser visibles en formatos distintos a JPG. Usa herramientas específicas para ver los metadatos si es necesario."
     }
   },
-  "UPSCAYL_CLOUD": {
-    "COMING_SOON": "¡Próximamente!",
-    "CATCHY_PHRASE_1": "¡No más errores, problemas de hardware, compromisos de calidad o largos tiempos de carga!",
-    "CATCHY_PHRASE_2": "🌐 Aumenta en cualquier lugar, en cualquier momento, en cualquier dispositivo\n☁️ No se requiere tarjeta gráfica ni hardware\n👩 Mejora de rostros\n🦋 Más de 10 modelos para elegir\n🏎 5 veces más rápido que Upscayl Desktop\n🎞 Aumento de videos\n💰 Uso comercial\n😴 Aumenta mientras duermes",
-    "ALREADY_REGISTERED_ALERT": "¡Gracias {name}! Parece que tu correo electrónico ya ha sido registrado :D Si no es así, por favor intenta de nuevo.",
-    "ADD_SUCCESS": "¡Gracias por unirte a la lista de espera! Te notificaremos cuando Upscayl Cloud esté listo para ti.",
-    "INCORRECT_FIELDS_ALERT": "Por favor, completa todos los campos correctamente.",
-    "JOIN_WAITLIST": "Únete a la lista de espera",
-    "DONT_SHOW_AGAIN": "NO MOSTRAR DE NUEVO"
-  },
   "ONBOARDING_DIALOG": {
     "NEXT_BUTTON_TITLE": "Siguiente",
     "BACK_BUTTON_TITLE": "Atrás",
     "GET_STARTED_BUTTON_TITLE": "Comenzar",
     "SETTINGS_NOTE": "Siempre puedes cambiar estos ajustes más tarde.",
     "STEP_1": {
-      "TITLE": "Bienvenido a Upscayl 🎉",
+      "TITLE": "Bienvenido a Sharpen Studio",
       "DESCRIPTION": "Vamos a empezar con unos pocos pasos rápidos."
     },
     "STEP_2": {
       "TITLE": "Elige tus preferencias 🎨",
       "DESCRIPTION": "Configura tus ajustes iniciales."
     },
-    "STEP_3": {
-      "TITLE": "¿Cómo uso Upscayl? 🚀",
-      "DESCRIPTION": "Mira este breve video para aprender sobre las nuevas características."
-    },
     "STEP_4": {
       "TITLE": "¡Todo listo! 🎉",
-      "DESCRIPTION": "¡Estás listo para empezar a aumentar imágenes con Upscayl!"
+      "DESCRIPTION": "¡Ya puedes empezar a aumentar imágenes con Sharpen Studio!"
     }
   }
 }

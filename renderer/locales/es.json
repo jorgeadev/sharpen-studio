@@ -288,19 +288,39 @@
   "ONBOARDING_DIALOG": {
     "NEXT_BUTTON_TITLE": "Siguiente",
     "BACK_BUTTON_TITLE": "Atrás",
-    "GET_STARTED_BUTTON_TITLE": "Comenzar",
-    "SETTINGS_NOTE": "Siempre puedes cambiar estos ajustes más tarde.",
-    "STEP_1": {
+    "SKIP_BUTTON_TITLE": "Omitir",
+    "GET_STARTED_BUTTON_TITLE": "Empezar",
+    "WELCOME": {
       "TITLE": "Bienvenido a Sharpen Studio",
-      "DESCRIPTION": "Vamos a empezar con unos pocos pasos rápidos."
+      "DESCRIPTION": "Haz que las imágenes pequeñas o borrosas sean más grandes y nítidas con IA. Cuatro notas rápidas antes de empezar."
     },
-    "STEP_2": {
-      "TITLE": "Elige tus preferencias 🎨",
-      "DESCRIPTION": "Configura tus ajustes iniciales."
+    "OFFLINE": {
+      "TITLE": "Todo se queda en tu computadora",
+      "DESCRIPTION": "Sharpen Studio funciona sin conexión. Nunca necesita internet para ampliar imágenes.",
+      "NO_ACCOUNT": "Sin cuenta y sin inicio de sesión.",
+      "NO_UPLOAD": "Tus imágenes nunca se suben. No se recopila nada sobre ellas.",
+      "GPU": "La ampliación usa tu tarjeta gráfica. Funciona mejor con una tarjeta compatible con Vulkan y un controlador actualizado.",
+      "UPDATES": "La app solo se conecta a internet para buscar una versión nueva."
     },
-    "STEP_4": {
-      "TITLE": "¡Todo listo! 🎉",
-      "DESCRIPTION": "¡Ya puedes empezar a aumentar imágenes con Sharpen Studio!"
+    "FILES": {
+      "TITLE": "Dónde se guardan tus imágenes",
+      "DESCRIPTION": "Tus originales nunca se modifican. Cada resultado es un archivo nuevo.",
+      "EXAMPLE": "Ejemplo",
+      "FOLDER": "Imágenes\\Vacaciones\\",
+      "NEW": "nuevo",
+      "SAME_FOLDER": "Por defecto, el resultado se guarda junto al original, con la escala y el modelo en su nombre.",
+      "BATCH": "En modo por lotes, los resultados van a una carpeta nueva dentro de la carpeta de salida.",
+      "CHANGE": "Para guardarlos en otro lugar, usa Establecer carpeta de salida en el paso 3 de la pestaña Aumentar."
+    },
+    "MODELS": {
+      "TITLE": "Elegir un modelo",
+      "DESCRIPTION": "Cada modelo sirve para un tipo de imagen. Si no estás seguro, empieza con Upscayl Standard.",
+      "STANDARD": "La mayoría de las imágenes. Una buena primera opción.",
+      "LITE": "Más rápido, con un poco menos de detalle.",
+      "HIGH_FIDELITY": "Fotos, con detalle realista y texturas suaves.",
+      "DIGITAL_ART": "Dibujos, ilustraciones y anime.",
+      "NON_COMMERCIAL": "Los modelos marcados como No Comercial no se pueden usar para trabajos pagados.",
+      "COMPARE": "Puedes comparar cada modelo con ejemplos de antes y después al elegirlo en el paso 2."
     }
   }
 }

@@ -36,6 +36,10 @@ pub enum JobEvent {
     Pass { number: u8 },
     /// Batch: image `index` (1-based) of `total` is starting.
     File { index: usize, total: usize, name: String },
+    /// Batch: image `index` was written to `output`.
+    FileDone { index: usize, output: String },
+    /// Batch: image `index` could not be upscaled; the batch goes on.
+    FileFailed { index: usize, message: String },
     /// The engine finished the tiles and is resizing / writing the file.
     Stage { name: String },
     Log { line: String },
@@ -46,6 +50,11 @@ pub enum JobEvent {
     Cancelled,
     Failed { message: String },
 }
+
+/// Folders the user picked or dropped. Only these can be listed for the
+/// batch queue, so the page cannot read the names in any other folder.
+#[derive(Default)]
+struct PickedFolders(Mutex<std::collections::HashSet<PathBuf>>);
 
 /// The custom models folder the UI last chose (it sends it at startup).
 #[derive(Default)]
@@ -64,7 +73,12 @@ fn models_for(app: &AppHandle, custom: &CustomModels, model: &str) -> Result<Pat
 /// Lets the page show this file (or the files in this folder).
 fn allow(app: &AppHandle, path: &Path) {
     let scope = app.asset_protocol_scope();
-    let _ = if path.is_dir() { scope.allow_directory(path, false) } else { scope.allow_file(path) };
+    if path.is_dir() {
+        app.state::<PickedFolders>().0.lock().unwrap().insert(path.to_path_buf());
+        let _ = scope.allow_directory(path, false);
+    } else {
+        let _ = scope.allow_file(path);
+    }
 }
 
 fn send(channel: &Channel<JobEvent>, event: JobEvent) {
@@ -111,8 +125,26 @@ async fn select_image(app: AppHandle) -> Option<String> {
 
 #[tauri::command]
 async fn select_folder(app: AppHandle) -> Option<String> {
+    // Debug builds only: lets the end-to-end tests pick without the dialog.
+    #[cfg(debug_assertions)]
+    if let Ok(path) = std::env::var("SHARPEN_TEST_PICK") {
+        return picked(&app, Some(tauri_plugin_dialog::FilePath::Path(PathBuf::from(path))));
+    }
     let folder = app.dialog().file().set_title("Select a folder").blocking_pick_folder();
     picked(&app, folder)
+}
+
+/// The images a batch of `folder` would upscale, in order (file names only).
+#[tauri::command]
+fn list_batch_inputs(picked: State<'_, PickedFolders>, folder: String) -> Result<Vec<String>, String> {
+    let dir = dunce::simplified(Path::new(&folder)).to_path_buf();
+    if !picked.0.lock().unwrap().contains(&dir) {
+        return Err("Only a folder you picked or dropped can be listed.".into());
+    }
+    Ok(engine::batch_inputs(&dir)?
+        .iter()
+        .filter_map(|p| p.file_name().map(|n| n.to_string_lossy().into_owned()))
+        .collect())
 }
 
 #[tauri::command]
@@ -304,6 +336,7 @@ async fn upscale_folder(
         let output = match request.output_for(input) {
             Ok(o) => o,
             Err(message) => {
+                send(&on_event, JobEvent::FileFailed { index: i + 1, message: message.clone() });
                 failed.push(format!("{name}: {message}"));
                 continue;
             }
@@ -323,6 +356,7 @@ async fn upscale_folder(
                         send(&on_event, JobEvent::MetadataError { message });
                     }
                 }
+                send(&on_event, JobEvent::FileDone { index: i + 1, output: output.to_string_lossy().into_owned() });
             }
             Outcome::Cancelled => {
                 log::info!("batch stopped after {i} of {total} images");
@@ -331,6 +365,7 @@ async fn upscale_folder(
             }
             Outcome::Failed(message) => {
                 send(&on_event, JobEvent::Log { line: format!("{name}: {message}") });
+                send(&on_event, JobEvent::FileFailed { index: i + 1, message: message.clone() });
                 failed.push(format!("{name}: {message}"));
             }
         }
@@ -377,11 +412,13 @@ pub fn run() {
         .plugin(tauri_plugin_notification::init())
         .manage(Runner::default())
         .manage(CustomModels::default())
+        .manage(PickedFolders::default())
         .invoke_handler(tauri::generate_handler![
             select_image,
             select_folder,
             select_custom_models_folder,
             list_custom_models,
+            list_batch_inputs,
             open_folder,
             open_url,
             system_info,

@@ -39,7 +39,13 @@ export type BackendEvents = {
   customModels: string[];
   pasteSaved: string;
   /** Batch: image `index` (1-based) of `total` is starting. Tauri only. */
-  batchFile: { index: number; total: number };
+  batchFile: { index: number; total: number; name?: string };
+  /** Batch queue (Tauri only): one image was written. */
+  batchFileDone: { index: number; output: string };
+  /** Batch queue (Tauri only): one image failed; the batch goes on. */
+  batchFileFailed: { index: number; message: string };
+  /** The running job was stopped (Tauri only). */
+  stopped: void;
   pasteFailed: string;
 };
 
@@ -54,6 +60,11 @@ export interface Backend {
   selectCustomModelsFolder(): Promise<string | null>;
   /** Asks for the models in a folder; the answer arrives as `customModels`. */
   requestCustomModels(folder: string): void;
+  /**
+   * The images a batch of `folder` would upscale, for the queue panel.
+   * null when this backend has no queue panel (Electron, browser preview).
+   */
+  listBatchInputs(folder: string): Promise<string[] | null>;
 
   upscaleImage(payload: ImageUpscaylPayload): void;
   upscaleDouble(payload: DoubleUpscaylPayload): void;

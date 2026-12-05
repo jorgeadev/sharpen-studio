@@ -14,6 +14,7 @@ import getDirectoryFromPath from "@common/get-directory-from-path";
 import { FEATURE_FLAGS } from "@common/feature-flags";
 import { ImageFormat, VALID_IMAGE_FORMATS } from "@/lib/valid-formats";
 import ProgressBar from "./progress-bar";
+import { BatchQueue } from "./batch-queue";
 import InstructionsCard from "./instructions-card";
 import MoreOptionsDrawer from "./more-options-drawer";
 import useUpscaylVersion from "../hooks/use-upscayl-version";
@@ -69,6 +70,10 @@ const MainContent = ({
   const lensSize = useAtomValue(lensSizeAtom);
   const rememberOutputFolder = useAtomValue(rememberOutputFolderAtom);
   const [zoomAmount, setZoomAmount] = useState("100");
+  // Tauri lists the batch folder; then the queue panel shows the batch.
+  const [queueShown, setQueueShown] = useState(false);
+  const showQueue = batchMode && batchFolderPath.length > 0;
+  const queueActive = showQueue && queueShown;
 
   const sanitizedUpscaledImagePath = useMemo(
     () => api.fileUrl(upscaledImagePath),
@@ -234,6 +239,7 @@ const MainContent = ({
       <MacTitlebarDragRegion />
 
       {progress.length > 0 &&
+        !queueActive &&
         upscaledImagePath.length === 0 &&
         upscaledBatchFolderPath.length === 0 && (
           <ProgressBar
@@ -261,7 +267,16 @@ const MainContent = ({
       )}
 
       {/* BATCH UPSCALE SHOW SELECTED FOLDER */}
+      {showQueue && (
+        <BatchQueue
+          folder={batchFolderPath}
+          resultsFolder={upscaledBatchFolderPath}
+          onNames={setQueueShown}
+        />
+      )}
+
       {batchMode &&
+        !queueActive &&
         upscaledBatchFolderPath.length === 0 &&
         batchFolderPath.length > 0 && (
           <p className="text-base-content select-none">
@@ -273,7 +288,7 @@ const MainContent = ({
         )}
       {/* BATCH UPSCALE DONE INFO */}
 
-      {batchMode && upscaledBatchFolderPath.length > 0 && (
+      {batchMode && !queueActive && upscaledBatchFolderPath.length > 0 && (
         <div className="z-50 flex flex-col items-center">
           <p className="text-base-content py-4 font-bold select-none">
             {t("APP.PROGRESS.BATCH.DONE_TITLE")}

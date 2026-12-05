@@ -40,6 +40,7 @@ export function createMockBackend(): Backend & {
 
     getAppVersion: async () => "0.0.0-preview",
     getSystemInfo: async () => ({ platform: "browser" }),
+    listBatchInputs: async () => null,
 
     onFileDrop: () => () => {},
     on: (event, handler) => {

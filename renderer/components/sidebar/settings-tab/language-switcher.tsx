@@ -27,8 +27,8 @@ const LanguageSwitcher = ({ hideLabel = false }: { hideLabel?: boolean }) => {
         value={locale}
         onValueChange={(value) => setLocale(value as keyof typeof locales)}
       >
-        <SelectTrigger className="bg-base-100 dark:bg-base-100 min-w-28 border-none">
-          <SelectValue placeholder="Theme" />
+        <SelectTrigger aria-label={t("SETTINGS.LANGUAGE.TITLE")} className="bg-base-100 dark:bg-base-100 min-w-28 border-none">
+          <SelectValue />
         </SelectTrigger>
         <SelectContent className="bg-background">
           <SelectGroup>

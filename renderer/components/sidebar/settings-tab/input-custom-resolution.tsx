@@ -25,13 +25,14 @@ export function InputCustomResolution() {
         </p>
       </div>
       <div className="mt-2 flex items-center gap-2">
-        <Toggle checked={useCustomWidth} onChange={(checked) => {
+        <Toggle label={t("SETTINGS.CUSTOM_INPUT_RESOLUTION.TITLE")} checked={useCustomWidth} onChange={(checked) => {
             if (!checked) {
               localStorage.removeItem("customWidth");
             }
             setUseCustomWidth(!useCustomWidth);
           }} />
         <input
+          aria-label={t("SETTINGS.CUSTOM_INPUT_RESOLUTION.TITLE")}
           type="number"
           value={customWidth}
           disabled={!useCustomWidth}

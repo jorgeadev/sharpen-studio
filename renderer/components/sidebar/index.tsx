@@ -200,8 +200,10 @@ const Sidebar = ({
         <button
           className="bg-base-100 absolute top-1/2 right-0 z-50 translate-x-1/2 -translate-y-1/2 rounded-full border border-base-content/15 p-2"
           onClick={() => setShowSidebar((prev) => !prev)}
+          aria-label={showSidebar ? t("APP.SIDEBAR.HIDE") : t("APP.SIDEBAR.SHOW")}
+          aria-expanded={showSidebar}
         >
-          <ChevronLeftIcon />
+          <ChevronLeftIcon aria-hidden />
         </button>
 
         {api.platform === "mac" && (

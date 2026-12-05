@@ -270,7 +270,8 @@
   --ss-line: rgba(255, 255, 255, 0.075);
   --ss-line-strong: rgba(255, 255, 255, 0.14);
   --ss-muted: #93929b;
-  --ss-faint: #67666f;
+  /* 4.6:1 or more on every surface (was #67666f, 3.4:1). */
+  --ss-faint: #84838d;
   --ss-amber: #e2b269;
   --ss-amber-soft: rgba(226, 178, 105, 0.14);
   --ss-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
@@ -307,6 +308,12 @@
 [data-theme="sharpen"] .ss-mono {
   font-family: var(--ss-mono);
 }
+/* One focus mark for every control, glass ones included: a thin amber ring. */
+[data-theme="sharpen"] :focus-visible {
+  outline: 1.5px solid var(--ss-amber) !important;
+  outline-offset: 2px !important;
+}
+
 [data-theme="sharpen"] ::selection {
   background: var(--ss-amber-soft);
 }

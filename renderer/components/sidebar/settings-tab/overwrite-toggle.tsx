@@ -16,7 +16,7 @@ const OverwriteToggle = () => {
       <p className="text-xs text-base-content/80">
         {t("SETTINGS.OVERWRITE_TOGGLE.DESCRIPTION")}
       </p>
-      <Toggle checked={overwrite} onChange={() => {
+      <Toggle label={t("SETTINGS.OVERWRITE_TOGGLE.TITLE")} checked={overwrite} onChange={() => {
           setOverwrite((oldValue: boolean) => {
             if (oldValue) {
               localStorage.removeItem("overwrite");

@@ -63,7 +63,7 @@ export function SelectImageScale({
         </p>
       )}
 
-      <Range value={Number(scale)} onChange={(value) => {
+      <Range label={`${t("SETTINGS.IMAGE_SCALE.TITLE")} (${scale}X)`} value={Number(scale)} onChange={(value) => {
           setScale(String(value));
         }} min={1} max={16} step={1} className="mt-2" disabled={useCustomWidth} />
     </div>

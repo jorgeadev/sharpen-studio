@@ -44,7 +44,7 @@ const CopyMetadataToggle = ({ saveImageAs, setExportType }: CopyMetadataTogglePr
       <p className="text-xs text-base-content/80" id="copy-metadata-description">
         {t("SETTINGS.COPY_METADATA.DESCRIPTION")}
       </p>
-      <Toggle checked={copyMetadata} onChange={handleToggle} />
+      <Toggle label={t("SETTINGS.COPY_METADATA.TITLE")} checked={copyMetadata} onChange={handleToggle} />
       {copyMetadata && !["jpg", "jpeg"].includes(saveImageAs.toLowerCase()) && (
         <p className="text-xs text-warning">
           {t("WARNING.METADATA_FORMAT.DESCRIPTION")}
@@ -69,7 +69,7 @@ const CopyMetadataToggle = ({ saveImageAs, setExportType }: CopyMetadataTogglePr
               <Button variant="ghost" size="sm" 
                  
                 onClick={() => setShowSuggestModal(false)}
-                aria-label="Close">
+                aria-label={t("APP.DIALOG_BOX.CLOSE")}>
                 ×
               </Button>
             </div>

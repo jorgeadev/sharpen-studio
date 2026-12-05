@@ -17,7 +17,7 @@ const TurnOffNotificationsToggle = () => {
       <p className="text-xs text-base-content/80">
         {t("SETTINGS.TURN_OFF_NOTIFICATIONS.DESCRIPTION")}
       </p>
-      <Toggle checked={turnOffNotifications} onChange={() => {
+      <Toggle label={t("SETTINGS.TURN_OFF_NOTIFICATIONS.TITLE")} checked={turnOffNotifications} onChange={() => {
           setTurnOffNotifications(!turnOffNotifications);
         }} />
     </div>

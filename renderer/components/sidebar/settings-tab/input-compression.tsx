@@ -27,7 +27,7 @@ export function InputCompression({
           {t("SETTINGS.IMAGE_COMPRESSION.DESCRIPTION")}
         </p>
       )}
-      <Range value={Number(compression)} onChange={handleCompressionChange} min={0} max={100} className="w-full max-w-xs" />
+      <Range label={t("SETTINGS.IMAGE_COMPRESSION.TITLE", { compression: String(compression) })} value={Number(compression)} onChange={handleCompressionChange} min={0} max={100} className="w-full max-w-xs" />
     </div>
   );
 }

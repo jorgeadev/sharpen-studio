@@ -13,7 +13,7 @@ export function InputGpuId({ gpuId, handleGpuIdChange }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-sm font-medium">{t("SETTINGS.GPU_ID_INPUT.TITLE")}</p>
+      <label htmlFor="gpu-id" className="text-sm font-medium">{t("SETTINGS.GPU_ID_INPUT.TITLE")}</label>
       <p className="text-xs text-base-content/80">
         {t("SETTINGS.GPU_ID_INPUT.DESCRIPTION")}
       </p>
@@ -23,8 +23,9 @@ export function InputGpuId({ gpuId, handleGpuIdChange }) {
         </p>
       )}
       <input
+        id="gpu-id"
         type="text"
-        placeholder="Type here"
+        placeholder={t("SETTINGS.GPU_ID_INPUT.PLACEHOLDER")}
         className="ss-input w-full max-w-xs"
         value={gpuId}
         onChange={handleGpuIdChange}

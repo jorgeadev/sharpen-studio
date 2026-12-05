@@ -62,7 +62,7 @@ function OfflineStep() {
             <p className="text-xs tracking-widest uppercase">{t("SETTINGS.AUTO_UPDATE.TITLE")}</p>
             <p className="text-base-content/60 text-xs">{t("ONBOARDING_DIALOG.OFFLINE.UPDATES")}</p>
           </div>
-          <Toggle checked={autoUpdate} onChange={setAutoUpdate} aria-label={t("SETTINGS.AUTO_UPDATE.TITLE")} />
+          <Toggle checked={autoUpdate} onChange={setAutoUpdate} label={t("SETTINGS.AUTO_UPDATE.TITLE")} />
         </div>
       )}
     </Panel>

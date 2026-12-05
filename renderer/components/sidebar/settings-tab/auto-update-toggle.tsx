@@ -13,7 +13,7 @@ const AutoUpdateToggle = () => {
       <p className="text-xs text-base-content/80">
         {t("SETTINGS.AUTO_UPDATE.DESCRIPTION")}
       </p>
-      <Toggle checked={autoUpdate} onChange={() => {
+      <Toggle label={t("SETTINGS.AUTO_UPDATE.TITLE")} checked={autoUpdate} onChange={() => {
           setAutoUpdate((prev) => !prev);
         }} />
     </div>

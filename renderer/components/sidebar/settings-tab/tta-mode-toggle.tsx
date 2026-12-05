@@ -13,7 +13,7 @@ const TTAModeToggle = () => {
       <p className="text-xs text-base-content/80">
         {t("SETTINGS.TTA_MODE.DESCRIPTION")}
       </p>
-      <Toggle checked={ttaMode} onChange={() => {
+      <Toggle label={t("SETTINGS.TTA_MODE.TITLE")} checked={ttaMode} onChange={() => {
           setTTAMode(!ttaMode);
         }} />
     </div>

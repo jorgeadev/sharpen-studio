@@ -9,7 +9,7 @@ function Footer() {
   const t = useAtomValue(translationAtom);
 
   return (
-    <div className="p-2 text-center text-xs text-base-content/50">
+    <div className="ss-mono border-t border-base-content/10 px-4 py-2.5 text-center text-[10px] text-base-content/40">
       {news && !news?.data?.dontShow && (
         <button
           className="badge badge-neutral mb-2"

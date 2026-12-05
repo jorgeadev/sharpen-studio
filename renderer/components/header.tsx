@@ -15,16 +15,16 @@ export default function Header({ version }: { version: string }) {
       data-tooltip-id="tooltip"
       data-tooltip-content={t("HEADER.GITHUB_BUTTON_TITLE")}
     >
-      <div className="flex items-center gap-3 px-5 py-5">
-        <UpscaylSVGLogo className="inline-block h-14 w-14" />
+      <div className="flex items-center gap-3 border-b border-base-content/10 px-5 py-4">
+        <UpscaylSVGLogo className="inline-block h-10 w-10" />
         <div className="flex flex-col justify-center">
-          <h1 className="text-3xl font-bold">
+          <h1 className="text-2xl leading-none">
             {t("TITLE")}{" "}
-            <span className="text-xs">
+            <span className="ss-mono text-[10px] text-base-content/40">
               {version} {FEATURE_FLAGS.APP_STORE_BUILD && "Mac"}
             </span>
           </h1>
-          <p className="">{t("HEADER.DESCRIPTION")}</p>
+          <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-base-content/40">{t("HEADER.DESCRIPTION")}</p>
         </div>
       </div>
     </a>

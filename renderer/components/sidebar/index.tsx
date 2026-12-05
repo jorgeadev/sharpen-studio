@@ -204,10 +204,10 @@ const Sidebar = ({
       />
 
       <div
-        className={`relative flex h-screen min-w-[350px] max-w-[350px] flex-col bg-base-100 ${showSidebar ? "" : "hidden"}`}
+        className={`relative flex h-screen min-w-[350px] max-w-[350px] flex-col border-r border-base-content/10 bg-base-100 ${showSidebar ? "" : "hidden"}`}
       >
         <button
-          className="absolute -right-0 top-1/2 z-50 -translate-y-1/2 translate-x-1/2 rounded-full bg-base-100 p-4"
+          className="absolute -right-0 top-1/2 z-50 -translate-y-1/2 translate-x-1/2 rounded-full border border-base-content/15 bg-base-100 p-2"
           onClick={() => setShowSidebar((prev) => !prev)}
         >
           <ChevronLeftIcon />

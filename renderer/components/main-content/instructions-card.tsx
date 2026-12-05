@@ -6,8 +6,8 @@ function InstructionsCard({ version, batchMode }) {
   const t = useAtomValue(translationAtom);
 
   return (
-    <div className="flex flex-col items-center gap-4 rounded-btn bg-base-200 p-4">
-      <p className="text-lg font-semibold">
+    <div className="flex flex-col items-center gap-4 rounded-box border border-base-content/10 bg-base-300/60 p-6">
+      <p className="ss-serif text-[22px]">
         {batchMode
           ? t("APP.RIGHT_PANE_INFO.SELECT_FOLDER")
           : t("APP.RIGHT_PANE_INFO.SELECT_IMAGE")}

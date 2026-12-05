@@ -5,6 +5,7 @@ import { themeChange } from "theme-change";
 
 const SelectTheme = ({ hideLabel }: { hideLabel?: boolean }) => {
   const availableThemes = [
+    { label: "sharpen", value: "sharpen" },
     { label: "upscayl", value: "upscayl" },
     { label: "light", value: "light" },
     { label: "dark", value: "dark" },

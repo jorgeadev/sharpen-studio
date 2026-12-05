@@ -304,3 +304,299 @@
     -webkit-transform: perspective(120px) rotateX(-360deg) rotateY(-359.9deg);
   }
 }
+
+/* ===================================================================
+   Sharpen Studio theme: dark studio UI with hairline borders.
+   Tokens follow the Darkslide reference: near-black surfaces,
+   1px lines at 7.5% / 14% white, amber accent, serif headings,
+   mono for metadata. Scoped so the other daisyUI themes are untouched.
+   =================================================================== */
+[data-theme="sharpen"] {
+  --ss-line: rgba(255, 255, 255, 0.075);
+  --ss-line-strong: rgba(255, 255, 255, 0.14);
+  --ss-muted: #93929b;
+  --ss-faint: #67666f;
+  --ss-amber: #e2b269;
+  --ss-amber-soft: rgba(226, 178, 105, 0.14);
+  --ss-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --ss-sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, system-ui,
+    sans-serif;
+  --ss-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas,
+    monospace;
+
+  background:
+    radial-gradient(1200px 700px at 12% -10%, rgba(226, 178, 105, 0.055), transparent 60%),
+    radial-gradient(900px 600px at 100% 110%, rgba(110, 140, 190, 0.045), transparent 65%),
+    #08080a;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* film grain, very faint */
+[data-theme="sharpen"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+}
+
+[data-theme="sharpen"] * {
+  font-family: var(--ss-sans);
+  border-color: var(--ss-line);
+}
+[data-theme="sharpen"] code,
+[data-theme="sharpen"] .ss-mono {
+  font-family: var(--ss-mono);
+}
+[data-theme="sharpen"] ::selection {
+  background: var(--ss-amber-soft);
+}
+
+/* headings: light serif */
+[data-theme="sharpen"] h1,
+[data-theme="sharpen"] h2,
+[data-theme="sharpen"] .ss-serif {
+  font-family: var(--ss-serif);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* step labels become small uppercase eyebrows */
+[data-theme="sharpen"] .step-heading {
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--ss-faint);
+}
+
+/* ---------------------------------------------------------- buttons */
+[data-theme="sharpen"] .btn {
+  height: 34px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--ss-line-strong);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #ecebe7;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-transform: none;
+  box-shadow: none;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.1s;
+}
+[data-theme="sharpen"] .btn:hover {
+  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+[data-theme="sharpen"] .btn:active {
+  transform: translateY(1px);
+}
+[data-theme="sharpen"] .btn-secondary,
+[data-theme="sharpen"] .btn-accent {
+  height: 40px;
+  min-height: 40px;
+  border-color: var(--ss-amber);
+  background: var(--ss-amber);
+  color: #191307;
+  font-size: 13.5px;
+  font-weight: 650;
+}
+[data-theme="sharpen"] .btn-secondary:hover,
+[data-theme="sharpen"] .btn-accent:hover {
+  border-color: #eec07a;
+  background: #eec07a;
+}
+[data-theme="sharpen"] .btn-outline {
+  background: transparent;
+}
+[data-theme="sharpen"] .bg-gradient-blue {
+  background-image: none;
+}
+
+/* ---------------------------------------------------------- tabs: underline */
+[data-theme="sharpen"] .tabs-boxed {
+  width: calc(100% - 28px);
+  margin: 0 14px 4px;
+  padding: 0;
+  gap: 4px;
+  border-bottom: 1px solid var(--ss-line);
+  border-radius: 0;
+  background: transparent;
+}
+[data-theme="sharpen"] .tabs-boxed .tab {
+  height: auto;
+  margin-bottom: -1px;
+  padding: 14px 10px 11px;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ss-faint);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+[data-theme="sharpen"] .tabs-boxed .tab-active,
+[data-theme="sharpen"] .tabs-boxed .tab-active:not(.tab-disabled):not([disabled]) {
+  border-bottom-color: var(--ss-amber);
+  background: transparent !important;
+  color: #ecebe7 !important;
+}
+
+/* ---------------------------------------------------------- form controls */
+[data-theme="sharpen"] .select,
+[data-theme="sharpen"] .input,
+[data-theme="sharpen"] .textarea {
+  min-height: 32px;
+  height: 32px;
+  border: 1px solid var(--ss-line);
+  border-radius: 7px;
+  background-color: #0d0d10;
+  font-size: 12px;
+  outline: none;
+}
+[data-theme="sharpen"] .textarea {
+  height: auto;
+}
+[data-theme="sharpen"] .select:focus,
+[data-theme="sharpen"] .input:focus,
+[data-theme="sharpen"] .textarea:focus {
+  border-color: var(--ss-amber);
+  outline: none;
+}
+[data-theme="sharpen"] .toggle {
+  --tglbg: #0d0d10;
+  border: 1px solid var(--ss-line-strong);
+  color: var(--ss-muted);
+}
+[data-theme="sharpen"] .toggle:checked {
+  border-color: var(--ss-amber);
+  color: var(--ss-amber);
+}
+[data-theme="sharpen"] .checkbox {
+  border: 1px solid var(--ss-line-strong);
+  border-radius: 4px;
+}
+[data-theme="sharpen"] .checkbox:checked {
+  --chkbg: #e2b269;
+  --chkfg: #191307;
+  border-color: var(--ss-amber);
+}
+[data-theme="sharpen"] input[type="range"] {
+  accent-color: var(--ss-amber);
+}
+[data-theme="sharpen"] .range {
+  height: 14px;
+  --range-shdw: #e2b269;
+}
+
+/* react-select (model picker) */
+[data-theme="sharpen"] .react-select-container .react-select__control {
+  height: 34px;
+  min-height: 34px;
+  border: 1px solid var(--ss-line-strong) !important;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+}
+[data-theme="sharpen"] .react-select-container .react-select__single-value,
+[data-theme="sharpen"] .react-select-container .react-select__input-container {
+  font-size: 12.5px;
+  font-weight: 500;
+  text-transform: none;
+  color: #ecebe7;
+}
+[data-theme="sharpen"] .react-select-container .react-select__menu {
+  border: 1px solid var(--ss-line-strong);
+  border-radius: 9px;
+  background: #101014;
+  font-weight: 500;
+  text-transform: none;
+}
+[data-theme="sharpen"] .react-select-container .react-select__option {
+  background: transparent;
+}
+[data-theme="sharpen"] .react-select-container .react-select__option--is-selected {
+  background: var(--ss-amber-soft);
+  color: var(--ss-amber);
+}
+
+/* ---------------------------------------------------------- badges, chips */
+[data-theme="sharpen"] .badge {
+  border: 1px solid var(--ss-line);
+  background: rgba(255, 255, 255, 0.022);
+  color: var(--ss-muted);
+  font-size: 10.5px;
+}
+[data-theme="sharpen"] .badge-primary {
+  border-color: rgba(226, 178, 105, 0.4);
+  background: var(--ss-amber-soft);
+  color: var(--ss-amber);
+  font-family: var(--ss-mono);
+}
+
+/* ---------------------------------------------------------- surfaces */
+[data-theme="sharpen"] .modal-box,
+[data-theme="sharpen"] [role="dialog"] {
+  border: 1px solid var(--ss-line-strong);
+  border-radius: 14px;
+  background: #0c0c10;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+[data-theme="sharpen"] .modal-backdrop,
+[data-theme="sharpen"] .modal {
+  background-color: rgba(0, 0, 0, 0.62);
+}
+[data-theme="sharpen"] .toast,
+[data-theme="sharpen"] li[role="status"] {
+  border: 1px solid var(--ss-line-strong);
+  border-radius: 8px;
+  background: #15151b;
+}
+[data-theme="sharpen"] .react-tooltip {
+  border: 1px solid var(--ss-line-strong);
+  border-radius: 7px;
+  background: #15151b !important;
+  color: #ecebe7;
+  font-size: 11.5px;
+}
+
+/* image comparison handle: thin amber line */
+[data-theme="sharpen"] .__rcs-handle-line {
+  width: 1px !important;
+  background: #e2b269 !important;
+  box-shadow: none !important;
+}
+[data-theme="sharpen"] .__rcs-handle-button {
+  border: 1px solid #e2b269 !important;
+  background: #14110b !important;
+  color: #e2b269 !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* ---------------------------------------------------------- scrollbars */
+[data-theme="sharpen"] ::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+[data-theme="sharpen"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+[data-theme="sharpen"] ::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  background-clip: padding-box;
+}
+[data-theme="sharpen"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+  background-clip: padding-box;
+}

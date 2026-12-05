@@ -240,3 +240,8 @@ By Nayam Amarshe and TGS963\
 Made with 🖱 & ⌨
 
 </div>
+
+> [!NOTE]
+> Use **Node.js 22 LTS** (see `.nvmrc`). Under Node 26, Electron's installer
+> stops extracting partway through without an error, and `pnpm dev` then fails
+> with `Error: Electron uninstall`.

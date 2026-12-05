@@ -158,6 +158,9 @@
   },
   "packageManager": "pnpm@12.18.0",
   "engines": {
-    "node": ">=20"
+    "node": ">=22 <25"
+  },
+  "volta": {
+    "node": "22.21.1"
   }
 }

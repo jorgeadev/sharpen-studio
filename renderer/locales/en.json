@@ -287,19 +287,39 @@
   "ONBOARDING_DIALOG": {
     "NEXT_BUTTON_TITLE": "Next",
     "BACK_BUTTON_TITLE": "Back",
-    "GET_STARTED_BUTTON_TITLE": "Get Started",
-    "SETTINGS_NOTE": "You can always change these settings later.",
-    "STEP_1": {
+    "SKIP_BUTTON_TITLE": "Skip",
+    "GET_STARTED_BUTTON_TITLE": "Start upscaling",
+    "WELCOME": {
       "TITLE": "Welcome to Sharpen Studio",
-      "DESCRIPTION": "Let's get you started with a few quick steps."
+      "DESCRIPTION": "Make small or blurry images larger and sharper with AI. Four quick notes before you start."
     },
-    "STEP_2": {
-      "TITLE": "Choose Your Preferences 🎨",
-      "DESCRIPTION": "Configure your initial settings."
+    "OFFLINE": {
+      "TITLE": "Everything stays on your computer",
+      "DESCRIPTION": "Sharpen Studio works offline. It never needs the internet to upscale.",
+      "NO_ACCOUNT": "No account and no sign-in.",
+      "NO_UPLOAD": "Your images are never uploaded. Nothing about them is collected.",
+      "GPU": "The upscaling runs on your graphics card. A card with Vulkan support and an up-to-date driver works best.",
+      "UPDATES": "The only time the app goes online is to check for a new version."
     },
-    "STEP_4": {
-      "TITLE": "You're All Set! 🎉",
-      "DESCRIPTION": "You're ready to start upscaling images with Sharpen Studio."
+    "FILES": {
+      "TITLE": "Where your images are saved",
+      "DESCRIPTION": "Your originals are never changed. Each result is a new file.",
+      "EXAMPLE": "Example",
+      "FOLDER": "Pictures\\Holiday\\",
+      "NEW": "new",
+      "SAME_FOLDER": "By default, a result is saved next to the original, with the scale and model in its name.",
+      "BATCH": "In batch mode, the results go to a new folder inside the output folder.",
+      "CHANGE": "To save somewhere else, use Set Output Folder in step 3 of the Upscale tab."
+    },
+    "MODELS": {
+      "TITLE": "Choosing a model",
+      "DESCRIPTION": "Each model suits a different kind of image. When unsure, start with Upscayl Standard.",
+      "STANDARD": "Most images. A good first choice.",
+      "LITE": "Faster, with slightly less detail.",
+      "HIGH_FIDELITY": "Photos, with realistic detail and smooth textures.",
+      "DIGITAL_ART": "Drawings, illustrations and anime.",
+      "NON_COMMERCIAL": "Models marked Non-Commercial may not be used for paid work.",
+      "COMPARE": "You can compare every model with before-and-after samples when you pick one in step 2."
     }
   }
 }

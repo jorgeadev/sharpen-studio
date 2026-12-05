@@ -103,8 +103,38 @@ module.exports = {
     require("@tailwindcss/typography"),
   ],
   daisyui: {
-    darkTheme: "upscayl",
+    darkTheme: "sharpen",
     themes: [
+      {
+        // Sharpen Studio: near-black studio UI, hairline borders, amber accent.
+        sharpen: {
+          primary: "#16161c", // quiet surface buttons (outlined by CSS)
+          "primary-content": "#ecebe7",
+          secondary: "#e2b269", // amber: the main call to action
+          "secondary-content": "#191307",
+          accent: "#e2b269",
+          "accent-content": "#191307",
+          neutral: "#14141a",
+          "neutral-content": "#93929b",
+          "base-100": "#0d0d10",
+          "base-200": "#08080a",
+          "base-300": "#101014",
+          "base-content": "#ecebe7",
+          info: "#8fb4d9",
+          success: "#7cc7a6",
+          warning: "#e2b269",
+          error: "#e08a86",
+          "--rounded-box": "10px",
+          "--rounded-btn": "8px",
+          "--rounded-badge": "999px",
+          "--animation-btn": "0.15s",
+          "--animation-input": "0.15s",
+          "--btn-focus-scale": "1",
+          "--border-btn": "1px",
+          "--tab-border": "1px",
+          "--tab-radius": "0",
+        },
+      },
       {
         upscayl: {
           primary: "#334155",

@@ -22,7 +22,9 @@
       "TITLE": "ADD CUSTOM MODELS",
       "BUTTON_FOLDER": "Select Folder",
       "DESCRIPTION": "You can add your own models easily. For more details:",
-      "LINK_TITLE": "Custom Models Repository"
+      "LINK_TITLE": "Custom Models Repository",
+      "LICENSE_WARNING_TITLE": "Check the model licences",
+      "LICENSE_WARNING": "Custom models come with their own licences. Many allow personal use only. Check each model's licence before using its results commercially."
     },
     "CUSTOM_INPUT_RESOLUTION": {
       "TITLE": "CUSTOM OUTPUT WIDTH",

@@ -1,4 +1,6 @@
 import React, { useEffect } from "react";
+import { useSetAtom } from "jotai";
+import { progressAtom } from "@/atoms/user-settings-atom";
 import SharpenLogo from "@/components/icons/sharpen-logo";
 import { useAtomValue } from "jotai";
 import { translationAtom } from "@/atoms/translations-atom";
@@ -18,6 +20,9 @@ function ProgressBar({
   resetImagePaths: () => void;
 }) {
   const [batchProgress, setBatchProgress] = React.useState(0);
+  // "3/200" when the backend reports each image (Tauri).
+  const [batchPosition, setBatchPosition] = React.useState<string | null>(null);
+  const setProgress = useSetAtom(progressAtom);
   const t = useAtomValue(translationAtom);
   const logit = useLogger();
 
@@ -29,8 +34,15 @@ function ProgressBar({
     }
   }, [progress]);
 
+  useEffect(
+    () => api.on("batchFile", ({ index, total }) => setBatchPosition(`${index}/${total}`)),
+    [],
+  );
+
   const stopHandler = () => {
     api.stop();
+    // No backend reports the stop back; close the overlay here.
+    setProgress("");
     logit("🛑 Stopping Upscayl");
   };
 
@@ -56,7 +68,7 @@ function ProgressBar({
 
         <p className="rounded-full px-2 pb-2 font-bold">
           {batchMode &&
-            `${t("APP.PROGRESS_BAR.BATCH_UPSCAYL_IN_PROGRESS_TITLE")} ${batchProgress}`}
+            `${t("APP.PROGRESS_BAR.BATCH_UPSCAYL_IN_PROGRESS_TITLE")} ${batchPosition ?? batchProgress}`}
         </p>
 
         <div className="flex flex-col items-center gap-1">

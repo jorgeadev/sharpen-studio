@@ -98,7 +98,8 @@ export function createElectronBackend(): Backend {
         return () => offs.forEach((off) => off());
       }
       const channel = SIMPLE[event];
-      if (!channel) throw new Error(`Unknown backend event: ${event}`);
+      // Events the Electron build never sends (batchFile): nothing to listen to.
+      if (!channel) return () => {};
       return listen(channel, handler as (data: unknown) => void);
     },
   };

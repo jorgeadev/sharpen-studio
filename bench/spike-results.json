@@ -1,0 +1,98 @@
+{
+  "output_matches_baseline": {
+    "pass": true,
+    "detail": [
+      {
+        "image": "baboon.png",
+        "match": true,
+        "orphans": 0
+      },
+      {
+        "image": "photo-street.jpeg",
+        "match": true,
+        "orphans": 0
+      },
+      {
+        "image": "sample-digital-art-4x.webp",
+        "match": true,
+        "orphans": 0
+      },
+      {
+        "image": "sample-high-fidelity-4x.webp",
+        "match": true,
+        "orphans": 0
+      },
+      {
+        "image": "sample-remacri-4x.webp",
+        "match": true,
+        "orphans": 0
+      },
+      {
+        "image": "sample-ultramix-balanced-4x.webp",
+        "match": true,
+        "orphans": 0
+      },
+      {
+        "image": "sample-ultrasharp-4x.webp",
+        "match": true,
+        "orphans": 0
+      },
+      {
+        "image": "sample-upscayl-lite-4x.webp",
+        "match": true,
+        "orphans": 0
+      },
+      {
+        "image": "sample-upscayl-standard-4x.webp",
+        "match": true,
+        "orphans": 0
+      },
+      {
+        "image": "ui-screenshot.png",
+        "match": true,
+        "orphans": 0
+      }
+    ]
+  },
+  "progress_at_least_1_per_s": {
+    "pass": true,
+    "detail": {
+      "progress_events": 96,
+      "max_gap_during_tiles_ms": 223,
+      "silent_model_load_ms": 1291,
+      "silent_save_ms": 2037,
+      "total_ms": 9069
+    }
+  },
+  "cancel_under_2s_no_orphan": {
+    "pass": true,
+    "detail": {
+      "outcome": {
+        "killToExitMs": 144,
+        "kind": "cancelled"
+      },
+      "orphans": 0,
+      "partial_file_left": false
+    }
+  },
+  "quit_mid_job_no_orphan": {
+    "pass": true,
+    "detail": {
+      "orphans": 0
+    }
+  },
+  "clear_error_without_gpu": {
+    "pass": true,
+    "detail": {
+      "kind": "failed",
+      "message": "No usable GPU was found. Sharpen Studio needs a graphics card with Vulkan support and an up-to-date driver. Try another GPU in Settings, or update your graphics driver."
+    }
+  },
+  "missing_input_reported_as_failure": {
+    "pass": true,
+    "detail": {
+      "kind": "failed",
+      "message": "The image could not be opened. It may have been moved, or it is not a PNG, JPG or WebP file."
+    }
+  }
+}

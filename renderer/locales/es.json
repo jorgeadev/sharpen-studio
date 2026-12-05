@@ -9,11 +9,16 @@
     "NEWS_TITLE": "NOTICIAS DE UPSCAYL",
     "COPYRIGHT": "Copyright ©",
     "TITLE": "Por ",
-    "LINK_TITLE": "El equipo de Upscayl"
+    "LINK_TITLE": "El equipo de Upscayl",
+    "SOURCE_CODE": "Código fuente",
+    "BASED_ON": "Basado en",
+    "LICENSE": "Licencia"
   },
   "SETTINGS": {
     "TITLE": "Ajustes",
-    "CHANGE_LANGUAGE": { "TITLE": "Cambiar idioma" },
+    "CHANGE_LANGUAGE": {
+      "TITLE": "Cambiar idioma"
+    },
     "IMAGE_COMPRESSION": {
       "TITLE": "Compresión de imagen",
       "DESCRIPTION": "La compresión PNG es sin pérdida, por lo que puede que no reduzca el tamaño del archivo significativamente y los valores de compresión más altos podrían afectar el rendimiento. La compresión JPG y WebP es con pérdida."

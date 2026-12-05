@@ -3,7 +3,6 @@ import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import {
   batchModeAtom,
   compressionAtom,
-  dontShowCloudModalAtom,
   noImageProcessingAtom,
   savedOutputPathAtom,
   overwriteAtom,
@@ -30,7 +29,6 @@ import {
 import UpscaylSteps from "./upscayl-tab/upscayl-steps";
 import SettingsTab from "./settings-tab";
 import Footer from "../footer";
-import { NewsModal } from "../news-modal";
 import Tabs from "../tabs";
 import Header from "../header";
 import { ChevronLeftIcon } from "lucide-react";
@@ -74,7 +72,6 @@ const Sidebar = ({
   const [saveImageAs, setSaveImageAs] = useAtom(saveImageAsAtom);
 
   const [selectedTab, setSelectedTab] = useState(0);
-  const [showCloudModal, setShowCloudModal] = useState(false);
 
   // ATOMIC STATES
   const overwrite = useAtomValue(overwriteAtom);
@@ -84,7 +81,6 @@ const Sidebar = ({
   const [batchMode, setBatchMode] = useAtom(batchModeAtom);
   const logData = useAtomValue(logAtom);
   const [scale] = useAtom(scaleAtom);
-  const setDontShowCloudModal = useSetAtom(dontShowCloudModalAtom);
   const noImageProcessing = useAtomValue(noImageProcessingAtom);
   const customWidth = useAtomValue(customWidthAtom);
   const useCustomWidth = useAtomValue(useCustomWidthAtom);
@@ -216,8 +212,6 @@ const Sidebar = ({
 
         <Header version={version} />
 
-        <NewsModal />
-
         <Tabs selectedTab={selectedTab} setSelectedTab={setSelectedTab} />
 
         {selectedTab === 0 && (
@@ -246,9 +240,6 @@ const Sidebar = ({
             saveImageAs={saveImageAs}
             setSaveImageAs={setSaveImageAs}
             logData={logData}
-            show={showCloudModal}
-            setShow={setShowCloudModal}
-            setDontShowCloudModal={setDontShowCloudModal}
           />
         )}
         <Footer />

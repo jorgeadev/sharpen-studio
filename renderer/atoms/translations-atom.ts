@@ -22,7 +22,10 @@ import { atomWithStorage } from "jotai/utils";
 type Translations = typeof en;
 type Locales = "ar" | "en" | "tr" | "ru" | "uk" | "ja" | "zh" | "es" | "fr" | "de" | "vi" | "pt" | "ptBR" | "id" | "caVAL" | "hu" | "pl";
 
-const translations: Record<Locales, Translations> = {
+// Every locale may lag behind English; missing strings fall back to English.
+type DeepPartial<T> = { [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K] };
+
+const translations: Record<Locales, DeepPartial<Translations>> = {
   ar,
   en,
   tr,
@@ -53,9 +56,9 @@ type NestedKeyOf<Object> = Object extends object
 
 // Utility function to access nested translation keys
 const getNestedTranslation = (
-  obj: Translations,
+  obj: DeepPartial<Translations>,
   key: NestedKeyOf<Translations>,
-): string => {
+): string | undefined => {
   // Split the key into an array of nested parts
   const keyParts = key.split(".");
 
@@ -65,8 +68,8 @@ const getNestedTranslation = (
     return currentObj && currentObj[part];
   }, obj);
 
-  // Return the found translation or the original key if not found
-  return result || key;
+  // Return the found translation, or undefined so the caller can fall back
+  return typeof result === "string" ? result : undefined;
 };
 
 // Atom to store the current locale
@@ -80,7 +83,11 @@ export const translationAtom = atom((get) => {
     key: NestedKeyOf<Translations>,
     params: Record<string, string> = {},
   ): string => {
-    const template = getNestedTranslation(translations[locale], key);
+    // Fall back to English, then to the key, when a locale lacks a string
+    const template =
+      getNestedTranslation(translations[locale], key) ??
+      getNestedTranslation(translations.en, key) ??
+      key;
 
     // Replace placeholders with parameters, e.g., {name} => John
     return Object.keys(params).reduce(

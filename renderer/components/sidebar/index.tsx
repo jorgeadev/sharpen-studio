@@ -147,7 +147,7 @@ const Sidebar = ({
           ...prev,
           totalUpscayls: prev.totalUpscayls + 1,
           lastUsedAt: new Date().getTime(),
-          batchUpscayls: prev.doubleUpscayls + 1,
+          batchUpscayls: prev.batchUpscayls + 1,
         }));
         logit("🏁 FOLDER_UPSCAYL");
       } else {

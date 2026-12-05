@@ -8,6 +8,8 @@ type JobEvent =
   | { kind: "progress"; percent: number }
   | { kind: "pass"; number: number }
   | { kind: "file"; index: number; total: number; name: string }
+  | { kind: "fileDone"; index: number; output: string }
+  | { kind: "fileFailed"; index: number; message: string }
   | { kind: "stage"; name: string }
   | { kind: "log"; line: string }
   | { kind: "warning"; message: string }
@@ -46,8 +48,14 @@ export function createTauriBackend(): Backend {
           emit("progress", { mode, data: "0.00%" });
           break;
         case "file":
-          emit("batchFile", { index: event.index, total: event.total });
+          emit("batchFile", { index: event.index, total: event.total, name: event.name });
           emit("log", `[${event.index}/${event.total}] ${event.name}`);
+          break;
+        case "fileDone":
+          emit("batchFileDone", { index: event.index, output: event.output });
+          break;
+        case "fileFailed":
+          emit("batchFileFailed", { index: event.index, message: event.message });
           break;
         case "stage":
           emit("finishing");
@@ -66,6 +74,7 @@ export function createTauriBackend(): Backend {
           break;
         case "cancelled":
           emit("log", "Upscale stopped");
+          emit("stopped");
           break;
         case "failed":
           emit("error", event.message);
@@ -112,6 +121,7 @@ export function createTauriBackend(): Backend {
 
     getAppVersion: () => getVersion(),
     getSystemInfo: () => invoke<SystemInfo>("system_info"),
+    listBatchInputs: (folder) => invoke<string[]>("list_batch_inputs", { folder }),
 
     onFileDrop: (handler) => {
       // Rust handles the drop (so it can allow the file for the image viewer)

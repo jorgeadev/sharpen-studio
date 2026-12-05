@@ -228,6 +228,21 @@
     },
     "DIALOG_BOX": {
       "CLOSE": "Close"
+    },
+    "BATCH_QUEUE": {
+      "TITLE": "Batch queue",
+      "SUMMARY_READY": "{total} images ready. Click Upscale to start.",
+      "SUMMARY_RUNNING": "Upscaling image {current} of {total}",
+      "SUMMARY_FINISHED": "Finished: {done} of {total} images upscaled",
+      "SUMMARY_STOPPED": "Stopped: {done} of {total} images upscaled",
+      "FAILED_COUNT": "{failed} failed",
+      "STATUS": {
+        "QUEUED": "Queued",
+        "RUNNING": "Upscaling",
+        "DONE": "Done",
+        "FAILED": "Failed",
+        "NOTPROCESSED": "Not processed"
+      }
     }
   },
   "ERRORS": {

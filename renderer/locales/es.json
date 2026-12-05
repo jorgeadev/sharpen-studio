@@ -229,6 +229,21 @@
     },
     "DIALOG_BOX": {
       "CLOSE": "Cerrar"
+    },
+    "BATCH_QUEUE": {
+      "TITLE": "Cola por lotes",
+      "SUMMARY_READY": "{total} imágenes listas. Haz clic en Aumentar para empezar.",
+      "SUMMARY_RUNNING": "Aumentando la imagen {current} de {total}",
+      "SUMMARY_FINISHED": "Terminado: {done} de {total} imágenes aumentadas",
+      "SUMMARY_STOPPED": "Detenido: {done} de {total} imágenes aumentadas",
+      "FAILED_COUNT": "{failed} con error",
+      "STATUS": {
+        "QUEUED": "En cola",
+        "RUNNING": "Aumentando",
+        "DONE": "Hecho",
+        "FAILED": "Error",
+        "NOTPROCESSED": "Sin procesar"
+      }
     }
   },
   "ERRORS": {

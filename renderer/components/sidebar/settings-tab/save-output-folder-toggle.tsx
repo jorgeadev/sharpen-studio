@@ -4,6 +4,7 @@ import {
   rememberOutputFolderAtom,
 } from "@/atoms/user-settings-atom";
 import { useAtom, useAtomValue } from "jotai";
+import { CheckBox, Range, Toggle } from "@/components/sharpen/controls";
 
 export function SaveOutputFolderToggle() {
   const [outputPath, setOutputPath] = useAtom(savedOutputPathAtom);
@@ -22,11 +23,7 @@ export function SaveOutputFolderToggle() {
       </p>
 
       <p className="font-mono text-sm">{outputPath}</p>
-      <input
-        type="checkbox"
-        className="toggle"
-        checked={rememberOutputFolder}
-        onClick={() => {
+      <Toggle checked={rememberOutputFolder} onChange={() => {
           setRememberOutputFolder((oldValue) => {
             if (oldValue === true) {
               setOutputPath("");
@@ -37,8 +34,7 @@ export function SaveOutputFolderToggle() {
             "rememberOutputFolder",
             JSON.stringify(!rememberOutputFolder),
           );
-        }}
-      />
+        }} />
     </div>
   );
 }

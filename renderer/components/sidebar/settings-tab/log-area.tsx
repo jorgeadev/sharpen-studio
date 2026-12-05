@@ -1,6 +1,7 @@
 import { translationAtom } from "@/atoms/translations-atom";
 import { useAtomValue } from "jotai";
 import React, { useEffect } from "react";
+import { Button } from "@/components/sharpen/controls";
 
 type LogAreaProps = {
   copyOnClickHandler: () => void;
@@ -26,13 +27,13 @@ export function LogArea({
     <div className="relative flex flex-col gap-2">
       <div className="flex items-center gap-2">
         <p className="text-sm font-medium">LOGS</p>
-        <button className="btn btn-primary btn-xs" onClick={copyOnClickHandler}>
+        <Button size="xs"  onClick={copyOnClickHandler}>
           {isCopied ? (
             <span>{t("SETTINGS.LOG_AREA.ON_COPY")}</span>
           ) : (
             <span>{t("SETTINGS.LOG_AREA.BUTTON_TITLE")}</span>
           )}
-        </button>
+        </Button>
       </div>
       <code
         className="rounded-field bg-base-200 relative flex h-52 max-h-52 flex-col gap-3 overflow-y-auto p-4 text-xs break-all"

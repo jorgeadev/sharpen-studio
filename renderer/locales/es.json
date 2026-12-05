@@ -75,9 +75,6 @@
       "TITLE": "ACTUALIZACIÓN AUTOMÁTICA",
       "DESCRIPTION": "Si está habilitado, la aplicación buscará nuevas actualizaciones y te notificará."
     },
-    "THEME": {
-      "TITLE": "TEMA"
-    },
     "LANGUAGE": {
       "TITLE": "IDIOMA"
     },

@@ -1,4 +1,3 @@
-import SelectTheme from "./select-theme";
 import { SaveOutputFolderToggle } from "./save-output-folder-toggle";
 import { InputGpuId } from "./input-gpu-id";
 import { CustomModelsFolderSelect } from "./select-custom-models-folder";
@@ -23,6 +22,7 @@ import AutoUpdateToggle from "./auto-update-toggle";
 import TTAModeToggle from "./tta-mode-toggle";
 import SystemInfo from "./system-info";
 import CopyMetadataToggle from "./copy-metadata-toggle";
+import { Button } from "@/components/sharpen/controls";
 
 interface IProps {
   batchMode: boolean;
@@ -58,8 +58,8 @@ function SettingsTab({
     setSaveImageAs(format);
   };
 
-  const handleCompressionChange = (e) => {
-    setCompression(e.target.value);
+  const handleCompressionChange = (value: number) => {
+    setCompression(value);
   };
 
   const handleGpuIdChange = (e) => {
@@ -114,13 +114,14 @@ function SettingsTab({
     >
       <div className="flex flex-col gap-2 text-sm font-medium uppercase">
         <p>{t("SETTINGS.SUPPORT.TITLE")}</p>
-        <a
-          className="btn btn-primary"
-          href="https://github.com/jorgeadev/sharpen-studio/issues"
-          target="_blank"
-        >
-          {t("SETTINGS.SUPPORT.DOCS_BUTTON_TITLE")}
-        </a>
+        <Button asChild>
+          <a
+            href="https://github.com/jorgeadev/sharpen-studio/issues"
+            target="_blank"
+          >
+            {t("SETTINGS.SUPPORT.DOCS_BUTTON_TITLE")}
+          </a>
+        </Button>
       </div>
 
       <LogArea
@@ -130,7 +131,6 @@ function SettingsTab({
       />
 
       {/* THEME SELECTOR */}
-      <SelectTheme />
 
       <LanguageSwitcher />
 

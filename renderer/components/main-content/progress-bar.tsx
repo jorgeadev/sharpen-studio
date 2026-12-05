@@ -4,6 +4,7 @@ import { useAtomValue } from "jotai";
 import { translationAtom } from "@/atoms/translations-atom";
 import { ELECTRON_COMMANDS } from "@common/electron-commands";
 import useLogger from "../hooks/use-logger";
+import { Button } from "@/components/sharpen/controls";
 
 function ProgressBar({
   progress,
@@ -75,9 +76,9 @@ function ProgressBar({
           </p>
         </div>
 
-        <button onClick={stopHandler} className="btn btn-outline">
+        <Button variant="ghost" onClick={stopHandler}>
           {t("APP.PROGRESS_BAR.STOP_BUTTON_TITLE")}
-        </button>
+        </Button>
       </div>
     </div>
   );

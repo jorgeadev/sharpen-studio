@@ -1,7 +1,6 @@
 import { useAtom, useAtomValue } from "jotai";
-import React, { useEffect, useMemo } from "react";
+import React, { useMemo } from "react";
 import { Tooltip } from "react-tooltip";
-import { themeChange } from "theme-change";
 import useLogger from "../../hooks/use-logger";
 import {
   savedOutputPathAtom,
@@ -18,6 +17,7 @@ import { toast } from "sonner";
 import { SelectImageScale } from "../settings-tab/select-image-scale";
 import SelectModelDialog from "./select-model-dialog";
 import { ImageFormat } from "@/lib/valid-formats";
+import { Button, CheckBox, Range, Toggle } from "@/components/sharpen/controls";
 
 interface IProps {
   selectImageHandler: () => Promise<void>;
@@ -67,10 +67,6 @@ function UpscaylSteps({
     }
   };
 
-  useEffect(() => {
-    themeChange(false);
-  }, []);
-
   const upscaylResolution = useMemo(() => {
     const newDimensions = {
       width: dimensions.width,
@@ -113,18 +109,13 @@ function UpscaylSteps({
     >
       {/* BATCH OPTION */}
       <div className="flex flex-row items-center gap-2">
-        <input
-          type="checkbox"
-          className="toggle toggle-primary-content"
-          defaultChecked={batchMode}
-          onClick={() => {
+        <Toggle checked={batchMode} onChange={() => {
             if (!rememberOutputFolder) {
               setOutputPath("");
             }
             setProgress("");
             setBatchMode((oldValue) => !oldValue);
-          }}
-        ></input>
+          }} />
         <p
           className="text-sm"
           data-tooltip-id="tooltip"
@@ -137,16 +128,15 @@ function UpscaylSteps({
       {/* STEP 1 */}
       <div className="animate-step-in">
         <p className="step-heading">{t("APP.FILE_SELECTION.TITLE")}</p>
-        <button
-          className="btn btn-primary"
+        <Button
+          
           onClick={!batchMode ? selectImageHandler : selectFolderHandler}
           data-tooltip-id="tooltip"
-          data-tooltip-content={imagePath}
-        >
+          data-tooltip-content={imagePath}>
           {batchMode
             ? t("APP.FILE_SELECTION.BATCH_MODE_TYPE")
             : t("APP.FILE_SELECTION.SINGLE_MODE_TYPE")}
-        </button>
+        </Button>
       </div>
 
       {/* STEP 2 */}
@@ -160,18 +150,13 @@ function UpscaylSteps({
 
         {!batchMode && (
           <div className="flex items-center gap-1">
-            <input
-              type="checkbox"
-              className="checkbox"
-              checked={doubleUpscayl}
-              onChange={(e) => {
-                if (e.target.checked) {
+            <CheckBox checked={doubleUpscayl} onChange={(checked) => {
+                if (checked) {
                   setDoubleUpscayl(true);
                 } else {
                   setDoubleUpscayl(false);
                 }
-              }}
-            />
+              }} />
             <p
               className="cursor-pointer text-sm"
               onClick={(e) => {
@@ -181,7 +166,7 @@ function UpscaylSteps({
               {t("APP.DOUBLE_UPSCAYL.TITLE")}
             </p>
             <button
-              className="badge badge-neutral badge-sm cursor-help"
+              className="ss-badge cursor-help"
               data-tooltip-id="tooltip"
               data-tooltip-content={t("APP.DOUBLE_UPSCAYL.DESCRIPTION")}
             >
@@ -202,7 +187,7 @@ function UpscaylSteps({
             </span>
             {FEATURE_FLAGS.APP_STORE_BUILD && (
               <button
-                className="badge badge-outline badge-sm cursor-pointer"
+                className="ss-badge ss-badge-outline cursor-pointer"
                 onClick={() =>
                   alert(t("APP.OUTPUT_PATH_SELECTION.MAC_APP_STORE_ALERT"))
                 }
@@ -226,14 +211,13 @@ function UpscaylSteps({
               : t("APP.OUTPUT_PATH_SELECTION.DEFAULT_FOLDER_PATH")}
           </p>
         )}
-        <button
-          className="btn btn-primary"
+        <Button
+          
           data-tooltip-content={outputPath}
           data-tooltip-id="tooltip"
-          onClick={outputHandler}
-        >
+          onClick={outputHandler}>
           {t("APP.OUTPUT_PATH_SELECTION.BUTTON_TITLE")}
-        </button>
+        </Button>
       </div>
 
       {/* STEP 4 */}
@@ -251,18 +235,17 @@ function UpscaylSteps({
             </span>
           </p>
         )}
-        <button
-          className="btn btn-secondary"
+        <Button variant="primary"
+          
           onClick={
             progress.length > 0 || !outputPath
               ? () => toast(t("APP.SCALE_SELECTION.NO_OUTPUT_FOLDER_ALERT"))
               : upscaylHandler
-          }
-        >
+          }>
           {progress.length > 0
             ? t("APP.SCALE_SELECTION.IN_PROGRESS_BUTTON_TITLE")
             : t("APP.SCALE_SELECTION.START_BUTTON_TITLE")}
-        </button>
+        </Button>
       </div>
     </div>
   );

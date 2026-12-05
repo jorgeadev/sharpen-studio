@@ -31,7 +31,7 @@ export function InputTileSize() {
             setTileSize(parseInt(e.currentTarget.value));
           }}
           placeholder="0 = Auto"
-          className="input input-primary [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="ss-input [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
       </div>
     </div>

@@ -75,9 +75,6 @@
       "TITLE": "AUTO UPDATE",
       "DESCRIPTION": "If enabled, the application will check for new updates and notify you."
     },
-    "THEME": {
-      "TITLE": "THEME"
-    },
     "LANGUAGE": {
       "TITLE": "LANGUAGE"
     },

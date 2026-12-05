@@ -9,6 +9,7 @@ import { useAtom, useAtomValue } from "jotai";
 import { EllipsisIcon, WrenchIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import useSystemInfo from "../hooks/use-system-info";
+import { Button, CheckBox, Range, Toggle } from "@/components/sharpen/controls";
 
 const formatDuration = (seconds: number): string => {
   if (seconds < 60) return `${seconds.toFixed(1)}s`;
@@ -73,22 +74,17 @@ const MoreOptionsDrawer = ({
 
       <div className="flex h-full flex-col overflow-hidden p-5">
         <div className="flex flex-col gap-5">
-          <button className="btn btn-primary" onClick={resetImagePaths}>
+          <Button  onClick={resetImagePaths}>
             {t("APP.MORE_OPTIONS_DRAWER.RESET_BUTTON_TITLE")}
-          </button>
+          </Button>
 
           <div className="flex flex-row items-center gap-2">
             <p className="text-sm font-medium">
               {t("APP.MORE_OPTIONS_DRAWER.LENS_VIEW_TITLE")}
             </p>
-            <input
-              type="checkbox"
-              className="toggle"
-              checked={viewType === "slider"}
-              onChange={(e) => {
-                setViewType(e.target.checked ? "slider" : "lens");
-              }}
-            />
+            <Toggle checked={viewType === "slider"} onChange={(checked) => {
+                setViewType(checked ? "slider" : "lens");
+              }} />
             <p className="text-sm font-medium">
               {t("APP.MORE_OPTIONS_DRAWER.SLIDER_VIEW_TITLE")}
             </p>
@@ -101,18 +97,10 @@ const MoreOptionsDrawer = ({
                   {t("APP.MORE_OPTIONS_DRAWER.ZOOM_AMOUNT_TITLE")} ({zoomAmount}
                   %)
                 </p>
-                <input
-                  type="range"
-                  min="100"
-                  max="1000"
-                  step={10}
-                  className="range range-md"
-                  value={parseInt(zoomAmount)}
-                  onChange={(e) => {
-                    setZoomAmount(e.target.value);
-                    localStorage.setItem("zoomAmount", e.target.value);
-                  }}
-                />
+                <Range value={parseInt(zoomAmount)} onChange={(value) => {
+                    setZoomAmount(String(value));
+                    localStorage.setItem("zoomAmount", String(value));
+                  }} min={100} max={1000} step={10} />
               </div>
             </>
           )}
@@ -123,66 +111,66 @@ const MoreOptionsDrawer = ({
             Stats
           </p>
 
-          <div className="stats stats-vertical overflow-y-auto">
-            <div className="stat">
-              <div className="stat-title">
+          <div className="ss-stats overflow-y-auto">
+            <div className="ss-stat">
+              <div className="ss-stat-title">
                 {t("APP.MORE_OPTIONS_DRAWER.TOTAL_UPSCAYLS")}
               </div>
-              <div className="stat-value text-base-content text-2xl">
+              <div className="ss-stat-value text-base-content text-2xl">
                 {userStats.totalUpscayls}
               </div>
             </div>
 
-            <div className="stat">
-              <div className="stat-title">
+            <div className="ss-stat">
+              <div className="ss-stat-title">
                 {t("APP.MORE_OPTIONS_DRAWER.TOTAL_BATCH_UPSCAYLS")}
               </div>
-              <div className="stat-value text-base-content text-2xl">
+              <div className="ss-stat-value text-base-content text-2xl">
                 {userStats.batchUpscayls}
               </div>
             </div>
 
-            <div className="stat">
-              <div className="stat-title">
+            <div className="ss-stat">
+              <div className="ss-stat-title">
                 {t("APP.MORE_OPTIONS_DRAWER.TOTAL_IMAGE_UPSCAYLS")}
               </div>
-              <div className="stat-value text-base-content text-2xl">
+              <div className="ss-stat-value text-base-content text-2xl">
                 {userStats.imageUpscayls}
               </div>
             </div>
 
-            <div className="stat">
-              <div className="stat-title">
+            <div className="ss-stat">
+              <div className="ss-stat-title">
                 {t("APP.MORE_OPTIONS_DRAWER.TOTAL_DOUBLE_UPSCAYLS")}
               </div>
-              <div className="stat-value text-base-content text-2xl">
+              <div className="ss-stat-value text-base-content text-2xl">
                 {userStats.doubleUpscayls}
               </div>
             </div>
 
-            <div className="stat">
-              <div className="stat-title">
+            <div className="ss-stat">
+              <div className="ss-stat-title">
                 {t("APP.MORE_OPTIONS_DRAWER.AVERAGE_UPSCAYL_TIME")}
               </div>
-              <div className="stat-value text-base-content text-2xl">
+              <div className="ss-stat-value text-base-content text-2xl">
                 {formatDuration(userStats.averageUpscaylTime / 1000)}
               </div>
             </div>
 
-            <div className="stat">
-              <div className="stat-title">
+            <div className="ss-stat">
+              <div className="ss-stat-title">
                 {t("APP.MORE_OPTIONS_DRAWER.LAST_UPSCAYL_DURATION")}
               </div>
-              <div className="stat-value text-base-content text-2xl">
+              <div className="ss-stat-value text-base-content text-2xl">
                 {formatDuration(userStats.lastUpscaylDuration / 1000)}
               </div>
             </div>
 
-            <div className="stat">
-              <div className="stat-title">
+            <div className="ss-stat">
+              <div className="ss-stat-title">
                 {t("APP.MORE_OPTIONS_DRAWER.LAST_USED_AT")}
               </div>
-              <div className="stat-value text-base-content text-2xl">
+              <div className="ss-stat-value text-base-content text-2xl">
                 {new Date(userStats.lastUsedAt).toLocaleString()}
               </div>
             </div>

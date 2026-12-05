@@ -2,6 +2,7 @@ import { translationAtom } from "@/atoms/translations-atom";
 import { overwriteAtom } from "@/atoms/user-settings-atom";
 import { useAtom, useAtomValue } from "jotai";
 import React, { useEffect } from "react";
+import { CheckBox, Range, Toggle } from "@/components/sharpen/controls";
 
 const OverwriteToggle = () => {
   const [overwrite, setOverwrite] = useAtom(overwriteAtom);
@@ -15,11 +16,7 @@ const OverwriteToggle = () => {
       <p className="text-xs text-base-content/80">
         {t("SETTINGS.OVERWRITE_TOGGLE.DESCRIPTION")}
       </p>
-      <input
-        type="checkbox"
-        className="toggle"
-        checked={overwrite}
-        onClick={() => {
+      <Toggle checked={overwrite} onChange={() => {
           setOverwrite((oldValue: boolean) => {
             if (oldValue) {
               localStorage.removeItem("overwrite");
@@ -29,8 +26,7 @@ const OverwriteToggle = () => {
             }
           });
           localStorage.setItem("overwrite", JSON.stringify(!overwrite));
-        }}
-      />
+        }} />
     </div>
   );
 };

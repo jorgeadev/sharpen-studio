@@ -1,6 +1,6 @@
 import { translationAtom } from "@/atoms/translations-atom";
+import { GlassTabs } from "@/components/liquid-glass";
 import { useAtomValue } from "jotai";
-import React from "react";
 
 type TabsProps = {
   selectedTab: number;
@@ -11,23 +11,18 @@ const Tabs = ({ selectedTab, setSelectedTab }: TabsProps) => {
   const t = useAtomValue(translationAtom);
 
   return (
-    <div className="tabs tabs-box mx-auto mb-2">
-      <a
-        className={`tab ${selectedTab === 0 && "tab-active"}`}
-        onClick={() => {
-          setSelectedTab(0);
-        }}
-      >
-        {t("APP.TITLE")}
-      </a>
-      <a
-        className={`tab ${selectedTab === 1 && "tab-active"}`}
-        onClick={() => {
-          setSelectedTab(1);
-        }}
-      >
-        {t("SETTINGS.TITLE")}
-      </a>
+    <div className="ss-tabs mx-auto mb-2 flex justify-center">
+      <GlassTabs
+        aria-label={t("TITLE")}
+        size="sm"
+        value={selectedTab === 0 ? "upscale" : "settings"}
+        onValueChange={(v) => setSelectedTab(v === "upscale" ? 0 : 1)}
+        options={[
+          { value: "upscale", label: t("APP.TITLE") },
+          { value: "settings", label: t("SETTINGS.TITLE") },
+        ]}
+        highlightClassName="bg-[#e2b269]/15"
+      />
     </div>
   );
 };

@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -14,6 +13,7 @@ import { useAtom, useAtomValue } from "jotai";
 import { selectedModelIdAtom } from "@/atoms/user-settings-atom";
 import { customModelIdsAtom } from "@/atoms/models-list-atom";
 import useTranslation from "@/components/hooks/use-translation";
+import { Button } from "@/components/sharpen/controls";
 
 const SelectModelDialog = () => {
   const t = useTranslation();
@@ -37,14 +37,14 @@ const SelectModelDialog = () => {
     <div className="flex flex-col gap-4">
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
-          <button className="btn btn-primary justify-start">
+          <Button className="justify-start">
             <SwatchBookIcon className="mr-2 h-5 w-5" />
             {selectedModelId in MODELS
               ? t(
                   `APP.MODEL_SELECTION.MODELS.${MODELS[selectedModelId]?.id}.NAME` as any,
                 )
               : selectedModelId}
-          </button>
+          </Button>
         </DialogTrigger>
         <DialogContent className="z-50 max-h-[90%] sm:max-w-lg">
           <DialogHeader>
@@ -58,7 +58,7 @@ const SelectModelDialog = () => {
                 return (
                   <button
                     key={modelId}
-                    className="btn h-auto! w-full! flex-col! items-start! rounded-sm! p-4!"
+                    className="ss-option w-full flex-col items-start p-4"
                     onClick={() => handleModelSelect(modelId)}
                   >
                     <p className="font-semibold">
@@ -90,9 +90,10 @@ const SelectModelDialog = () => {
                         {t("APP.MODEL_SELECTION.AFTER")}
                       </div>
                       <Button
-                        variant="secondary"
-                        size="icon"
+                        variant="ghost"
+                        size="sm"
                         className="absolute top-2 right-2"
+                        aria-label={t("APP.MODEL_SELECTION.ZOOM")}
                         onClick={(e) => handleZoom(e, modelId)}
                       >
                         <Maximize2 className="h-4 w-4" />
@@ -113,7 +114,7 @@ const SelectModelDialog = () => {
                 return (
                   <button
                     key={customModel}
-                    className="btn h-auto w-full flex-col items-start p-4"
+                    className="ss-option w-full flex-col items-start p-4"
                     onClick={() => handleModelSelect(customModel)}
                   >
                     {customModel}

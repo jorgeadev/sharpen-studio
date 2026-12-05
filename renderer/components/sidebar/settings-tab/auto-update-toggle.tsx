@@ -1,6 +1,7 @@
 import { translationAtom } from "@/atoms/translations-atom";
 import { autoUpdateAtom } from "@/atoms/user-settings-atom";
 import { useAtom, useAtomValue } from "jotai";
+import { CheckBox, Range, Toggle } from "@/components/sharpen/controls";
 
 const AutoUpdateToggle = () => {
   const [autoUpdate, setAutoUpdate] = useAtom(autoUpdateAtom);
@@ -12,14 +13,9 @@ const AutoUpdateToggle = () => {
       <p className="text-xs text-base-content/80">
         {t("SETTINGS.AUTO_UPDATE.DESCRIPTION")}
       </p>
-      <input
-        type="checkbox"
-        className="toggle"
-        checked={autoUpdate}
-        onClick={() => {
+      <Toggle checked={autoUpdate} onChange={() => {
           setAutoUpdate((prev) => !prev);
-        }}
-      />
+        }} />
     </div>
   );
 };

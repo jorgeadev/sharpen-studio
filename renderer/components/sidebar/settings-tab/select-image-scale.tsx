@@ -1,6 +1,7 @@
 import { translationAtom } from "@/atoms/translations-atom";
 import { useCustomWidthAtom } from "@/atoms/user-settings-atom";
 import { useAtomValue } from "jotai";
+import { CheckBox, Range, Toggle } from "@/components/sharpen/controls";
 
 type ImageScaleSelectProps = {
   scale: string;
@@ -62,19 +63,9 @@ export function SelectImageScale({
         </p>
       )}
 
-      <input
-        type="range"
-        min="1"
-        max="16"
-        placeholder="Example: 1320"
-        value={scale}
-        onChange={(e: any) => {
-          setScale(e.target.value.toString());
-        }}
-        step="1"
-        className="range range-primary mt-2"
-        disabled={useCustomWidth}
-      />
+      <Range value={Number(scale)} onChange={(value) => {
+          setScale(String(value));
+        }} min={1} max={16} step={1} className="mt-2" disabled={useCustomWidth} />
     </div>
   );
 }

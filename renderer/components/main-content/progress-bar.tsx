@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import UpscaylSVGLogo from "@/components/icons/upscayl-logo-svg";
+import SharpenLogo from "@/components/icons/sharpen-logo";
 import { useAtomValue } from "jotai";
 import { translationAtom } from "@/atoms/translations-atom";
 import { ELECTRON_COMMANDS } from "@common/electron-commands";
@@ -51,7 +51,7 @@ function ProgressBar({
   return (
     <div className="bg-base-300/50 absolute z-50 flex h-full w-full flex-col items-center justify-center backdrop-blur-lg">
       <div className="rounded-field bg-base-100/50 flex flex-col items-center gap-2 p-4 backdrop-blur-lg">
-        <UpscaylSVGLogo className="spinner h-12 w-12" />
+        <SharpenLogo variant="mark" className="spinner text-secondary h-12 w-12" />
 
         <p className="rounded-full px-2 pb-2 font-bold">
           {batchMode &&

@@ -36,7 +36,7 @@ import { logAtom } from "@/atoms/log-atom";
 import { ELECTRON_COMMANDS } from "@common/electron-commands";
 import useUpscaylVersion from "../hooks/use-upscayl-version";
 import useTranslation from "../hooks/use-translation";
-import UpscaylLogo from "./upscayl-logo";
+import AppBadge from "./app-badge";
 import SidebarToggleButton from "./sidebar-button";
 import { toast } from "sonner";
 
@@ -189,7 +189,7 @@ const Sidebar = ({
   return (
     <>
       {/* TOP LOGO WHEN SIDEBAR IS HIDDEN */}
-      {!showSidebar && <UpscaylLogo />}
+      {!showSidebar && <AppBadge />}
 
       <SidebarToggleButton
         showSidebar={showSidebar}

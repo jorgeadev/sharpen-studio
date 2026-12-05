@@ -139,11 +139,11 @@ const batchUpscayl = async (event, payload: BatchUpscaylPayload) => {
         outputFolderPath,
       );
       if (!encounteredError) {
-        showNotification("Upscayled", "Images upscayled successfully!");
+        showNotification("Upscale complete", "Images upscaled successfully.");
       } else {
         showNotification(
-          "Upscayled",
-          "Images were upscayled but encountered some errors!",
+          "Upscale finished with errors",
+          "Some images could not be upscaled. Check the logs.",
         );
       }
     } else {

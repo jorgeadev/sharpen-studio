@@ -62,6 +62,13 @@ export interface Backend {
   /** Saves a pasted image; the result arrives as `pasteSaved` / `pasteFailed`. */
   pasteImage(image: PastedImage): void;
 
+  /** URL an <img> can load for a file on disk. */
+  fileUrl(path: string): string;
+  /** URL for a file in renderer/public, e.g. "model-comparison/x/before.webp". */
+  publicUrl(relative: string): string;
+  /** Opens an http(s) link in the user's browser. */
+  openExternal(url: string): void;
+
   getAppVersion(): Promise<string | null>;
   getSystemInfo(): Promise<SystemInfo | null>;
 

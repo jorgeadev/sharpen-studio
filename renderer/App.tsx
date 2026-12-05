@@ -108,7 +108,7 @@ const App = () => {
           },
           cancel: {
             label: t("ERRORS.OPEN_DOCS_BUTTON_TITLE"),
-            onClick: ()=> window.open("https://github.com/jorgeadev/sharpen-studio/issues", "_blank")
+            onClick: () => api.openExternal("https://github.com/jorgeadev/sharpen-studio/issues")
           }
         })
         resetImagePaths();
@@ -122,7 +122,7 @@ const App = () => {
           },
           cancel: {
             label: t("ERRORS.OPEN_DOCS_BUTTON_TITLE"),
-            onClick: ()=> window.open("https://github.com/jorgeadev/sharpen-studio/issues", "_blank")
+            onClick: () => api.openExternal("https://github.com/jorgeadev/sharpen-studio/issues")
           }
         })
         resetImagePaths();

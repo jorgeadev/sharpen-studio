@@ -26,3 +26,30 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run typecheck
       - run: pnpm run build
+
+  tauri:
+    name: Tauri (Rust tests and build)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: pnpm install --frozen-lockfile
+      # tauri::generate_context! embeds the UI, and the sidecar must exist.
+      - run: pnpm run tauri:prepare
+      - run: pnpm run ui:build
+      - run: cargo test --locked
+        working-directory: src-tauri
+      - run: pnpm tauri build --debug --no-bundle

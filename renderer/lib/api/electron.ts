@@ -1,4 +1,5 @@
 import { ELECTRON_COMMANDS } from "@common/electron-commands";
+import { sanitizePath } from "@common/sanitize-path";
 import type { Backend, BackendEvents, UpscaleMode } from "./types";
 
 /** Base64 without Node's Buffer (not available outside Electron). */
@@ -62,6 +63,11 @@ export function createElectronBackend(): Backend {
         type: "image",
         encodedBuffer: toBase64(bytes),
       }),
+
+    fileUrl: (path) => "file:///" + sanitizePath(path),
+    publicUrl: (relative) => "public:///" + relative,
+    // The main window opens target=_blank links in the browser.
+    openExternal: (url) => window.open(url, "_blank"),
 
     // The main process answers "<version> FOSS".
     getAppVersion: async () => {

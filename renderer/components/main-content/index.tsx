@@ -10,7 +10,6 @@ import {
   viewTypeAtom,
   rememberOutputFolderAtom,
 } from "../../atoms/user-settings-atom";
-import { sanitizePath } from "@common/sanitize-path";
 import getDirectoryFromPath from "@common/get-directory-from-path";
 import { FEATURE_FLAGS } from "@common/feature-flags";
 import { ImageFormat, VALID_IMAGE_FORMATS } from "@/lib/valid-formats";
@@ -72,7 +71,7 @@ const MainContent = ({
   const [zoomAmount, setZoomAmount] = useState("100");
 
   const sanitizedUpscaledImagePath = useMemo(
-    () => sanitizePath(upscaledImagePath),
+    () => api.fileUrl(upscaledImagePath),
     [upscaledImagePath],
   );
 
@@ -113,7 +112,7 @@ const MainContent = ({
   };
 
   const sanitizedImagePath = useMemo(
-    () => sanitizePath(imagePath),
+    () => api.fileUrl(imagePath),
     [imagePath],
   );
 

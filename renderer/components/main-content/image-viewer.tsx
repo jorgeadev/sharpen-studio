@@ -1,4 +1,4 @@
-import { sanitizePath } from "@common/sanitize-path";
+import { api } from "@/lib/api";
 
 const ImageViewer = ({
   imagePath,
@@ -9,7 +9,7 @@ const ImageViewer = ({
 }) => {
   return (
     <img
-      src={"file:///" + sanitizePath(imagePath)}
+      src={api.fileUrl(imagePath)}
       onLoad={(e: React.SyntheticEvent<HTMLImageElement>) => {
         setDimensions({
           width: e.currentTarget.naturalWidth,

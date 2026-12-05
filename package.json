@@ -40,7 +40,13 @@
     "pack-app": "pnpm run build && electron-builder --win --dir",
     "dist": "pnpm run build && electron-builder --win",
     "publish-app": "pnpm run build && electron-builder --win --publish always",
-    "validate-schema": "node scripts/validate-schema.js"
+    "validate-schema": "node scripts/validate-schema.js",
+    "ui:dev": "vite --config renderer.vite.config.ts",
+    "ui:build": "vite build --config renderer.vite.config.ts",
+    "tauri": "tauri",
+    "tauri:prepare": "node scripts/prepare-tauri.mjs",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build"
   },
   "build": {
     "productName": "Sharpen Studio",
@@ -99,6 +105,7 @@
   },
   "devDependencies": {
     "@electron/notarize": "^2.5.0",
+    "@tauri-apps/cli": "2.13.0",
     "@types/node": "^25.0.3",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
@@ -122,6 +129,7 @@
   "dependencies": {
     "@tailwindcss/postcss": "^4.1.18",
     "@tailwindcss/vite": "^4.1.18",
+    "@tauri-apps/api": "2.13.0",
     "@ui-sdk/core": "0.1.0-beta.13",
     "@ui-sdk/react": "0.1.0-beta.13",
     "class-variance-authority": "^0.7.1",

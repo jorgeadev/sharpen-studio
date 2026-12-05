@@ -34,6 +34,10 @@ export function createMockBackend(): Backend & {
     openFolder: (path) => log("openFolder", path),
     pasteImage: ({ name }) => emit("pasteFailed", `Pasting is not available in the browser preview (${name}).`),
 
+    fileUrl: (path) => "file:///" + path.replace(/\\/g, "/"),
+    publicUrl: (relative) => "./" + relative,
+    openExternal: (url) => window.open(url, "_blank", "noopener"),
+
     getAppVersion: async () => "0.0.0-preview",
     getSystemInfo: async () => ({ platform: "browser" }),
 

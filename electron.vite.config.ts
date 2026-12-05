@@ -3,10 +3,8 @@
  */
 
 import { defineConfig, externalizeDepsPlugin } from "electron-vite";
-import react from "@vitejs/plugin-react";
-import tsconfigPaths from "vite-tsconfig-paths";
 import { resolve } from "path";
-import tailwindcss from "@tailwindcss/vite";
+import { rendererConfig } from "./renderer.vite.config";
 
 export default defineConfig({
   main: {
@@ -31,18 +29,5 @@ export default defineConfig({
       },
     },
   },
-  renderer: {
-    root: ".",
-    base: "./",
-    build: {
-      outDir: resolve(__dirname, "renderer/out"),
-      rollupOptions: {
-        input: {
-          index: resolve("index.html"),
-        },
-      },
-    },
-    plugins: [react(), tsconfigPaths(), tailwindcss()],
-    publicDir: resolve(__dirname, "renderer/public"),
-  },
+  renderer: rendererConfig,
 });

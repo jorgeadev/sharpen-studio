@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The page may call only Sharpen Studio's own commands (src/lib.rs) and Tauri's core events and app info. No shell, file-system, dialog or opener access from JavaScript: Rust does those.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

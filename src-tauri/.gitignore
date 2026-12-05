@@ -1,0 +1,4 @@
+/target/
+/gen/schemas
+# Copied from resources/ by `pnpm tauri:prepare`
+/binaries/

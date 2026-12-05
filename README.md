@@ -46,6 +46,17 @@ pnpm typecheck    # type-check renderer and main process
 pnpm dist         # build the Windows installer into dist/
 ```
 
+The app is moving from Electron to Tauri. The Tauri build lives in
+`src-tauri/` and needs [Rust](https://rustup.rs) as well. For now it upscales
+single images only; batch, double upscale, paste and custom models still need
+the Electron build.
+
+```sh
+pnpm tauri:dev    # run the Tauri app with hot reload
+pnpm tauri:build  # build the Tauri installer into src-tauri/target/release/bundle/
+cd src-tauri && cargo test
+```
+
 Branching: feature branches merge into `develop` by pull request, and only
 `develop` merges into `main`. See [CONTRIBUTING-BRANCHES.md](CONTRIBUTING-BRANCHES.md).
 

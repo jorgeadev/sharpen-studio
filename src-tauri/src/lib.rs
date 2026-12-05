@@ -114,6 +114,11 @@ fn picked(app: &AppHandle, path: Option<tauri_plugin_dialog::FilePath>) -> Optio
 
 #[tauri::command]
 async fn select_image(app: AppHandle) -> Option<String> {
+    // Debug builds only: lets the end-to-end tests pick without the dialog.
+    #[cfg(debug_assertions)]
+    if let Ok(path) = std::env::var("SHARPEN_TEST_PICK_IMAGE") {
+        return picked(&app, Some(tauri_plugin_dialog::FilePath::Path(PathBuf::from(path))));
+    }
     let file = app
         .dialog()
         .file()

@@ -6,7 +6,9 @@ import {
 } from "@/atoms/user-settings-atom";
 import { cn } from "@/lib/utils";
 import { useAtom, useAtomValue } from "jotai";
-import { EllipsisIcon, WrenchIcon } from "lucide-react";
+import { WrenchIcon } from "lucide-react";
+import { EdgeTab } from "@/components/sharpen/edge-tab";
+import { IconViewOptions } from "@/components/sharpen/icons";
 import { useEffect, useMemo, useState } from "react";
 import useSystemInfo from "../hooks/use-system-info";
 import { Button, CheckBox, Range, Toggle } from "@/components/sharpen/controls";
@@ -58,24 +60,20 @@ const MoreOptionsDrawer = ({
         openSidebar ? "right-0" : "-right-full translate-x-full"
       }`}
     >
-      <button
-        type="button"
-        className={`group rounded-field bg-base-100 absolute top-1/2 right-full z-50 flex cursor-pointer items-center gap-2 rounded-r-none p-4 transition-all duration-500`}
+      <EdgeTab
+        edge="right"
+        active={openSidebar}
+        className="absolute top-1/2 right-full z-50 -translate-y-1/2"
         onClick={() => {
           setOpenSidebar(!openSidebar);
         }}
         aria-label={t("APP.MORE_OPTIONS_DRAWER.TITLE")}
         aria-expanded={openSidebar}
         aria-controls="more-options"
+        hint={t("APP.MORE_OPTIONS_DRAWER.TITLE")}
       >
-        <EllipsisIcon
-          aria-hidden
-          className={cn(
-            "animate text-base-content text-xl",
-            openSidebar ? "rotate-90" : "rotate-0",
-          )}
-        />
-      </button>
+        <IconViewOptions />
+      </EdgeTab>
 
       {/* Closed, it is off screen: keep it out of the Tab order too. */}
       <div id="more-options" className="flex h-full flex-col overflow-hidden p-5" inert={!openSidebar || undefined}>

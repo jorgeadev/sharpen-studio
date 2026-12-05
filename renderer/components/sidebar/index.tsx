@@ -32,12 +32,11 @@ import SettingsTab from "./settings-tab";
 import Footer from "../footer";
 import Tabs from "../tabs";
 import Header from "../header";
-import { ChevronLeftIcon } from "lucide-react";
 import { logAtom } from "@/atoms/log-atom";
 import useUpscaylVersion from "../hooks/use-upscayl-version";
 import useTranslation from "../hooks/use-translation";
 import AppBadge from "./app-badge";
-import SidebarToggleButton from "./sidebar-button";
+import SidebarToggleButton, { useSidebarShortcut } from "./sidebar-button";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
 
@@ -88,6 +87,7 @@ const Sidebar = ({
   // Older versions stored an empty field as null, which meant automatic.
   const tileSize = useAtomValue(tileSizeAtom) ?? DEFAULT_TILE_SIZE;
   const [showSidebar, setShowSidebar] = useAtom(showSidebarAtom);
+  useSidebarShortcut(setShowSidebar);
   const setUserStats = useSetAtom(userStatsAtom);
   const ttaMode = useAtomValue(ttaModeAtom);
   const [copyMetadata] = useAtom(copyMetadataAtom);
@@ -189,22 +189,24 @@ const Sidebar = ({
       {/* TOP LOGO WHEN SIDEBAR IS HIDDEN */}
       {!showSidebar && <AppBadge />}
 
-      <SidebarToggleButton
-        showSidebar={showSidebar}
-        setShowSidebar={setShowSidebar}
-      />
+      {/* Hidden sidebar: the tab hangs from the window's left edge. */}
+      {!showSidebar && (
+        <SidebarToggleButton
+          showSidebar={showSidebar}
+          setShowSidebar={setShowSidebar}
+          className="fixed left-0"
+        />
+      )}
 
       <div
         className={`border-base-content/10 bg-base-100 relative flex border-r h-screen max-w-[350px] min-w-[350px] flex-col ${showSidebar ? "" : "hidden"}`}
       >
-        <button
-          className="bg-base-100 absolute top-1/2 right-0 z-50 translate-x-1/2 -translate-y-1/2 rounded-full border border-base-content/15 p-2"
-          onClick={() => setShowSidebar((prev) => !prev)}
-          aria-label={showSidebar ? t("APP.SIDEBAR.HIDE") : t("APP.SIDEBAR.SHOW")}
-          aria-expanded={showSidebar}
-        >
-          <ChevronLeftIcon aria-hidden />
-        </button>
+        {/* Open sidebar: the tab hangs from its right edge. */}
+        <SidebarToggleButton
+          showSidebar={showSidebar}
+          setShowSidebar={setShowSidebar}
+          className="left-full"
+        />
 
         {api.platform === "mac" && (
           <div className="mac-titlebar pt-8"></div>

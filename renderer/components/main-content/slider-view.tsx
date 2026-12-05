@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from "react";
 import { ReactCompareSlider } from "react-compare-slider";
+import { CompareHandle } from "./compare-handle";
 import useTranslation from "../hooks/use-translation";
 
 const SliderView = ({
@@ -26,7 +27,7 @@ const SliderView = ({
     <ReactCompareSlider
       itemOne={
         <>
-          <p className="absolute bottom-1 left-1 rounded-md bg-black p-1 text-sm font-medium text-white opacity-30">
+          <p className="ss-compare-label absolute bottom-4 left-4 z-10">
             {t("APP.SLIDER.ORIGINAL_TITLE")}
           </p>
 
@@ -49,7 +50,7 @@ const SliderView = ({
       }
       itemTwo={
         <>
-          <p className="absolute right-1 bottom-1 rounded-md bg-black p-1 text-sm font-medium text-white opacity-30">
+          <p className="ss-compare-label absolute right-4 bottom-4 z-10">
             {t("APP.SLIDER.UPSCAYLED_TITLE")}
           </p>
           <img
@@ -69,6 +70,7 @@ const SliderView = ({
           />
         </>
       }
+      handle={<CompareHandle />}
       className="group h-screen"
     />
   );

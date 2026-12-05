@@ -150,7 +150,7 @@ Check out our Documentation [here](https://docs.upscayl.org/).
 
 # ⚖️ Results
 
-Check out Upscayl before/after comparisons [here](COMPARISONS.MD).
+Check out Upscayl before/after comparisons [here](https://github.com/upscayl/upscayl/blob/main/COMPARISONS.MD).
 
 # 🤫 Roadmap
 
@@ -169,29 +169,29 @@ Download and install volta, then do: `volta install node`.
 > If you are not willing to install [git](https://git-scm.com/downloads), you can skip the first line, download [the source zip](https://github.com/upscayl/upscayl/archive/refs/heads/main.zip) and extract it to `upscayl` instead and carry on with the rest of the instructions.
 
 ```sh
-git clone https://github.com/upscayl/upscayl
-cd upscayl
+git clone https://github.com/jorgeadev/sharpen-studio
+cd sharpen-studio
 
 # INSTALL DEPENDENCIES
-npm install
+pnpm install
 
 # RUN THE DEVELOPMENT SERVER LOCALLY
 ## YOUR LOGS WILL NOW APPEAR IN THE TERMINAL
-npm run start
+pnpm dev
 ```
 
 ## 🏗️ Building
 
 ```sh
 # INSTALL DEPENDENCIES
-npm install
+pnpm install
 
 # PACKAGE THE APP
-npm run dist
+pnpm dist
 
 # PUBLISH THE APP, MAKE SURE TO ADD GH_TOKEN= IN SHELL
 # ONLY DO THIS IF YOU'RE A MAINTAINER
-npm run publish-app
+pnpm publish-app
 ```
 
 # 🤓 FAQ
@@ -199,7 +199,7 @@ npm run publish-app
 - **How does Upscayl work?**
   - Upscayl uses AI models to enhance your images by guessing what the details could be. It uses Real-ESRGAN and Vulkan architecture to achieve this. [Our backend](https://github.com/upscayl/upscayl-ncnn) is fully open-source under the AGPLv3 license.
 - **I don't see a drastic change in my upscaled image. Why is that?**
-  - Upscayl can enhance low resolution images and images that are pixelated but it cannot de-blur or do focus adjustment on your image. If your image is out-of-focus or totally blurred, Upscayl is not the right tool for it. Please use images that are similar to the [examples we've given here.](COMPARISONS.MD)
+  - Upscayl can enhance low resolution images and images that are pixelated but it cannot de-blur or do focus adjustment on your image. If your image is out-of-focus or totally blurred, Upscayl is not the right tool for it. Please use images that are similar to the [examples we've given here.](https://github.com/upscayl/upscayl/blob/main/COMPARISONS.MD)
 - **Is there a CLI available?**
   - The CLI tool is called [upscayl-ncnn](https://github.com/upscayl/upscayl-ncnn).
 - **Do I need a GPU for this to work?**

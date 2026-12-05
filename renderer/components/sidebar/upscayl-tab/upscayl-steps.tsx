@@ -13,8 +13,8 @@ import {
 } from "../../../atoms/user-settings-atom";
 import { FEATURE_FLAGS } from "@common/feature-flags";
 import { ELECTRON_COMMANDS } from "@common/electron-commands";
-import { useToast } from "@/components/ui/use-toast";
 import { translationAtom } from "@/atoms/translations-atom";
+import { toast } from "sonner";
 import { SelectImageScale } from "../settings-tab/select-image-scale";
 import SelectModelDialog from "./select-model-dialog";
 import { ImageFormat } from "@/lib/valid-formats";
@@ -55,7 +55,6 @@ function UpscaylSteps({
   const useCustomWidth = useAtomValue(useCustomWidthAtom);
 
   const logit = useLogger();
-  const { toast } = useToast();
   const t = useAtomValue(translationAtom);
 
   const outputHandler = async () => {
@@ -110,13 +109,13 @@ function UpscaylSteps({
 
   return (
     <div
-      className={`animate-step-in animate flex h-screen flex-col gap-7 overflow-y-auto overflow-x-hidden p-5`}
+      className={`animate-step-in animate flex h-screen flex-col gap-7 overflow-x-hidden overflow-y-auto p-5`}
     >
       {/* BATCH OPTION */}
       <div className="flex flex-row items-center gap-2">
         <input
           type="checkbox"
-          className="toggle"
+          className="toggle toggle-primary-content"
           defaultChecked={batchMode}
           onClick={() => {
             if (!rememberOutputFolder) {
@@ -127,7 +126,7 @@ function UpscaylSteps({
           }}
         ></input>
         <p
-          className="mr-1 inline-block cursor-help text-sm"
+          className="text-sm"
           data-tooltip-id="tooltip"
           data-tooltip-content={t("APP.BATCH_MODE.DESCRIPTION")}
         >
@@ -214,7 +213,7 @@ function UpscaylSteps({
           </div>
           {!outputPath && FEATURE_FLAGS.APP_STORE_BUILD && (
             <div className="text-xs">
-              <span className="rounded-btn bg-base-200 px-2 font-medium uppercase text-base-content/50">
+              <span className="rounded-field bg-base-200 text-base-content/50 px-2 font-medium uppercase">
                 {t("APP.OUTPUT_PATH_SELECTION.NOT_SELECTED")}
               </span>
             </div>
@@ -256,12 +255,7 @@ function UpscaylSteps({
           className="btn btn-secondary"
           onClick={
             progress.length > 0 || !outputPath
-              ? () =>
-                  toast({
-                    description: t(
-                      "APP.SCALE_SELECTION.NO_OUTPUT_FOLDER_ALERT",
-                    ),
-                  })
+              ? () => toast(t("APP.SCALE_SELECTION.NO_OUTPUT_FOLDER_ALERT"))
               : upscaylHandler
           }
         >

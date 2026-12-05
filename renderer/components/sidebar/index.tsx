@@ -11,6 +11,7 @@ import {
   customWidthAtom,
   useCustomWidthAtom,
   tileSizeAtom,
+  DEFAULT_TILE_SIZE,
   showSidebarAtom,
   selectedModelIdAtom,
   doubleUpscaylAtom,
@@ -84,7 +85,8 @@ const Sidebar = ({
   const noImageProcessing = useAtomValue(noImageProcessingAtom);
   const customWidth = useAtomValue(customWidthAtom);
   const useCustomWidth = useAtomValue(useCustomWidthAtom);
-  const tileSize = useAtomValue(tileSizeAtom);
+  // Older versions stored an empty field as null, which meant automatic.
+  const tileSize = useAtomValue(tileSizeAtom) ?? DEFAULT_TILE_SIZE;
   const [showSidebar, setShowSidebar] = useAtom(showSidebarAtom);
   const setUserStats = useSetAtom(userStatsAtom);
   const ttaMode = useAtomValue(ttaModeAtom);

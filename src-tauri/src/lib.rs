@@ -13,6 +13,7 @@ mod engine;
 mod gpu;
 mod jobs;
 mod system;
+mod toast;
 mod updater;
 
 use engine::{BatchRequest, ImageRequest, Pass};
@@ -24,7 +25,6 @@ use std::time::Instant;
 use tauri::ipc::{Channel, InvokeBody, Request};
 use tauri::{AppHandle, DragDropEvent, Emitter, Manager, State, WindowEvent};
 use tauri_plugin_dialog::DialogExt;
-use tauri_plugin_notification::NotificationExt;
 use tauri_plugin_opener::OpenerExt;
 
 /// Everything the page hears about a job, in order.
@@ -92,7 +92,7 @@ fn send(channel: &Channel<JobEvent>, event: JobEvent) {
 }
 
 fn notify(app: &AppHandle, title: &str, body: &str) {
-    let _ = app.notification().builder().title(title).body(body).show();
+    toast::show(app, title, body);
 }
 
 /// Copies EXIF data from `from` to `to`. Images without EXIF are left alone.
@@ -440,6 +440,13 @@ pub fn run() {
         .manage(PickedFolders::default())
         .manage(GpuState::default())
         .manage(updater::PendingUpdate::default())
+        .setup(|app| {
+            // Notifications under Sharpen Studio's own name and icon (see toast.rs).
+            if let Err(e) = toast::register(app.handle()) {
+                log::warn!("Could not register for notifications: {e}");
+            }
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             select_image,
             select_folder,

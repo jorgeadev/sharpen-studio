@@ -3575,6 +3575,7 @@ dependencies = [
  "dunce",
  "little_exif",
  "log",
+ "notify-rust",
  "percent-encoding",
  "serde",
  "serde_json",

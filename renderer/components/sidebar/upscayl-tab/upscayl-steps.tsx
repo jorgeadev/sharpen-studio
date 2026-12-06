@@ -126,7 +126,7 @@ function UpscaylSteps({
       <div className="animate-step-in">
         <p className="step-heading">{t("APP.FILE_SELECTION.TITLE")}</p>
         <Button
-          
+          className="w-full"
           onClick={!batchMode ? selectImageHandler : selectFolderHandler}
           title={imagePath || undefined}>
           {batchMode
@@ -139,7 +139,6 @@ function UpscaylSteps({
       <div className="animate-step-in group flex flex-col gap-4">
         <div>
           <p className="step-heading">{t("APP.MODEL_SELECTION.TITLE")}</p>
-          <p className="mb-2 text-sm">{t("APP.MODEL_SELECTION.DESCRIPTION")}</p>
 
           <SelectModelDialog />
         </div>
@@ -195,14 +194,14 @@ function UpscaylSteps({
           )}
         </div>
         {!batchMode && !FEATURE_FLAGS.APP_STORE_BUILD && (
-          <p className="mb-2 text-sm">
+          <p className="text-base-content/70 mb-2.5 text-xs">
             {!batchMode
               ? t("APP.OUTPUT_PATH_SELECTION.DEFAULT_IMG_PATH")
               : t("APP.OUTPUT_PATH_SELECTION.DEFAULT_FOLDER_PATH")}
           </p>
         )}
         <Button
-          
+          className="w-full"
           title={outputPath || undefined}
           onClick={outputHandler}>
           {t("APP.OUTPUT_PATH_SELECTION.BUTTON_TITLE")}
@@ -213,19 +212,19 @@ function UpscaylSteps({
       <div className="animate-step-in">
         <p className="step-heading">{t("APP.SCALE_SELECTION.TITLE")}</p>
         {dimensions.width && dimensions.height && (
-          <p className="mb-2 text-sm">
+          <p className="text-base-content/70 mb-2.5 text-xs">
             {t("APP.SCALE_SELECTION.FROM_TITLE")}
-            <span className="font-bold">
-              {dimensions.width}x{dimensions.height}
+            <span className="text-base-content font-semibold tabular-nums">
+              {dimensions.width}×{dimensions.height}
             </span>
             {t("APP.SCALE_SELECTION.TO_TITLE")}
-            <span className="font-bold">
-              {upscaylResolution.width}x{upscaylResolution.height}
+            <span className="text-base-content font-semibold tabular-nums">
+              {upscaylResolution.width}×{upscaylResolution.height}
             </span>
           </p>
         )}
         <Button variant="primary"
-          
+          className="w-full"
           onClick={
             progress.length > 0 || !outputPath
               ? () => toast(t("APP.SCALE_SELECTION.NO_OUTPUT_FOLDER_ALERT"))

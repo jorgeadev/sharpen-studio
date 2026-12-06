@@ -7,7 +7,7 @@ function InstructionsCard({ version, batchMode }) {
 
   return (
     <Card className="flex flex-col items-center gap-4 px-10 py-8">
-      <p className="ss-serif text-[22px]">
+      <p className="ss-title text-[20px]!">
         {batchMode
           ? t("APP.RIGHT_PANE_INFO.SELECT_FOLDER")
           : t("APP.RIGHT_PANE_INFO.SELECT_IMAGE")}

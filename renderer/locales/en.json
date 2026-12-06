@@ -2,7 +2,7 @@
   "TITLE": "Sharpen Studio",
   "HEADER": {
     "GITHUB_BUTTON_TITLE": "Star us on GitHub 😁",
-    "DESCRIPTION": "AI Image Upscaler"
+    "DESCRIPTION": "AI image upscaler"
   },
   "FOOTER": {
     "COPYRIGHT": "Copyright ©",
@@ -12,10 +12,10 @@
   "SETTINGS": {
     "TITLE": "Settings",
     "CHANGE_LANGUAGE": {
-      "TITLE": "Change Language"
+      "TITLE": "Change language"
     },
     "IMAGE_COMPRESSION": {
-      "TITLE": "Image Compression",
+      "TITLE": "Image compression",
       "DESCRIPTION": "PNG compression is lossless, so it might not reduce the file size significantly and higher compression values might affect the performance. JPG and WebP compression is lossy."
     },
     "CUSTOM_MODELS": {
@@ -47,14 +47,14 @@
     "COPY_METADATA": {
       "TITLE": "COPY IMAGE METADATA",
       "DESCRIPTION": "Keep original image metadata (EXIF) in the upscaled image.",
-      "SUGGEST_JPG_TITLE": "Recommended Format Change",
+      "SUGGEST_JPG_TITLE": "Recommended format change",
       "SUGGEST_JPG_DESCRIPTION": "For better metadata compatibility across different systems, we recommend using JPG format. Would you like to change?",
       "CHANGE_TO_JPG": "Change to JPG",
       "KEEP_CURRENT_FORMAT": "Keep {format}"
     },
     "IMAGE_SCALE": {
-      "TITLE": "Image Scale",
-      "DESCRIPTION": "Anything above 4X (except 16X Double Upscale) only resizes the image and does not use AI upscaling.",
+      "TITLE": "Image scale",
+      "DESCRIPTION": "Above 4× (except 16× with double upscale) the image is only resized, not upscaled with AI.",
       "WARNING": "Anything above 5X may cause performance issues on some devices!",
       "ADDITIONAL_WARNING": "This may cause performance issues on some devices!"
     },
@@ -99,11 +99,11 @@
       "DIAGNOSTICS_NOTE": "Copies the app version, your system, settings and recent log to the clipboard for a bug report. Nothing is sent anywhere. The log can include file names, so read it before you share it."
     },
     "TTA_MODE": {
-      "TITLE": "TTA Mode",
+      "TITLE": "TTA mode",
       "DESCRIPTION": "Runs the model on flipped and rotated copies of the image and averages them. Slightly cleaner results, but about 8 times slower."
     },
     "SYSTEM_INFO": {
-      "TITLE": "System Info",
+      "TITLE": "System info",
       "ARCH": "Architecture",
       "CPUCOUNT": "CPU cores",
       "GPU": "Graphics card",
@@ -131,14 +131,14 @@
       "DESCRIPTION": "Upscale every image in a folder at once"
     },
     "FILE_SELECTION": {
-      "TITLE": "Step 1",
-      "BATCH_MODE_TYPE": "Select Folder",
-      "SINGLE_MODE_TYPE": "Select Image"
+      "TITLE": "Step 1 · Image",
+      "BATCH_MODE_TYPE": "Select folder",
+      "SINGLE_MODE_TYPE": "Select image"
     },
     "MODEL_SELECTION": {
-      "TITLE": "Step 2",
-      "DESCRIPTION": "Select AI Model",
-      "IMPORTED_CUSTOM_MODELS": "Imported Custom Models",
+      "TITLE": "Step 2 · AI model",
+      "DESCRIPTION": "Choose an AI model",
+      "IMPORTED_CUSTOM_MODELS": "Imported custom models",
       "BEFORE": "Before",
       "AFTER": "After",
       "ZOOM": "Zoom",
@@ -178,15 +178,15 @@
       "DESCRIPTION": "Run the model twice on the image. This can take much longer and may cause performance issues for scales greater than 4X."
     },
     "OUTPUT_PATH_SELECTION": {
-      "TITLE": "Step 3",
+      "TITLE": "Step 3 · Output folder",
       "MAC_APP_STORE_ALERT": "Please select an output folder.",
-      "NOT_SELECTED": "Not Selected",
-      "DEFAULT_IMG_PATH": "Defaults to Image's path",
-      "DEFAULT_FOLDER_PATH": "Defaults to  Folder's path",
-      "BUTTON_TITLE": "Set Output Folder"
+      "NOT_SELECTED": "Not selected",
+      "DEFAULT_IMG_PATH": "Saved next to the image unless you pick a folder.",
+      "DEFAULT_FOLDER_PATH": "Saved in the folder unless you pick another one.",
+      "BUTTON_TITLE": "Set output folder"
     },
     "SCALE_SELECTION": {
-      "TITLE": "Step 4",
+      "TITLE": "Step 4 · Upscale",
       "FROM_TITLE": "Upscale from ",
       "TO_TITLE": " to ",
       "NO_OUTPUT_FOLDER_ALERT": "Please select an output folder first",
@@ -194,18 +194,20 @@
       "IN_PROGRESS_BUTTON_TITLE": "Upscaling…"
     },
     "MORE_OPTIONS_DRAWER": {
-      "RESET_BUTTON_TITLE": "Reset Image",
-      "LENS_VIEW_TITLE": "Lens View",
-      "SLIDER_VIEW_TITLE": "Slider View",
-      "ZOOM_AMOUNT_TITLE": "Zoom Amount",
-      "TOTAL_UPSCAYLS": "Total upscales",
-      "TOTAL_BATCH_UPSCAYLS": "Total batch upscales",
-      "TOTAL_IMAGE_UPSCAYLS": "Total image upscales",
-      "TOTAL_DOUBLE_UPSCAYLS": "Total double upscales",
-      "AVERAGE_UPSCAYL_TIME": "Average upscale time",
-      "LAST_UPSCAYL_DURATION": "Last upscale duration",
-      "LAST_USED_AT": "Last Used At",
-      "TITLE": "More options"
+      "RESET_BUTTON_TITLE": "Reset image",
+      "LENS_VIEW_TITLE": "Lens",
+      "SLIDER_VIEW_TITLE": "Slider",
+      "ZOOM_AMOUNT_TITLE": "Zoom",
+      "TOTAL_UPSCAYLS": "Upscales",
+      "TOTAL_BATCH_UPSCAYLS": "Batches",
+      "TOTAL_IMAGE_UPSCAYLS": "Single images",
+      "TOTAL_DOUBLE_UPSCAYLS": "Double",
+      "AVERAGE_UPSCAYL_TIME": "Average time",
+      "LAST_UPSCAYL_DURATION": "Last duration",
+      "LAST_USED_AT": "Last used",
+      "TITLE": "More options",
+      "VIEW_TITLE": "View",
+      "STATS_TITLE": "Stats"
     },
     "PROGRESS_BAR": {
       "BATCH_UPSCAYL_IN_PROGRESS_TITLE": "Batch upscale in progress:",
@@ -220,11 +222,11 @@
     },
     "RESET_BUTTON_TITLE": "Reset",
     "RIGHT_PANE_INFO": {
-      "SELECT_FOLDER": "Select a Folder",
-      "SELECT_IMAGE": "Select an Image",
+      "SELECT_FOLDER": "Select a folder",
+      "SELECT_IMAGE": "Select an image",
       "SELECT_FOLDER_DESCRIPTION": "Make sure that the folder doesn't contain anything except PNG, JPG, JPEG & WEBP images.",
       "SELECT_IMAGES_DESCRIPTION": "Select or drag and drop a PNG, JPG, JPEG or WEBP image.",
-      "PASTE_IMAGE_DESCRIPTION": "Hit Ctrl+V or ⌘+V to Paste image from Clipboard"
+      "PASTE_IMAGE_DESCRIPTION": "Press Ctrl+V to paste an image from the clipboard."
     },
     "PROGRESS": {
       "PROCESSING_TITLE": "Saving the image…",
@@ -282,15 +284,15 @@
   },
   "ERRORS": {
     "GPU_ERROR": {
-      "TITLE": "GPU Error",
+      "TITLE": "GPU error",
       "DESCRIPTION": "Ran into an issue with the GPU. Please read the docs for troubleshooting! ({data})"
     },
     "COPY_ERROR": {
-      "TITLE": "Copy Error",
+      "TITLE": "Copy error",
       "DESCRIPTION": ""
     },
     "READ_WRITE_ERROR": {
-      "TITLE": "Read/Write Error",
+      "TITLE": "Read/write error",
       "DESCRIPTION": "Make sure that the path is correct and you have proper read/write permissions \n({data})"
     },
     "TILE_SIZE_ERROR": {
@@ -298,31 +300,31 @@
       "DESCRIPTION": "The tile size is wrong. Please change the tile size in the settings or set to 0 ({data})"
     },
     "EXCEPTION_ERROR": {
-      "TITLE": "Exception Error",
+      "TITLE": "Unexpected error",
       "DESCRIPTION": "Sharpen Studio encountered an error. The upscaling engine may have failed to run the command. Check the logs for details, and open an issue on the Sharpen Studio GitHub repository if you need help."
     },
     "GENERIC_ERROR": {
       "TITLE": "Error"
     },
     "NO_OUTPUT_FOLDER_ERROR": {
-      "TITLE": "Set Output Folder",
+      "TITLE": "Set an output folder",
       "DESCRIPTION": "Please select an output folder first"
     },
     "INVALID_IMAGE_ERROR": {
-      "TITLE": "Invalid Image",
+      "TITLE": "Invalid image",
       "DESCRIPTION": "Please select/paste an image with a valid extension like PNG, JPG, JPEG, JFIF or WEBP.",
       "ADDITIONAL_DESCRIPTION": "Please drag and drop an image",
-      "CLIPBOARD_DESCRIPTION": "No Image file found in Clipboard to paste!"
+      "CLIPBOARD_DESCRIPTION": "There is no image in the clipboard to paste."
     },
     "NO_IMAGE_ERROR": {
       "TITLE": "No image selected",
       "DESCRIPTION": "Please select an image to upscale"
     },
     "METADATA_ERROR": {
-      "TITLE": "Metadata Copy Error",
+      "TITLE": "Metadata copy error",
       "DESCRIPTION": "Could not copy metadata from the original image to the generated image. ({data})"
     },
-    "OPEN_DOCS_TITLE": "Open Docs",
+    "OPEN_DOCS_TITLE": "Open docs",
     "OPEN_DOCS_BUTTON_TITLE": "Troubleshoot"
   },
   "WARNING": {
@@ -330,7 +332,7 @@
       "TITLE": "Warning"
     },
     "METADATA_FORMAT": {
-      "TITLE": "Metadata Warning",
+      "TITLE": "Metadata warning",
       "DESCRIPTION": "On some systems, metadata may not be visible in formats other than JPG. Use specific tools to view metadata if needed."
     }
   },
@@ -359,7 +361,7 @@
       "NEW": "new",
       "SAME_FOLDER": "By default, a result is saved next to the original, with the scale and model in its name.",
       "BATCH": "In batch mode, the results go to a new folder inside the output folder.",
-      "CHANGE": "To save somewhere else, use Set Output Folder in step 3 of the Upscale tab."
+      "CHANGE": "To save somewhere else, use Set output folder in step 3 of the Upscale tab."
     },
     "MODELS": {
       "TITLE": "Choosing a model",

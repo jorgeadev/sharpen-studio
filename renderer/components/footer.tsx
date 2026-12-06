@@ -9,7 +9,7 @@ function Footer() {
   const t = useAtomValue(translationAtom);
 
   return (
-    <div className="ss-mono border-base-content/10 text-base-content/40 border-t px-4 py-2.5 text-center text-[10px]">
+    <div className="border-base-content/10 text-base-content/50 border-t px-4 py-2.5 text-center text-[11px]">
       <p>
         {t("FOOTER.COPYRIGHT")} {new Date().getFullYear()} · {t("TITLE")} ·{" "}
         <a

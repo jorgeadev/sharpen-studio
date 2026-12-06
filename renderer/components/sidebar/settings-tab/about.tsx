@@ -25,7 +25,7 @@ export function About() {
       </p>
       <div className="rounded-box border-base-content/10 flex flex-col gap-3 border p-4 text-xs leading-relaxed">
         <p>
-          <span className="font-serif text-base">{t("TITLE")}</span>{" "}
+          <span className="text-sm font-semibold">{t("TITLE")}</span>{" "}
           <span className="ss-mono text-base-content/60">
             {version ? `v${version}` : ""} · {api.kind}
           </span>
@@ -37,7 +37,7 @@ export function About() {
           <Link href={`${REPO}/blob/main/NOTICE.md`}>{t("SETTINGS.ABOUT.NOTICES")}</Link>
         </p>
 
-        <p className="ss-mono text-base-content/50 mt-1 text-[10px] tracking-widest uppercase">
+        <p className="ss-caption mt-1">
           {t("SETTINGS.ABOUT.CREDITS")}
         </p>
         <ul className="text-base-content/80 flex flex-col gap-2">

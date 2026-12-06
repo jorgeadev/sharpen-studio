@@ -23,8 +23,8 @@ export function UpdateBanner() {
       className="absolute right-10 bottom-6 z-40 w-80"
     >
       <Card className="flex flex-col gap-2 p-5">
-      <p className="ss-mono text-primary text-[10px] tracking-widest uppercase">{t("UPDATES.CAPTION")}</p>
-      <h2 id="update-title" className="font-serif text-lg">
+      <p className="ss-caption text-primary!">{t("UPDATES.CAPTION")}</p>
+      <h2 id="update-title" className="ss-title">
         {t("UPDATES.AVAILABLE_TITLE", { version })}
       </h2>
       {state.phase === "installing" ? (

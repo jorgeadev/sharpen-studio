@@ -20,25 +20,14 @@ export function SelectImageScale({
 
   return (
     <div className={`${useCustomWidth && "opacity-50"}`}>
-      <div className="flex flex-row items-center gap-2">
-        {hideInfo ? (
-          <>
-            <p className="text-sm">
-              {t("SETTINGS.IMAGE_SCALE.TITLE")}{" "}
-              <span className="text-xs">({scale}X)</span>
-            </p>
-            {hideInfo && parseInt(scale) >= 6 && (
-              <HelpPopover tone="warning" label={t("SETTINGS.IMAGE_SCALE.TITLE")}>
-                {t("SETTINGS.IMAGE_SCALE.WARNING")}
-              </HelpPopover>
-            )}
-          </>
-        ) : (
-          <p className="ss-setting-title">
-            {t("SETTINGS.IMAGE_SCALE.TITLE")} ({scale}X){" "}
-            {useCustomWidth && "DISABLED"}
-          </p>
+      <div className="flex min-h-6 flex-row items-center gap-2">
+        <p className={hideInfo ? "ss-caption" : "ss-setting-title"}>{t("SETTINGS.IMAGE_SCALE.TITLE")}</p>
+        {hideInfo && parseInt(scale) >= 6 && (
+          <HelpPopover tone="warning" label={t("SETTINGS.IMAGE_SCALE.TITLE")}>
+            {t("SETTINGS.IMAGE_SCALE.WARNING")}
+          </HelpPopover>
         )}
+        <span className="ss-field-value ml-auto">{scale}×</span>
       </div>
       {!hideInfo && (
         <p className="text-xs text-base-content/80">
@@ -51,7 +40,7 @@ export function SelectImageScale({
         </p>
       )}
 
-      <Range label={`${t("SETTINGS.IMAGE_SCALE.TITLE")} (${scale}X)`} value={Number(scale)} onChange={(value) => {
+      <Range label={`${t("SETTINGS.IMAGE_SCALE.TITLE")} (${scale}×)`} value={Number(scale)} onChange={(value) => {
           setScale(String(value));
         }} min={1} max={16} step={1} className="mt-2" disabled={useCustomWidth} />
     </div>

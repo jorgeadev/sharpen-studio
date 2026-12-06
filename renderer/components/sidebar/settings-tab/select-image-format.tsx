@@ -21,9 +21,6 @@ export function SelectImageFormat({
         <p className="ss-setting-title">
           {t("SETTINGS.IMAGE_FORMAT.TITLE")}
         </p>
-        {/* <p className="ss-badge ss-badge-accent text-[10px] font-medium">
-          EXPERIMENTAL
-        </p> */}
       </div>
       <div className="flex flex-col gap-2">
         {batchMode && <p className="text-xs text-base-content/80"></p>}

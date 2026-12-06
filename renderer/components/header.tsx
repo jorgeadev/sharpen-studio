@@ -18,13 +18,13 @@ export default function Header({ version }: { version: string }) {
       <div className="flex items-center gap-3 border-b border-base-content/10 px-5 py-4">
         <SharpenLogo variant="mark" className="text-secondary inline-block h-9 w-8" />
         <div className="flex flex-col justify-center">
-          <h1 className="text-2xl leading-none">
+          <h1 className="text-[19px] leading-none">
             {t("TITLE")}{" "}
-            <span className="ss-mono text-[10px] text-base-content/40">
+            <span className="ss-mono text-base-content/45 text-[11px] font-normal">
               {version} {FEATURE_FLAGS.APP_STORE_BUILD && "Mac"}
             </span>
           </h1>
-          <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-base-content/40">{t("HEADER.DESCRIPTION")}</p>
+          <p className="ss-caption mt-1.5">{t("HEADER.DESCRIPTION")}</p>
         </div>
       </div>
     </a>

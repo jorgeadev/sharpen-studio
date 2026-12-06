@@ -101,7 +101,7 @@ function ProgressBar({
               {overall === null ? " " : Math.floor(overall)}
               {overall !== null && <span className="ss-progress-unit">%</span>}
             </span>
-            <span className="ss-mono text-base-content/55 text-xs" aria-label={t("APP.PROGRESS_BAR.ELAPSED")}>
+            <span className="text-base-content/55 text-xs tabular-nums" aria-label={t("APP.PROGRESS_BAR.ELAPSED")}>
               {clock(elapsed)}
             </span>
           </div>

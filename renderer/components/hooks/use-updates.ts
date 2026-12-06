@@ -2,6 +2,7 @@ import { atom, useAtom, useAtomValue } from "jotai";
 import { useCallback, useEffect } from "react";
 import { api, type UpdateInfo } from "@/lib/api";
 import { autoUpdateAtom } from "@/atoms/user-settings-atom";
+import { translationAtom } from "@/atoms/translations-atom";
 
 type UpdateState =
   | { phase: "idle" }
@@ -21,6 +22,15 @@ const STARTUP_DELAY_MS = 5000;
 /** Update state shared by the banner and Settings. */
 export default function useUpdates() {
   const [state, setState] = useAtom(updateAtom);
+  const t = useAtomValue(translationAtom);
+  // The Rust side answers with a code (OFFLINE, FAILED) or, for install, an English sentence.
+  const errorText = useCallback(
+    (e: unknown) => {
+      const code = String(e);
+      return code === "OFFLINE" || code === "FAILED" ? t(`UPDATES.ERRORS.${code}`) : code;
+    },
+    [t],
+  );
   const autoUpdate = useAtomValue(autoUpdateAtom);
   const updates = api.updates;
 
@@ -31,9 +41,9 @@ export default function useUpdates() {
       const info = await updates.check();
       setState(info ? { phase: "available", info } : { phase: "upToDate" });
     } catch (e) {
-      setState({ phase: "error", message: String(e) });
+      setState({ phase: "error", message: errorText(e) });
     }
-  }, [updates, setState]);
+  }, [updates, setState, errorText]);
 
   const install = useCallback(
     async (info: UpdateInfo) => {

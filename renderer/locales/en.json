@@ -381,7 +381,11 @@
     "INSTALLING": "Downloading and checking the update…",
     "CHECK_NOW": "Check for updates",
     "CHECKING": "Checking…",
-    "UP_TO_DATE": "You have the latest version."
+    "UP_TO_DATE": "You have the latest version.",
+    "ERRORS": {
+      "OFFLINE": "Could not reach the update server. Check your internet connection and try again.",
+      "FAILED": "The update check did not work. Try again later."
+    }
   },
   "TOASTS": {
     "TITLE": "Notifications",

@@ -3,6 +3,7 @@ import { autoUpdateAtom } from "@/atoms/user-settings-atom";
 import { useAtom, useAtomValue } from "jotai";
 import { Button, Toggle } from "@/components/sharpen/controls";
 import useUpdates from "@/components/hooks/use-updates";
+import { AlertCircle, ArrowUpCircle, CheckCircle2, Loader2 } from "lucide-react";
 
 const AutoUpdateToggle = () => {
   const [autoUpdate, setAutoUpdate] = useAtom(autoUpdateAtom);
@@ -11,14 +12,14 @@ const AutoUpdateToggle = () => {
 
   const status =
     state.phase === "checking"
-      ? t("UPDATES.CHECKING")
+      ? { icon: <Loader2 className="animate-spin" aria-hidden />, text: t("UPDATES.CHECKING"), tone: "" }
       : state.phase === "upToDate"
-        ? t("UPDATES.UP_TO_DATE")
+        ? { icon: <CheckCircle2 aria-hidden />, text: t("UPDATES.UP_TO_DATE"), tone: "ss-status-ok" }
         : state.phase === "available" || state.phase === "installing"
-          ? t("UPDATES.AVAILABLE_TITLE", { version: state.info.version })
+          ? { icon: <ArrowUpCircle aria-hidden />, text: t("UPDATES.AVAILABLE_TITLE", { version: state.info.version }), tone: "ss-status-ok" }
           : state.phase === "error"
-            ? state.message
-            : "";
+            ? { icon: <AlertCircle aria-hidden />, text: state.message, tone: "ss-status-error" }
+            : null;
 
   return (
     <div className="flex flex-col gap-2">
@@ -30,13 +31,19 @@ const AutoUpdateToggle = () => {
           setAutoUpdate((prev) => !prev);
         }} />
       {supported && (
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col items-start gap-2">
           <Button size="sm" disabled={state.phase === "checking" || state.phase === "installing"} onClick={() => void check()}>
             {t("UPDATES.CHECK_NOW")}
           </Button>
-          <p role="status" className={`text-xs ${state.phase === "error" ? "text-error" : "text-base-content/70"}`}>
-            {status}
-          </p>
+          {/* Always in the page, so screen readers hear each change. */}
+          <div role="status" className="w-full">
+            {status && (
+              <p className={`ss-status ${status.tone}`}>
+                {status.icon}
+                <span>{status.text}</span>
+              </p>
+            )}
+          </div>
         </div>
       )}
     </div>

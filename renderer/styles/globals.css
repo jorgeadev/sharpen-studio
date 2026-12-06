@@ -571,7 +571,6 @@
   padding-left: 1.1rem;
   padding-right: 0.85rem;
   font-size: 14px;
-  box-shadow: none;
 }
 [data-theme="sharpen"] .ss-select [data-glass-host] > span {
   overflow: hidden;

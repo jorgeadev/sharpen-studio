@@ -73,11 +73,12 @@ const TINT = 0.6
  * 11% of the sharp page through and is a little heavier at the rim, what shows through 1.5 times
  * as vivid, and a bend that stays close to the edge.
  */
-// Sharpen Studio edit: a little more frost (10.25 → 18 px, sharp page let through 11% → 3%) so
-// text and colours behind an open list blur away; the tint is the kit's own.
-const CARD = { tint: 0.6, darkTint: 0.6, dark: [0, 0, 0] as Rgb, blur: 18, frostMix: 0.97, frostEdge: 1.15, saturation: 1.5, bendCurve: 12, bendDepth: 0.7 }
-/** Sharpen Studio edit: the frost (px) of a shut control. */
-const CLOSED_BLUR = 6
+const CARD = { tint: 0.6, darkTint: 0.6, dark: [0, 0, 0] as Rgb, blur: 10.25, frostMix: 0.89, frostEdge: 1.15, saturation: 1.5, bendCurve: 12, bendDepth: 0.7 }
+// Sharpen Studio edit: hovered or pressed, the shut control turns to light frosted glass (its
+// colour, how much of it covers the page, the blur behind it); open, the surface is solid dark
+// glass with nothing blurred through it. Shut and not hovered, it is the kit's own.
+const HOVER_GLASS = { tint: [0.84, 0.86, 0.92] as Rgb, cover: 0.42, blur: 9 }
+const OPEN_GLASS = { darkTint: 0.98, blur: 0 }
 /** Under a control painted in its own colour, the surface's tint covers this much. */
 const FILLED = 0.92
 /** The surface has no light of its own: this 0.3 px line draws its edge (black at 8% on light glass, white at 79% on dark), a soft CSS shadow lifts it. */
@@ -271,6 +272,9 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
   const swX: Spring = { x: 0, v: 0 }
   const swY: Spring = { x: 0, v: 0 }
   const swScale: Spring = { x: 1, v: 0 }
+  /** Sharpen Studio edit: how far the shut control has turned to its hover glass (HOVER_GLASS). */
+  const swGlass: Spring = { x: 0, v: 0 }
+  const hoverGlass = () => Math.min(1, Math.max(0, swGlass.x))
   // The light a press lets in: how bright, how far it has spread, where it landed (from the
   // control's centre, px) and how long it still holds.
   const glow: Spring = { x: 0, v: 0 }
@@ -527,16 +531,17 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
     const b = stepSpring(swX, hov, SPRINGS.hoverX, dt)
     const c = stepSpring(swY, hov, SPRINGS.hoverY, dt)
     const d = stepSpring(swScale, target, SPRINGS.press, dt)
+    const g = stepSpring(swGlass, hov || down ? 1 : 0, SPRINGS.press, dt)
     // The engine writes the host's scale: this, times the stretch of a pull.
     if (triggerView) triggerView.grow = swScale.x
     const e = stepGlow(dt)
-    return a || b || c || d || e || greeting
+    return a || b || c || d || e || g || greeting
   }
 
   /** The surface's glass, whichever way it comes out: Card's tint, frost, colour and bend, and the hairline at its edge. */
   const surfaceGlass = () => ({
     frost: cardCover,
-    blur: CARD.blur,
+    blur: OPEN_GLASS.blur,
     bendCurve: CARD.bendCurve,
     bendDepth: CARD.bendDepth,
     borderAlpha: lightTone ? LINE.alpha : LINE.darkAlpha,
@@ -858,7 +863,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
       strength: 1 - card,
       // (Only the surface is frosted, so its rim's frost can be set for the whole lens.)
       tune: { bendCurve: lerp(1.6, CARD.bendCurve, card), bendDepth: lerp(1, CARD.bendDepth, card), saturation: lerp(1, CARD.saturation, card), frostEdge: CARD.frostEdge, fresnel: 1 - card },
-      color: card > 0 ? mixRgb(tint, cardTint, card) : tint,
+      color: card > 0 ? mixRgb(mixRgb(tint, HOVER_GLASS.tint, hoverGlass()), cardTint, card) : mixRgb(tint, HOVER_GLASS.tint, hoverGlass()),
       border: card > 0 ? (lightTone ? [0, 0, 0] : [1, 1, 1]) : undefined,
       borderAlpha: card > 0 ? card * (lightTone ? LINE.alpha : LINE.darkAlpha) : undefined,
       borderWidth: card > 0 ? LINE.width : undefined,
@@ -956,11 +961,10 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
         dispersion: lerp(0.12, 0, card),
         blurCenter: 0.35,
         blurEdge: 2.2,
-        frost: lerp(cover, cardCover, card),
-        // Sharpen Studio edit: shut, the control keeps a light frost (the kit's is none), so
-        // what is behind it reads as colour, not as sharp bent text.
-        blur: lerp(CLOSED_BLUR, CARD.blur, card),
-        blurMix: CARD.frostMix,
+        frost: lerp(lerp(cover, HOVER_GLASS.cover, hoverGlass()), cardCover, card),
+        blur: lerp(HOVER_GLASS.blur * hoverGlass(), OPEN_GLASS.blur, card),
+        // Sharpen Studio edit: open, none of the sharp page shows through (the kit lets 11% in).
+        blurMix: lerp(CARD.frostMix, 1, card),
       },
       screenX: s.body.cx,
       screenY: s.body.cy,
@@ -1002,7 +1006,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
     let light = 0.2126 * s[0] + 0.7152 * s[1] + 0.0722 * s[2] > 0.5
     tint = light ? [1, 1, 1] : [0, 0, 0]
     cover = TINT
-    cardCover = light ? CARD.tint : CARD.darkTint
+    cardCover = light ? CARD.tint : OPEN_GLASS.darkTint
     cardTint = light ? [1, 1, 1] : CARD.dark
     if ('glassFill' in host.dataset) {
       // A control painted in its own CSS background (`data-glass-fill`, as a tinted

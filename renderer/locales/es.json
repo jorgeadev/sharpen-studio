@@ -210,7 +210,13 @@
     "PROGRESS_BAR": {
       "BATCH_UPSCAYL_IN_PROGRESS_TITLE": "Escalado por lotes en progreso:",
       "IN_PROGRESS_TITLE": "Afinando…",
-      "STOP_BUTTON_TITLE": "DETENER"
+      "STOP_BUTTON_TITLE": "Detener",
+      "CAPTION": "Escalando",
+      "BATCH_CAPTION": "Escalado por lotes",
+      "PASS": "Doble escalado · pasada {pass} de 2",
+      "BATCH_POSITION": "Imagen {index} de {total}",
+      "BATCH_DONE": "{done} imágenes listas",
+      "ELAPSED": "Tiempo transcurrido"
     },
     "RESET_BUTTON_TITLE": "Restablecer",
     "RIGHT_PANE_INFO": {
@@ -221,9 +227,9 @@
       "PASTE_IMAGE_DESCRIPTION": "Presiona Ctrl+V o ⌘+V para pegar la imagen desde el portapapeles"
     },
     "PROGRESS": {
-      "PROCESSING_TITLE": "Procesando la imagen...",
-      "SCALING_CONVERTING_TITLE": "Escalando y convirtiendo la imagen...",
-      "WAIT_TITLE": "Espera un momento...",
+      "PROCESSING_TITLE": "Guardando la imagen…",
+      "SCALING_CONVERTING_TITLE": "Redimensionando y convirtiendo…",
+      "WAIT_TITLE": "Iniciando…",
       "SUCCESS_TITLE": "Escalado completado",
       "BATCH": {
         "SELECTED_FOLDER_TITLE": "Carpeta seleccionada:",

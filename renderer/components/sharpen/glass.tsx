@@ -67,8 +67,8 @@ export function Dialog({
     <GlassDialog open={open} onOpenChange={(next) => onOpenChange(next)}>
       <GlassDialogContent
         dim={0.55}
-        tint={0.86}
-        blur={22}
+        tint={0.72}
+        blur={16}
         className={`ss-dialog ${bare ? "ss-dialog-bare" : ""} ${className}`.trim()}
         style={{ width: `min(${maxWidth}rem, calc(100% - 2rem))` } as CSSProperties}
       >
@@ -150,7 +150,7 @@ export function toast(title: ReactNode, options: ToastOptions = {}) {
 
 /** Once, near the root. `labels` are the open list's buttons, in the page's language. */
 export function Toaster({ labels, title }: { labels: { less: string; clear: string }; title: string }) {
-  return <GlassToaster labels={labels} title={title} aria-label={title} tint={0.88} blur={22} className="ss-toaster" />;
+  return <GlassToaster labels={labels} title={title} aria-label={title} blur={16} className="ss-toaster" />;
 }
 
 /* -------------------------------------------------------------------- Card */
@@ -158,7 +158,7 @@ export function Toaster({ labels, title }: { labels: { less: string; clear: stri
 /** A card of dark glass for notices and panels that float over the page. */
 export function Card({ children, className = "", ...rest }: { children: ReactNode; className?: string } & Omit<React.HTMLAttributes<HTMLDivElement>, "className" | "children">) {
   return (
-    <GlassCard tint={0.82} blur={18} className={`ss-card ${className}`.trim()} {...rest}>
+    <GlassCard tint={0.7} blur={12} className={`ss-card ${className}`.trim()} {...rest}>
       {children}
     </GlassCard>
   );

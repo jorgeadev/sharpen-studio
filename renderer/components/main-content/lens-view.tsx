@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from "react";
+import useTranslation from "../hooks/use-translation";
 
 const LensViewer = ({
   sanitizedImagePath,
@@ -19,6 +20,8 @@ const LensViewer = ({
     originalImageMouseY: 0,
   });
   const zoomLevel = 4;
+
+  const t = useTranslation();
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!originalImageRef.current || !originalImageContainerRef.current) return;
@@ -91,11 +94,11 @@ const LensViewer = ({
   };
 
   const originalImage = useMemo(
-    () => "file:///" + sanitizedImagePath,
+    () => sanitizedImagePath,
     [sanitizedImagePath],
   );
   const upscaledImage = useMemo(
-    () => "file:///" + sanitizedUpscaledImagePath,
+    () => sanitizedUpscaledImagePath,
     [sanitizedUpscaledImagePath],
   );
 
@@ -106,10 +109,9 @@ const LensViewer = ({
         className="relative h-full w-full cursor-crosshair"
         ref={originalImageContainerRef}
       >
-        ORIGINAL IMAGE
         <img
           src={originalImage}
-          alt="Original"
+          alt={t("APP.SLIDER.ORIGINAL_TITLE")}
           className="h-full w-full object-contain"
           onMouseMove={handleMouseMove}
           ref={originalImageRef}
@@ -159,7 +161,7 @@ const LensViewer = ({
           }}
         >
           <span className="absolute bottom-0 w-full bg-black bg-opacity-60 px-2 py-1 text-center text-xs text-white">
-            Upscayl AI
+            {t("APP.SLIDER.UPSCAYLED_TITLE")}
           </span>
         </div>
       </div>

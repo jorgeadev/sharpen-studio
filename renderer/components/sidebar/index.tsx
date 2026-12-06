@@ -1,10 +1,8 @@
-"use client";
 import { useState } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import {
   batchModeAtom,
   compressionAtom,
-  dontShowCloudModalAtom,
   noImageProcessingAtom,
   savedOutputPathAtom,
   overwriteAtom,
@@ -13,6 +11,7 @@ import {
   customWidthAtom,
   useCustomWidthAtom,
   tileSizeAtom,
+  DEFAULT_TILE_SIZE,
   showSidebarAtom,
   selectedModelIdAtom,
   doubleUpscaylAtom,
@@ -28,20 +27,18 @@ import {
   DoubleUpscaylPayload,
   ImageUpscaylPayload,
 } from "@common/types/types";
-import { useToast } from "@/components/ui/use-toast";
 import UpscaylSteps from "./upscayl-tab/upscayl-steps";
 import SettingsTab from "./settings-tab";
 import Footer from "../footer";
-import { NewsModal } from "../news-modal";
 import Tabs from "../tabs";
 import Header from "../header";
-import { ChevronLeftIcon } from "lucide-react";
 import { logAtom } from "@/atoms/log-atom";
-import { ELECTRON_COMMANDS } from "@common/electron-commands";
 import useUpscaylVersion from "../hooks/use-upscayl-version";
 import useTranslation from "../hooks/use-translation";
-import UpscaylLogo from "./upscayl-logo";
-import SidebarToggleButton from "./sidebar-button";
+import AppBadge from "./app-badge";
+import SidebarToggleButton, { useSidebarShortcut } from "./sidebar-button";
+import { toast } from "@/components/sharpen/glass";
+import { api } from "@/lib/api";
 
 const Sidebar = ({
   setUpscaledImagePath,
@@ -65,7 +62,6 @@ const Sidebar = ({
 }) => {
   const t = useTranslation();
   const logit = useLogger();
-  const { toast } = useToast();
   const version = useUpscaylVersion();
 
   // LOCAL STATES
@@ -76,7 +72,6 @@ const Sidebar = ({
   const [saveImageAs, setSaveImageAs] = useAtom(saveImageAsAtom);
 
   const [selectedTab, setSelectedTab] = useState(0);
-  const [showCloudModal, setShowCloudModal] = useState(false);
 
   // ATOMIC STATES
   const overwrite = useAtomValue(overwriteAtom);
@@ -86,12 +81,13 @@ const Sidebar = ({
   const [batchMode, setBatchMode] = useAtom(batchModeAtom);
   const logData = useAtomValue(logAtom);
   const [scale] = useAtom(scaleAtom);
-  const setDontShowCloudModal = useSetAtom(dontShowCloudModalAtom);
   const noImageProcessing = useAtomValue(noImageProcessingAtom);
   const customWidth = useAtomValue(customWidthAtom);
   const useCustomWidth = useAtomValue(useCustomWidthAtom);
-  const tileSize = useAtomValue(tileSizeAtom);
+  // Older versions stored an empty field as null, which meant automatic.
+  const tileSize = useAtomValue(tileSizeAtom) ?? DEFAULT_TILE_SIZE;
   const [showSidebar, setShowSidebar] = useAtom(showSidebarAtom);
+  useSidebarShortcut(setShowSidebar);
   const setUserStats = useSetAtom(userStatsAtom);
   const ttaMode = useAtomValue(ttaModeAtom);
   const [copyMetadata] = useAtom(copyMetadataAtom);
@@ -104,9 +100,7 @@ const Sidebar = ({
       setProgress(t("APP.PROGRESS.WAIT_TITLE"));
       // Double Upscayl
       if (doubleUpscayl) {
-        window.electron.send<DoubleUpscaylPayload>(
-          ELECTRON_COMMANDS.DOUBLE_UPSCAYL,
-          {
+        api.upscaleDouble({
             imagePath,
             outputPath,
             model: selectedModelId,
@@ -133,9 +127,7 @@ const Sidebar = ({
       } else if (batchMode) {
         // Batch Upscayl
         setDoubleUpscayl(false);
-        window.electron.send<BatchUpscaylPayload>(
-          ELECTRON_COMMANDS.FOLDER_UPSCAYL,
-          {
+        api.upscaleFolder({
             batchFolderPath,
             outputPath,
             model: selectedModelId,
@@ -155,12 +147,12 @@ const Sidebar = ({
           ...prev,
           totalUpscayls: prev.totalUpscayls + 1,
           lastUsedAt: new Date().getTime(),
-          batchUpscayls: prev.doubleUpscayls + 1,
+          batchUpscayls: prev.batchUpscayls + 1,
         }));
         logit("🏁 FOLDER_UPSCAYL");
       } else {
         // Single Image Upscayl
-        window.electron.send<ImageUpscaylPayload>(ELECTRON_COMMANDS.UPSCAYL, {
+        api.upscaleImage({
           imagePath,
           outputPath,
           model: selectedModelId,
@@ -185,8 +177,7 @@ const Sidebar = ({
         logit("🏁 UPSCAYL");
       }
     } else {
-      toast({
-        title: t("ERRORS.NO_IMAGE_ERROR.TITLE"),
+      toast(t("ERRORS.NO_IMAGE_ERROR.TITLE"), {
         description: t("ERRORS.NO_IMAGE_ERROR.DESCRIPTION"),
       });
       logit("🚫 No valid image selected");
@@ -196,30 +187,32 @@ const Sidebar = ({
   return (
     <>
       {/* TOP LOGO WHEN SIDEBAR IS HIDDEN */}
-      {!showSidebar && <UpscaylLogo />}
+      {!showSidebar && <AppBadge />}
 
-      <SidebarToggleButton
-        showSidebar={showSidebar}
-        setShowSidebar={setShowSidebar}
-      />
+      {/* Hidden sidebar: the tab hangs from the window's left edge. */}
+      {!showSidebar && (
+        <SidebarToggleButton
+          showSidebar={showSidebar}
+          setShowSidebar={setShowSidebar}
+          className="fixed left-0"
+        />
+      )}
 
       <div
-        className={`relative flex h-screen min-w-[350px] max-w-[350px] flex-col bg-base-100 ${showSidebar ? "" : "hidden"}`}
+        className={`border-base-content/10 bg-base-100 relative flex border-r h-screen max-w-[350px] min-w-[350px] flex-col ${showSidebar ? "" : "hidden"}`}
       >
-        <button
-          className="absolute -right-0 top-1/2 z-50 -translate-y-1/2 translate-x-1/2 rounded-full bg-base-100 p-4"
-          onClick={() => setShowSidebar((prev) => !prev)}
-        >
-          <ChevronLeftIcon />
-        </button>
+        {/* Open sidebar: the tab hangs from its right edge. */}
+        <SidebarToggleButton
+          showSidebar={showSidebar}
+          setShowSidebar={setShowSidebar}
+          className="left-full"
+        />
 
-        {window.electron.platform === "mac" && (
+        {api.platform === "mac" && (
           <div className="mac-titlebar pt-8"></div>
         )}
 
         <Header version={version} />
-
-        <NewsModal />
 
         <Tabs selectedTab={selectedTab} setSelectedTab={setSelectedTab} />
 
@@ -249,9 +242,6 @@ const Sidebar = ({
             saveImageAs={saveImageAs}
             setSaveImageAs={setSaveImageAs}
             logData={logData}
-            show={showCloudModal}
-            setShow={setShowCloudModal}
-            setDontShowCloudModal={setDontShowCloudModal}
           />
         )}
         <Footer />

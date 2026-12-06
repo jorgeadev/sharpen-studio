@@ -1,9 +1,12 @@
 import React, { useEffect } from "react";
-import UpscaylSVGLogo from "@/components/icons/upscayl-logo-svg";
+import { useSetAtom } from "jotai";
+import { progressAtom } from "@/atoms/user-settings-atom";
+import SharpenLogo from "@/components/icons/sharpen-logo";
 import { useAtomValue } from "jotai";
 import { translationAtom } from "@/atoms/translations-atom";
-import { ELECTRON_COMMANDS } from "@common/electron-commands";
 import useLogger from "../hooks/use-logger";
+import { Button } from "@/components/sharpen/controls";
+import { api } from "@/lib/api";
 
 function ProgressBar({
   progress,
@@ -17,6 +20,9 @@ function ProgressBar({
   resetImagePaths: () => void;
 }) {
   const [batchProgress, setBatchProgress] = React.useState(0);
+  // "3/200" when the backend reports each image (Tauri).
+  const [batchPosition, setBatchPosition] = React.useState<string | null>(null);
+  const setProgress = useSetAtom(progressAtom);
   const t = useAtomValue(translationAtom);
   const logit = useLogger();
 
@@ -28,8 +34,15 @@ function ProgressBar({
     }
   }, [progress]);
 
+  useEffect(
+    () => api.on("batchFile", ({ index, total }) => setBatchPosition(`${index}/${total}`)),
+    [],
+  );
+
   const stopHandler = () => {
-    window.electron.send(ELECTRON_COMMANDS.STOP);
+    api.stop();
+    // No backend reports the stop back; close the overlay here.
+    setProgress("");
     logit("🛑 Stopping Upscayl");
   };
 
@@ -49,13 +62,13 @@ function ProgressBar({
   // }, [progress]);
 
   return (
-    <div className="absolute z-50 flex h-full w-full flex-col items-center justify-center bg-base-300/50 backdrop-blur-lg">
-      <div className="flex flex-col items-center gap-2 rounded-btn bg-base-100/50 p-4 backdrop-blur-lg">
-        <UpscaylSVGLogo className="spinner h-12 w-12" />
+    <div className="bg-base-300/50 absolute z-50 flex h-full w-full flex-col items-center justify-center backdrop-blur-lg">
+      <div className="rounded-field bg-base-100/50 flex flex-col items-center gap-2 p-4 backdrop-blur-lg">
+        <SharpenLogo variant="mark" className="spinner text-secondary h-12 w-12" />
 
         <p className="rounded-full px-2 pb-2 font-bold">
           {batchMode &&
-            `${t("APP.PROGRESS_BAR.BATCH_UPSCAYL_IN_PROGRESS_TITLE")} ${batchProgress}`}
+            `${t("APP.PROGRESS_BAR.BATCH_UPSCAYL_IN_PROGRESS_TITLE")} ${batchPosition ?? batchProgress}`}
         </p>
 
         <div className="flex flex-col items-center gap-1">
@@ -70,14 +83,14 @@ function ProgressBar({
             <p className="text-sm font-bold">{progress}</p>
           )}
 
-          <p className="animate-pulse rounded-full px-2 pb-3 text-xs font-medium text-neutral-content/50">
+          <p className="text-neutral-content/50 animate-pulse rounded-full px-2 pb-3 text-xs font-medium">
             {t("APP.PROGRESS_BAR.IN_PROGRESS_TITLE")}
           </p>
         </div>
 
-        <button onClick={stopHandler} className="btn btn-outline">
+        <Button variant="ghost" onClick={stopHandler}>
           {t("APP.PROGRESS_BAR.STOP_BUTTON_TITLE")}
-        </button>
+        </Button>
       </div>
     </div>
   );

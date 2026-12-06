@@ -1,7 +1,5 @@
 import { useAtom, useAtomValue } from "jotai";
-import React, { useEffect, useMemo } from "react";
-import { Tooltip } from "react-tooltip";
-import { themeChange } from "theme-change";
+import React, { useMemo } from "react";
 import useLogger from "../../hooks/use-logger";
 import {
   savedOutputPathAtom,
@@ -12,12 +10,14 @@ import {
   useCustomWidthAtom,
 } from "../../../atoms/user-settings-atom";
 import { FEATURE_FLAGS } from "@common/feature-flags";
-import { ELECTRON_COMMANDS } from "@common/electron-commands";
-import { useToast } from "@/components/ui/use-toast";
 import { translationAtom } from "@/atoms/translations-atom";
+import { Presets } from "./presets";
+import { HelpPopover, toast } from "@/components/sharpen/glass";
 import { SelectImageScale } from "../settings-tab/select-image-scale";
 import SelectModelDialog from "./select-model-dialog";
 import { ImageFormat } from "@/lib/valid-formats";
+import { Button, CheckBox, Range, Toggle } from "@/components/sharpen/controls";
+import { api } from "@/lib/api";
 
 interface IProps {
   selectImageHandler: () => Promise<void>;
@@ -55,11 +55,10 @@ function UpscaylSteps({
   const useCustomWidth = useAtomValue(useCustomWidthAtom);
 
   const logit = useLogger();
-  const { toast } = useToast();
   const t = useAtomValue(translationAtom);
 
   const outputHandler = async () => {
-    const path = await window.electron.invoke(ELECTRON_COMMANDS.SELECT_FOLDER);
+    const path = await api.selectFolder();
     if (path !== null) {
       logit("🗂 Setting Output Path: ", path);
       setOutputPath(path);
@@ -67,10 +66,6 @@ function UpscaylSteps({
       setOutputPath(null);
     }
   };
-
-  useEffect(() => {
-    themeChange(false);
-  }, []);
 
   const upscaylResolution = useMemo(() => {
     const newDimensions = {
@@ -110,44 +105,34 @@ function UpscaylSteps({
 
   return (
     <div
-      className={`animate-step-in animate flex h-screen flex-col gap-7 overflow-y-auto overflow-x-hidden p-5`}
+      className={`animate-step-in animate flex h-screen flex-col gap-7 overflow-x-hidden overflow-y-auto p-5`}
     >
       {/* BATCH OPTION */}
       <div className="flex flex-row items-center gap-2">
-        <input
-          type="checkbox"
-          className="toggle"
-          defaultChecked={batchMode}
-          onClick={() => {
+        <Toggle label={t("APP.BATCH_MODE.TITLE")} checked={batchMode} onChange={() => {
             if (!rememberOutputFolder) {
               setOutputPath("");
             }
             setProgress("");
             setBatchMode((oldValue) => !oldValue);
-          }}
-        ></input>
-        <p
-          className="mr-1 inline-block cursor-help text-sm"
-          data-tooltip-id="tooltip"
-          data-tooltip-content={t("APP.BATCH_MODE.DESCRIPTION")}
-        >
-          {t("APP.BATCH_MODE.TITLE")}
-        </p>
+          }} />
+        <p className="text-sm">{t("APP.BATCH_MODE.TITLE")}</p>
+        <HelpPopover label={`${t("APP.BATCH_MODE.TITLE")}: ?`}>{t("APP.BATCH_MODE.DESCRIPTION")}</HelpPopover>
       </div>
+
+      <Presets />
 
       {/* STEP 1 */}
       <div className="animate-step-in">
         <p className="step-heading">{t("APP.FILE_SELECTION.TITLE")}</p>
-        <button
-          className="btn btn-primary"
+        <Button
+          
           onClick={!batchMode ? selectImageHandler : selectFolderHandler}
-          data-tooltip-id="tooltip"
-          data-tooltip-content={imagePath}
-        >
+          title={imagePath || undefined}>
           {batchMode
             ? t("APP.FILE_SELECTION.BATCH_MODE_TYPE")
             : t("APP.FILE_SELECTION.SINGLE_MODE_TYPE")}
-        </button>
+        </Button>
       </div>
 
       {/* STEP 2 */}
@@ -161,18 +146,13 @@ function UpscaylSteps({
 
         {!batchMode && (
           <div className="flex items-center gap-1">
-            <input
-              type="checkbox"
-              className="checkbox"
-              checked={doubleUpscayl}
-              onChange={(e) => {
-                if (e.target.checked) {
+            <CheckBox label={t("APP.DOUBLE_UPSCAYL.TITLE")} checked={doubleUpscayl} onChange={(checked) => {
+                if (checked) {
                   setDoubleUpscayl(true);
                 } else {
                   setDoubleUpscayl(false);
                 }
-              }}
-            />
+              }} />
             <p
               className="cursor-pointer text-sm"
               onClick={(e) => {
@@ -181,13 +161,7 @@ function UpscaylSteps({
             >
               {t("APP.DOUBLE_UPSCAYL.TITLE")}
             </p>
-            <button
-              className="badge badge-neutral badge-sm cursor-help"
-              data-tooltip-id="tooltip"
-              data-tooltip-content={t("APP.DOUBLE_UPSCAYL.DESCRIPTION")}
-            >
-              ?
-            </button>
+            <HelpPopover label={`${t("APP.DOUBLE_UPSCAYL.TITLE")}: ?`}>{t("APP.DOUBLE_UPSCAYL.DESCRIPTION")}</HelpPopover>
           </div>
         )}
 
@@ -203,7 +177,7 @@ function UpscaylSteps({
             </span>
             {FEATURE_FLAGS.APP_STORE_BUILD && (
               <button
-                className="badge badge-outline badge-sm cursor-pointer"
+                className="ss-badge ss-badge-outline cursor-pointer"
                 onClick={() =>
                   alert(t("APP.OUTPUT_PATH_SELECTION.MAC_APP_STORE_ALERT"))
                 }
@@ -214,7 +188,7 @@ function UpscaylSteps({
           </div>
           {!outputPath && FEATURE_FLAGS.APP_STORE_BUILD && (
             <div className="text-xs">
-              <span className="rounded-btn bg-base-200 px-2 font-medium uppercase text-base-content/50">
+              <span className="rounded-field bg-base-200 text-base-content/50 px-2 font-medium uppercase">
                 {t("APP.OUTPUT_PATH_SELECTION.NOT_SELECTED")}
               </span>
             </div>
@@ -227,14 +201,12 @@ function UpscaylSteps({
               : t("APP.OUTPUT_PATH_SELECTION.DEFAULT_FOLDER_PATH")}
           </p>
         )}
-        <button
-          className="btn btn-primary"
-          data-tooltip-content={outputPath}
-          data-tooltip-id="tooltip"
-          onClick={outputHandler}
-        >
+        <Button
+          
+          title={outputPath || undefined}
+          onClick={outputHandler}>
           {t("APP.OUTPUT_PATH_SELECTION.BUTTON_TITLE")}
-        </button>
+        </Button>
       </div>
 
       {/* STEP 4 */}
@@ -252,23 +224,17 @@ function UpscaylSteps({
             </span>
           </p>
         )}
-        <button
-          className="btn btn-secondary"
+        <Button variant="primary"
+          
           onClick={
             progress.length > 0 || !outputPath
-              ? () =>
-                  toast({
-                    description: t(
-                      "APP.SCALE_SELECTION.NO_OUTPUT_FOLDER_ALERT",
-                    ),
-                  })
+              ? () => toast(t("APP.SCALE_SELECTION.NO_OUTPUT_FOLDER_ALERT"))
               : upscaylHandler
-          }
-        >
+          }>
           {progress.length > 0
             ? t("APP.SCALE_SELECTION.IN_PROGRESS_BUTTON_TITLE")
             : t("APP.SCALE_SELECTION.START_BUTTON_TITLE")}
-        </button>
+        </Button>
       </div>
     </div>
   );

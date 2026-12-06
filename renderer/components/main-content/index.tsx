@@ -1,7 +1,6 @@
-"use client";
 import useLogger from "../hooks/use-logger";
 import { useState, useMemo, useEffect } from "react";
-import { ELECTRON_COMMANDS } from "@common/electron-commands";
+import { api } from "@/lib/api";
 import { useAtom, useAtomValue } from "jotai";
 import {
   batchModeAtom,
@@ -11,12 +10,13 @@ import {
   viewTypeAtom,
   rememberOutputFolderAtom,
 } from "../../atoms/user-settings-atom";
-import { useToast } from "@/components/ui/use-toast";
-import { sanitizePath } from "@common/sanitize-path";
 import getDirectoryFromPath from "@common/get-directory-from-path";
 import { FEATURE_FLAGS } from "@common/feature-flags";
 import { ImageFormat, VALID_IMAGE_FORMATS } from "@/lib/valid-formats";
 import ProgressBar from "./progress-bar";
+import { BatchQueue } from "./batch-queue";
+import { GpuNotice } from "./gpu-notice";
+import { UpdateBanner } from "./update-banner";
 import InstructionsCard from "./instructions-card";
 import MoreOptionsDrawer from "./more-options-drawer";
 import useUpscaylVersion from "../hooks/use-upscayl-version";
@@ -25,6 +25,8 @@ import LensViewer from "./lens-view";
 import ImageViewer from "./image-viewer";
 import useTranslation from "../hooks/use-translation";
 import SliderView from "./slider-view";
+import { toast } from "@/components/sharpen/glass";
+import { Button } from "@/components/sharpen/controls";
 
 type MainContentProps = {
   imagePath: string;
@@ -60,7 +62,6 @@ const MainContent = ({
 }: MainContentProps) => {
   const t = useTranslation();
   const logit = useLogger();
-  const { toast } = useToast();
   const version = useUpscaylVersion();
 
   const [outputPath, setOutputPath] = useAtom(savedOutputPathAtom);
@@ -71,9 +72,13 @@ const MainContent = ({
   const lensSize = useAtomValue(lensSizeAtom);
   const rememberOutputFolder = useAtomValue(rememberOutputFolderAtom);
   const [zoomAmount, setZoomAmount] = useState("100");
+  // Tauri lists the batch folder; then the queue panel shows the batch.
+  const [queueShown, setQueueShown] = useState(false);
+  const showQueue = batchMode && batchFolderPath.length > 0;
+  const queueActive = showQueue && queueShown;
 
   const sanitizedUpscaledImagePath = useMemo(
-    () => sanitizePath(upscaledImagePath),
+    () => api.fileUrl(upscaledImagePath),
     [upscaledImagePath],
   );
 
@@ -110,57 +115,44 @@ const MainContent = ({
   const openFolderHandler = (e) => {
     const logit = useLogger();
     logit("📂 OPEN_FOLDER: ", upscaledBatchFolderPath);
-    window.electron.send(
-      ELECTRON_COMMANDS.OPEN_FOLDER,
-      upscaledBatchFolderPath,
-    );
+    api.openFolder(upscaledBatchFolderPath);
   };
 
   const sanitizedImagePath = useMemo(
-    () => sanitizePath(imagePath),
+    () => api.fileUrl(imagePath),
     [imagePath],
   );
 
+  // The backend reports the dropped file's path (see api.onFileDrop);
+  // this only stops the browser from opening the file.
   const handleDrop = (e) => {
     e.preventDefault();
-    resetImagePaths();
-    if (
-      e.dataTransfer.items.length === 0 ||
-      e.dataTransfer.files.length === 0
-    ) {
-      logit("👎 No valid files dropped");
-      toast({
-        title: t("ERRORS.INVALID_IMAGE_ERROR.TITLE"),
-        description: t("ERRORS.INVALID_IMAGE_ERROR.ADDITIONAL_DESCRIPTION"),
-      });
-      return;
-    }
-    const type = e.dataTransfer.items[0].type;
-    const filePath = e.dataTransfer.files[0].path;
-    const extension = e.dataTransfer.files[0].name.split(".").at(-1);
-    logit("⤵️ Dropped file: ", JSON.stringify({ type, filePath, extension }));
-    if (
-      !type.includes("image") ||
-      !VALID_IMAGE_FORMATS.includes(extension.toLowerCase())
-    ) {
-      logit("🚫 Invalid file dropped");
-      toast({
-        title: t("ERRORS.INVALID_IMAGE_ERROR.TITLE"),
-        description: t("ERRORS.INVALID_IMAGE_ERROR.ADDITIONAL_DESCRIPTION"),
-      });
-    } else {
-      logit("🖼 Setting image path: ", filePath);
-      setImagePath(filePath);
-      const dirname = getDirectoryFromPath(filePath);
-      logit("🗂 Setting output path: ", dirname);
-      if (!FEATURE_FLAGS.APP_STORE_BUILD) {
-        if (!rememberOutputFolder) {
+  };
+
+  useEffect(
+    () =>
+      api.onFileDrop((filePath) => {
+        resetImagePaths();
+        const extension = filePath.split(".").at(-1)?.toLowerCase() ?? "";
+        logit("⤵️ Dropped file: ", JSON.stringify({ filePath, extension }));
+        if (!VALID_IMAGE_FORMATS.includes(extension as ImageFormat)) {
+          logit("🚫 Invalid file dropped");
+          toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
+            description: t("ERRORS.INVALID_IMAGE_ERROR.ADDITIONAL_DESCRIPTION"),
+          });
+          return;
+        }
+        logit("🖼 Setting image path: ", filePath);
+        setImagePath(filePath);
+        const dirname = getDirectoryFromPath(filePath);
+        logit("🗂 Setting output path: ", dirname);
+        if (!FEATURE_FLAGS.APP_STORE_BUILD && !rememberOutputFolder) {
           setOutputPath(dirname);
         }
-      }
-      validateImagePath(filePath);
-    }
-  };
+        validateImagePath(filePath);
+      }),
+    [t, rememberOutputFolder],
+  );
 
   const handlePaste = (e: React.ClipboardEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -171,68 +163,49 @@ const MainContent = ({
         const currentDate = new Date(Date.now());
         const currentTime = `${currentDate.getHours()}-${currentDate.getMinutes()}-${currentDate.getSeconds()}`;
         const fileName = `.temp-${currentTime}-${fileObject.name || "image"}`;
-        const file = {
-          name: fileName,
-          path: outputPath,
-          extension: fileName.split(".").pop() as ImageFormat,
-          size: fileObject.size,
-          type: fileObject.type.split("/")[0],
-          encodedBuffer: "",
-        };
+        const extension = fileName.split(".").pop()?.toLowerCase() ?? "";
+        const isImage = fileObject.type.split("/")[0] === "image";
 
         logit(
           "📋 Pasted file: ",
-          JSON.stringify({
-            name: file.name,
-            path: file.path,
-            extension: file.extension,
-          }),
+          JSON.stringify({ name: fileName, path: outputPath, extension }),
         );
 
-        if (
-          file.type === "image" &&
-          VALID_IMAGE_FORMATS.includes(file.extension)
-        ) {
+        if (isImage && VALID_IMAGE_FORMATS.includes(extension as ImageFormat)) {
           const reader = new FileReader();
-          reader.onload = async (event) => {
+          reader.onload = (event) => {
             const result = event.target?.result;
-            if (typeof result === "string") {
-              file.encodedBuffer = Buffer.from(result, "utf-8").toString(
-                "base64",
-              );
-            } else if (result instanceof ArrayBuffer) {
-              file.encodedBuffer = Buffer.from(new Uint8Array(result)).toString(
-                "base64",
-              );
-            } else {
+            if (!(result instanceof ArrayBuffer)) {
               logit("🚫 Invalid file pasted");
-              toast({
-                title: t("ERRORS.INVALID_IMAGE_ERROR.TITLE"),
+              toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
                 description: t(
                   "ERRORS.INVALID_IMAGE_ERROR.CLIPBOARD_DESCRIPTION",
                 ),
               });
+              return;
             }
-            window.electron.send(ELECTRON_COMMANDS.PASTE_IMAGE, file);
+            api.pasteImage({
+              name: fileName,
+              folder: outputPath,
+              extension,
+              bytes: result,
+            });
           };
           reader.readAsArrayBuffer(fileObject);
         } else {
           logit("🚫 Invalid file pasted");
-          toast({
-            title: t("ERRORS.INVALID_IMAGE_ERROR.TITLE"),
+          toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
             description: t("ERRORS.INVALID_IMAGE_ERROR.CLIPBOARD_DESCRIPTION"),
           });
         }
       } else {
         logit("🚫 Invalid file pasted");
-        toast({
-          title: t("ERRORS.INVALID_IMAGE_ERROR.TITLE"),
+        toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
           description: t("ERRORS.INVALID_IMAGE_ERROR.CLIPBOARD_DESCRIPTION"),
         });
       }
     } else {
-      toast({
-        title: t("ERRORS.NO_OUTPUT_FOLDER_ERROR.TITLE"),
+      toast(t("ERRORS.NO_OUTPUT_FOLDER_ERROR.TITLE"), {
         description: t("ERRORS.NO_OUTPUT_FOLDER_ERROR.DESCRIPTION"),
       });
     }
@@ -241,27 +214,18 @@ const MainContent = ({
   useEffect(() => {
     // Events
     const handlePasteEvent = (e) => handlePaste(e);
-    const handlePasteImageSaveSuccess = (_: any, imageFilePath: string) => {
+    window.addEventListener("paste", handlePasteEvent);
+    const offSaved = api.on("pasteSaved", (imageFilePath) => {
       setImagePath(imageFilePath);
       validateImagePath(imageFilePath);
-    };
-    const handlePasteImageSaveError = (_: any, error: string) => {
-      toast({
-        title: t("ERRORS.NO_IMAGE_ERROR.TITLE"),
-        description: error,
-      });
-    };
-    window.addEventListener("paste", handlePasteEvent);
-    window.electron.on(
-      ELECTRON_COMMANDS.PASTE_IMAGE_SAVE_SUCCESS,
-      handlePasteImageSaveSuccess,
-    );
-    window.electron.on(
-      ELECTRON_COMMANDS.PASTE_IMAGE_SAVE_ERROR,
-      handlePasteImageSaveError,
-    );
+    });
+    const offFailed = api.on("pasteFailed", (error) => {
+      toast(t("ERRORS.NO_IMAGE_ERROR.TITLE"), { description: error });
+    });
     return () => {
       window.removeEventListener("paste", handlePasteEvent);
+      offSaved();
+      offFailed();
     };
   }, [t, outputPath]);
 
@@ -276,7 +240,11 @@ const MainContent = ({
     >
       <MacTitlebarDragRegion />
 
+      <GpuNotice />
+      <UpdateBanner />
+
       {progress.length > 0 &&
+        !queueActive &&
         upscaledImagePath.length === 0 &&
         upscaledBatchFolderPath.length === 0 && (
           <ProgressBar
@@ -304,10 +272,19 @@ const MainContent = ({
       )}
 
       {/* BATCH UPSCALE SHOW SELECTED FOLDER */}
+      {showQueue && (
+        <BatchQueue
+          folder={batchFolderPath}
+          resultsFolder={upscaledBatchFolderPath}
+          onNames={setQueueShown}
+        />
+      )}
+
       {batchMode &&
+        !queueActive &&
         upscaledBatchFolderPath.length === 0 &&
         batchFolderPath.length > 0 && (
-          <p className="select-none text-base-content">
+          <p className="text-base-content select-none">
             <span className="font-bold">
               {t("APP.PROGRESS.BATCH.SELECTED_FOLDER_TITLE")}
             </span>{" "}
@@ -316,17 +293,16 @@ const MainContent = ({
         )}
       {/* BATCH UPSCALE DONE INFO */}
 
-      {batchMode && upscaledBatchFolderPath.length > 0 && (
+      {batchMode && !queueActive && upscaledBatchFolderPath.length > 0 && (
         <div className="z-50 flex flex-col items-center">
-          <p className="select-none py-4 font-bold text-base-content">
+          <p className="text-base-content py-4 font-bold select-none">
             {t("APP.PROGRESS.BATCH.DONE_TITLE")}
           </p>
-          <button
-            className="bg-gradient-blue btn btn-primary rounded-btn p-3 font-medium text-white/90 transition-colors"
-            onClick={openFolderHandler}
-          >
+          <Button className="rounded-field p-3 font-medium text-white/90 transition-colors"
+            
+            onClick={openFolderHandler}>
             {t("APP.PROGRESS.BATCH.OPEN_UPSCAYLED_FOLDER_TITLE")}
-          </button>
+          </Button>
         </div>
       )}
 

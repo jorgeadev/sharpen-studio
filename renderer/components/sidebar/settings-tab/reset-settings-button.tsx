@@ -1,6 +1,7 @@
 import { translationAtom } from "@/atoms/translations-atom";
 import { useAtomValue } from "jotai";
 import React from "react";
+import { Button } from "@/components/sharpen/controls";
 
 export function ResetSettingsButton({
   hideLabel = false,
@@ -15,15 +16,14 @@ export function ResetSettingsButton({
           {t("SETTINGS.RESET_SETTINGS.BUTTON_TITLE")}
         </p>
       )}
-      <button
-        className="btn btn-primary"
+      <Button
+        
         onClick={async () => {
           localStorage.clear();
           alert(t("SETTINGS.RESET_SETTINGS.ALERT"));
-        }}
-      >
+        }}>
         {t("SETTINGS.RESET_SETTINGS.BUTTON_TITLE")}
-      </button>
+      </Button>
     </div>
   );
 }

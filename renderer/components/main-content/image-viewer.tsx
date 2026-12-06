@@ -1,4 +1,4 @@
-import { sanitizePath } from "@common/sanitize-path";
+import { api } from "@/lib/api";
 
 const ImageViewer = ({
   imagePath,
@@ -9,7 +9,7 @@ const ImageViewer = ({
 }) => {
   return (
     <img
-      src={"file:///" + sanitizePath(imagePath)}
+      src={api.fileUrl(imagePath)}
       onLoad={(e: React.SyntheticEvent<HTMLImageElement>) => {
         setDimensions({
           width: e.currentTarget.naturalWidth,
@@ -18,7 +18,7 @@ const ImageViewer = ({
       }}
       draggable="false"
       alt=""
-      className="h-full w-full bg-gradient-to-br from-base-300 to-base-100 object-contain"
+      className="h-full w-full bg-linear-to-br from-base-300 to-base-100 object-contain"
     />
   );
 };

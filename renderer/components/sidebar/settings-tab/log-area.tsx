@@ -1,6 +1,7 @@
 import { translationAtom } from "@/atoms/translations-atom";
 import { useAtomValue } from "jotai";
 import React, { useEffect } from "react";
+import { Button } from "@/components/sharpen/controls";
 
 type LogAreaProps = {
   copyOnClickHandler: () => void;
@@ -25,17 +26,17 @@ export function LogArea({
   return (
     <div className="relative flex flex-col gap-2">
       <div className="flex items-center gap-2">
-        <p className="text-sm font-medium">LOGS</p>
-        <button className="btn btn-primary btn-xs" onClick={copyOnClickHandler}>
+        <p className="text-sm font-medium">{t("SETTINGS.LOG_AREA.TITLE")}</p>
+        <Button size="xs"  onClick={copyOnClickHandler}>
           {isCopied ? (
             <span>{t("SETTINGS.LOG_AREA.ON_COPY")}</span>
           ) : (
             <span>{t("SETTINGS.LOG_AREA.BUTTON_TITLE")}</span>
           )}
-        </button>
+        </Button>
       </div>
       <code
-        className="relative flex h-52 max-h-52 flex-col gap-3 overflow-y-auto break-all rounded-btn rounded-r-none bg-base-200 p-4 text-xs"
+        className="rounded-field bg-base-200 relative flex h-52 max-h-52 flex-col gap-3 overflow-y-auto p-4 text-xs break-all"
         ref={ref}
       >
         {logData.length === 0 && (
@@ -44,9 +45,9 @@ export function LogArea({
           </p>
         )}
 
-        {logData.map((logLine: any) => {
-          return <p className="">{logLine}</p>;
-        })}
+        {logData.map((logLine: string, i: number) => (
+          <p key={i}>{logLine}</p>
+        ))}
       </code>
     </div>
   );

@@ -1,54 +1,29 @@
 import { localeAtom, translationAtom } from "@/atoms/translations-atom";
-import { useAtom, useAtomValue, useSetAtom } from "jotai";
+import { Select } from "@/components/sharpen/controls";
+import { useAtom, useAtomValue } from "jotai";
 
 const locales = {
-  ar: "العربية",
   en: "English",
-  tr: "Türkçe",
-  ru: "Русский",
-  uk: "Українська",
-  ja: "日本語",
-  zh: "简体中文",
   es: "Español",
-  fr: "Français",
-  de: "Deutsch",
-  vi: "Tiếng Việt",
-  pt: "Português (Portugal)",
-  ptBR: "Português (Brasil)",
-  id: "Bahasa Indonesia",
-  caVAL: "Català (Valencià)",
-  hu: "Magyar",
-  pl: "Polski",
 };
+
+const options = Object.entries(locales)
+  .sort(([, a], [, b]) => a.localeCompare(b))
+  .map(([value, label]) => ({ value, label }));
 
 const LanguageSwitcher = ({ hideLabel = false }: { hideLabel?: boolean }) => {
   const [locale, setLocale] = useAtom(localeAtom);
   const t = useAtomValue(translationAtom);
 
   return (
-    <div>
-      <div className="flex flex-col gap-2">
-        {!hideLabel && (
-          <p className="text-sm font-medium">{t("SETTINGS.LANGUAGE.TITLE")}</p>
-        )}
-        <select
-          className="select select-primary"
-          value={locale}
-          onChange={(e) => setLocale(e.target.value as keyof typeof locales)}
-        >
-          {Object.entries(locales)
-            .sort(([, a], [, b]) => a.localeCompare(b))
-            .map((entry) => {
-              const [locale, label] = entry;
-              return (
-                <option value={locale} key={locale}>
-                  {label.toLocaleUpperCase()}
-                </option>
-              );
-            })}
-        </select>
-      </div>
-    </div>
+    <Select
+      label={t("SETTINGS.LANGUAGE.TITLE")}
+      hideLabel={hideLabel}
+      options={options}
+      value={locale}
+      onChange={(value) => setLocale(value as keyof typeof locales)}
+      className="max-w-56"
+    />
   );
 };
 

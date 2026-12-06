@@ -1,5 +1,6 @@
 import { translationAtom } from "@/atoms/translations-atom";
 import { useAtomValue } from "jotai";
+import { CheckBox, Range, Toggle } from "@/components/sharpen/controls";
 
 type CompressionInputProps = {
   compression: number;
@@ -26,15 +27,7 @@ export function InputCompression({
           {t("SETTINGS.IMAGE_COMPRESSION.DESCRIPTION")}
         </p>
       )}
-      <input
-        type="range"
-        placeholder="Type here"
-        className="range range-primary w-full max-w-xs"
-        min={0}
-        max={100}
-        value={compression}
-        onChange={handleCompressionChange}
-      />
+      <Range label={t("SETTINGS.IMAGE_COMPRESSION.TITLE", { compression: String(compression) })} value={Number(compression)} onChange={handleCompressionChange} min={0} max={100} className="w-full max-w-xs" />
     </div>
   );
 }

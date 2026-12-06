@@ -1,3 +1,48 @@
+@import "tailwindcss";
+/* Sharpen Studio colour tokens. These replace daisyUI's theme: the names
+   match what the components already use (bg-base-100, text-secondary,
+   rounded-field...). The Liquid Glass controls read these colours from the
+   page, and take the amber as a literal (see components/sharpen/controls). */
+@theme {
+  --color-base-100: #0d0d10;
+  --color-base-200: #08080a;
+  --color-base-300: #101014;
+  --color-base-content: #ecebe7;
+  --color-primary: #16161c;
+  --color-primary-content: #ecebe7;
+  --color-secondary: #e2b269;
+  --color-secondary-content: #191307;
+  --color-accent: #e2b269;
+  --color-accent-content: #191307;
+  --color-neutral: #14141a;
+  --color-neutral-content: #93929b;
+  --color-info: #8fb4d9;
+  --color-info-content: #0d0d10;
+  --color-success: #7cc7a6;
+  --color-success-content: #0d0d10;
+  --color-warning: #e2b269;
+  --color-warning-content: #191307;
+  --color-error: #e08a86;
+  --color-error-content: #1a0d0c;
+
+  --radius-selector: 999px;
+  --radius-field: 8px;
+  --radius-box: 10px;
+}
+
+/* daisyUI used to set these on the page; plain text inherits them. */
+@layer base {
+  html {
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+  }
+}
+
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Fonts */
 @font-face {
   font-family: "Poppins";
   src: url("../fonts/poppins/Poppins-Regular.ttf");
@@ -35,156 +80,116 @@
   font-style: normal;
 }
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Tailwind v4 Theme Configuration */
+@theme {
+  /* Spacing */
+  --spacing-128: 28rem;
 
-@layer base {
-  * {
-    @apply select-none border-border;
-    font-family: "Poppins", sans-serif;
+  /* Animations */
+  --animate-marquee: marquee 25s linear infinite;
+  --animate-marquee2: marquee2 25s linear infinite;
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
   }
-  body {
-    @apply bg-background text-foreground;
+  @keyframes marquee2 {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(0%);
+    }
   }
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
   }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-  }
-  .hide-scrollbar::-webkit-scrollbar-track {
-    @apply bg-transparent;
-  }
-
-  .hide-scrollbar::-webkit-scrollbar-thumb {
-    @apply bg-transparent;
-  }
-
-  ::-webkit-scrollbar {
-    @apply w-3;
-  }
-
-  ::-webkit-scrollbar-track {
-    @apply rounded-full bg-base-300/30;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    @apply rounded-full bg-base-content/20;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    @apply rounded-full bg-base-content/50;
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
   }
 }
 
-@layer utilities {
-  .animate {
-    @apply transition-all duration-300 ease-in-out;
-  }
-  .step-heading {
-    @apply mb-2 font-semibold;
-  }
-
-  .react-select-container {
-    @apply w-40;
-  }
-  .full-width {
-    @apply w-full;
-  }
-  .react-select-container .react-select__control {
-    @apply h-12 cursor-pointer rounded-btn !border-0 !border-none !border-transparent bg-primary shadow-none;
-  }
-
-  .react-select-container .react-select__control--menu-is-open {
-    @apply bg-primary text-primary-content;
-  }
-
-  .react-select-container .react-select__single-value {
-    @apply text-sm font-semibold uppercase text-primary-content;
-  }
-
-  .react-select-container .react-select__input-container {
-    @apply text-sm font-semibold uppercase text-primary-content;
-  }
-
-  .react-select-container .react-select__menu {
-    @apply rounded-lg bg-primary p-1 text-sm font-semibold uppercase;
-  }
-
-  .react-select-container .react-select__option {
-    @apply my-1 cursor-pointer break-all rounded-md bg-primary text-primary-content hover:bg-primary-content/20 hover:text-primary-content;
-  }
-
-  .react-select-container .react-select__option--is-selected {
-    @apply bg-accent text-accent-content;
-  }
-
-  .outline-title {
-    text-shadow:
-      0px 0px 10px rgba(255, 255, 255, 0.5),
-      0px 0px 10px rgba(255, 255, 255, 1);
-  }
-  .outline-title-none {
-    text-shadow: none;
-  }
+/* Theme colour names some Tailwind classes use (bg-background, text-foreground). */
+:root {
+  --background: var(--color-base-100);
+  --foreground: var(--color-base-content);
+  --card: var(--color-base-100);
+  --card-foreground: var(--color-base-content);
+  --popover: var(--color-base-100);
+  --popover-foreground: var(--color-base-content);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-primary-content);
+  --secondary: var(--color-secondary);
+  --secondary-foreground: var(--color-secondary-content);
+  --muted: var(--color-base-300);
+  --muted-foreground: var(--color-base-content);
+  --accent: var(--color-accent);
+  --accent-foreground: var(--color-accent-content);
+  --destructive: var(--color-error);
+  --destructive-foreground: var(--color-error-content);
+  --input: var(--color-base-content);
+  --ring: var(--color-base-content);
+  --radius: var(--radius-field);
 }
 
+.dark {
+  --background: var(--color-base-100);
+  --foreground: var(--color-base-content);
+  --card: var(--color-base-200);
+  --card-foreground: var(--color-base-content);
+  --popover: var(--color-base-200);
+  --popover-foreground: var(--color-base-content);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-primary-content);
+  --secondary: var(--color-secondary);
+  --secondary-foreground: var(--color-secondary-content);
+  --muted: var(--color-base-300);
+  --muted-foreground: var(--color-base-content);
+  --accent: var(--color-accent);
+  --accent-foreground: var(--color-accent-content);
+  --destructive: var(--color-error);
+  --destructive-foreground: var(--color-error-content);
+  --input: var(--color-base-content);
+  --ring: var(--color-base-content);
+  --radius: var(--radius-field);
+}
+
+/* Upscayl Custom Theme Fonts */
+@theme {
+  --font-sans: "Poppins", sans-serif;
+}
+
+/* Utilities */
 .zoom-100 {
   transform: scale(1);
 }
@@ -205,62 +210,11 @@
   animation: animate-step-in 0.6s cubic-bezier(0.07, 0.43, 0.02, 1);
 }
 
-[data-theme="upscayl"] .btn {
-  @apply h-10 !min-h-min px-3 py-2 font-medium normal-case;
-}
-
-[data-theme="upscayl"] input[type="range"] {
-  @apply rounded-full;
-}
-
-[data-theme="upscayl"] .react-select-container .react-select__control {
-  @apply h-10 cursor-pointer rounded-btn !border-0 !border-none !border-transparent bg-primary shadow-none;
-}
-
-[data-theme="upscayl"] .react-select-container .react-select__single-value {
-  @apply font-medium normal-case text-primary-content;
-}
-
-[data-theme="upscayl"] .react-select-container .react-select__input-container {
-  @apply text-xs font-medium normal-case text-primary-content;
-}
-
-[data-theme="upscayl"] .react-select-container .react-select__menu {
-  @apply rounded-lg bg-primary p-1 font-medium normal-case;
-}
-
-.__rcs-handle-button {
-  @apply border-white;
-}
-
 .mac-titlebar {
   -webkit-app-region: drag;
 }
 
-.checkerboard {
-  background-color: rgba(255, 255, 255);
-  background-image: linear-gradient(
-      45deg,
-      #000 25%,
-      transparent 25%,
-      transparent 75%,
-      #000 75%,
-      #000
-    ),
-    linear-gradient(
-      -45deg,
-      #000 25%,
-      transparent 25%,
-      transparent 75%,
-      #000 75%,
-      #000
-    );
-  background-size: 40px 40px;
-  background-repeat: repeat;
-}
-
 .spinner {
-  -webkit-animation: sk-rotateplane 2.2s infinite ease-in-out;
   animation: sk-rotateplane 2.2s infinite ease-in-out;
 }
 
@@ -278,29 +232,444 @@
   }
 }
 
-@-webkit-keyframes sk-rotateplane {
-  0% {
-    -webkit-transform: perspective(120px);
-  }
-  50% {
-    -webkit-transform: perspective(120px) rotateY(360deg);
-  }
-  100% {
-    -webkit-transform: perspective(120px) rotateY(360deg) rotateX(360deg);
-  }
-}
-
 @keyframes sk-rotateplane {
   0% {
     transform: perspective(120px) rotateX(0deg) rotateY(0deg);
-    -webkit-transform: perspective(120px) rotateX(0deg) rotateY(0deg);
   }
   50% {
     transform: perspective(120px) rotateX(-360.1deg) rotateY(0deg);
-    -webkit-transform: perspective(120px) rotateX(-360.1deg) rotateY(0deg);
   }
   100% {
     transform: perspective(120px) rotateX(-360deg) rotateY(-179.9deg);
-    -webkit-transform: perspective(120px) rotateX(-360deg) rotateY(-359.9deg);
   }
+}
+
+/* Legacy Utility Overrides */
+@layer utilities {
+  .outline-title {
+    text-shadow:
+      0px 0px 10px rgba(255, 255, 255, 0.5),
+      0px 0px 10px rgba(255, 255, 255, 1);
+  }
+  .outline-title-none {
+    text-shadow: none;
+  }
+
+}
+
+/* ===================================================================
+   Sharpen Studio theme: dark studio UI with hairline borders.
+   Tokens follow the Darkslide reference: near-black surfaces,
+   1px lines at 7.5% / 14% white, amber accent, serif headings,
+   mono for metadata.
+   =================================================================== */
+[data-theme="sharpen"] {
+  --ss-line: rgba(255, 255, 255, 0.075);
+  --ss-line-strong: rgba(255, 255, 255, 0.14);
+  --ss-muted: #93929b;
+  /* 4.6:1 or more on every surface (was #67666f, 3.4:1). */
+  --ss-faint: #84838d;
+  --ss-amber: #e2b269;
+  --ss-amber-soft: rgba(226, 178, 105, 0.14);
+  --ss-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --ss-sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, system-ui,
+    sans-serif;
+  --ss-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas,
+    monospace;
+
+  background:
+    radial-gradient(1200px 700px at 12% -10%, rgba(226, 178, 105, 0.055), transparent 60%),
+    radial-gradient(900px 600px at 100% 110%, rgba(110, 140, 190, 0.045), transparent 65%),
+    #08080a;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* film grain, very faint */
+[data-theme="sharpen"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+}
+
+[data-theme="sharpen"] * {
+  font-family: var(--ss-sans);
+  border-color: var(--ss-line);
+}
+[data-theme="sharpen"] code,
+[data-theme="sharpen"] .ss-mono {
+  font-family: var(--ss-mono);
+}
+/* One focus mark for every control, glass ones included: a thin amber ring. */
+[data-theme="sharpen"] :focus-visible {
+  outline: 1.5px solid var(--ss-amber) !important;
+  outline-offset: 2px !important;
+}
+
+[data-theme="sharpen"] ::selection {
+  background: var(--ss-amber-soft);
+}
+
+/* headings: light serif */
+[data-theme="sharpen"] h1,
+[data-theme="sharpen"] h2,
+[data-theme="sharpen"] .ss-serif {
+  font-family: var(--ss-serif);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* step labels become small uppercase eyebrows */
+[data-theme="sharpen"] .step-heading {
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--ss-faint);
+}
+
+/* ---------------------------------------------------------- glass controls
+   Buttons, switches, checkbox, sliders and tabs are Liquid Glass components
+   (components/sharpen/controls.tsx). These rules only set type and size;
+   the glass draws itself. */
+[data-theme="sharpen"] .ss-btn {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #ecebe7;
+}
+[data-theme="sharpen"] .ss-btn-primary {
+  color: #191307;
+  font-size: 15px;
+  font-weight: 650;
+}
+[data-theme="sharpen"] .ss-btn-ghost {
+  color: var(--ss-muted);
+}
+[data-theme="sharpen"] .ss-tabs {
+  width: calc(100% - 28px);
+  margin: 12px 14px 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ss-line);
+}
+[data-theme="sharpen"] .ss-tabs [role="radio"],
+[data-theme="sharpen"] .ss-tabs [role="tab"] {
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------- inputs (plain, hairline) */
+[data-theme="sharpen"] .ss-input,
+[data-theme="sharpen"] textarea {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--ss-line);
+  border-radius: 7px;
+  background-color: #0d0d10;
+  color: #ecebe7;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+[data-theme="sharpen"] textarea {
+  height: auto;
+  padding: 8px 10px;
+}
+[data-theme="sharpen"] .ss-input:focus,
+[data-theme="sharpen"] textarea:focus {
+  border-color: var(--ss-amber);
+}
+[data-theme="sharpen"] .ss-link {
+  color: var(--ss-amber);
+  text-decoration: underline;
+  text-decoration-color: rgba(226, 178, 105, 0.4);
+  text-underline-offset: 3px;
+}
+
+/* model picker entries: cards, not buttons */
+[data-theme="sharpen"] .ss-option {
+  display: flex;
+  gap: 6px;
+  border: 1px solid var(--ss-line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  color: #ecebe7;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+[data-theme="sharpen"] .ss-option:hover {
+  border-color: var(--ss-line-strong);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+/* ---------------------------------------------------------- badges, stats */
+[data-theme="sharpen"] .ss-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border: 1px solid var(--ss-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.022);
+  color: var(--ss-muted);
+  font-size: 10.5px;
+}
+[data-theme="sharpen"] .ss-badge-outline {
+  background: transparent;
+}
+[data-theme="sharpen"] .ss-badge-accent {
+  height: 24px;
+  border-color: rgba(226, 178, 105, 0.4);
+  background: var(--ss-amber-soft);
+  color: var(--ss-amber);
+  font-family: var(--ss-mono);
+}
+[data-theme="sharpen"] .ss-stats {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ss-line);
+  border-radius: 10px;
+}
+[data-theme="sharpen"] .ss-stat {
+  padding: 12px 16px;
+}
+[data-theme="sharpen"] .ss-stat + .ss-stat {
+  border-top: 1px solid var(--ss-line);
+}
+[data-theme="sharpen"] .ss-stat-title {
+  color: var(--ss-faint);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+[data-theme="sharpen"] .ss-stat-value {
+  font-family: var(--ss-serif);
+  font-weight: 400;
+}
+
+/* ----------------------------------------------- before/after compare */
+/* A hairline that stays visible on light and dark images alike. */
+[data-theme="sharpen"] .ss-compare-line {
+  background: rgba(236, 235, 231, 0.85);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.45), 0 0 12px rgba(0, 0, 0, 0.35);
+}
+[data-theme="sharpen"] .ss-compare-grip {
+  color: rgba(236, 235, 231, 0.9);
+  background: rgba(13, 13, 16, 0.72);
+  border: 1px solid rgba(236, 235, 231, 0.28);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  transition: color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+[data-theme="sharpen"] .ss-compare-handle:hover .ss-compare-grip,
+[data-theme="sharpen"] .__rcs-handle-root:focus-visible .ss-compare-grip,
+[data-theme="sharpen"] [data-rcs="handle-container"]:focus-visible .ss-compare-grip {
+  color: var(--ss-amber);
+  border-color: rgba(226, 178, 105, 0.7);
+  transform: scale(1.06);
+}
+[data-theme="sharpen"] .ss-compare-label {
+  font-family: var(--ss-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(236, 235, 231, 0.82);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(13, 13, 16, 0.6);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------- edge tabs */
+[data-theme="sharpen"] .ss-edge-tab {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+[data-theme="sharpen"] .ss-edge-tab svg {
+  --icon-knob: var(--color-base-100);
+}
+
+/* ---------------------------------------------------------- scrollbars */
+[data-theme="sharpen"] ::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+[data-theme="sharpen"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+[data-theme="sharpen"] ::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  background-clip: padding-box;
+}
+[data-theme="sharpen"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+  background-clip: padding-box;
+}
+
+/* GlassSelect (components/sharpen/controls.tsx): caption like the step
+   headings, a trigger the height of the sidebar's small buttons, and the
+   app's amber focus outline instead of the kit's blue ring. */
+[data-theme="sharpen"] .ss-select {
+  gap: 0;
+}
+[data-theme="sharpen"] .ss-select > :first-child {
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--ss-faint);
+}
+[data-theme="sharpen"] .ss-select-label-hidden > :first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-theme="sharpen"] .ss-select [data-glass-host] {
+  height: 2.75rem;
+  padding-left: 1.1rem;
+  padding-right: 0.85rem;
+  font-size: 14px;
+  box-shadow: none;
+}
+[data-theme="sharpen"] .ss-select [data-glass-host] > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Liquid Glass surfaces (components/sharpen/glass.tsx) ---- */
+
+/* Dialog: serif title, corner close button, roomy pane. */
+[data-theme="sharpen"] .ss-dialog {
+  padding: 1.75rem;
+  color: #ecebe7;
+}
+[data-theme="sharpen"] .ss-dialog-bare {
+  padding: 0;
+  gap: 0;
+  border-radius: 20px;
+  overflow: hidden !important;
+}
+[data-theme="sharpen"] .ss-dialog-title {
+  padding-right: 2.5rem;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+[data-theme="sharpen"] .ss-dialog-description {
+  color: var(--ss-muted);
+  opacity: 1;
+}
+[data-theme="sharpen"] .ss-dialog-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(0 0 0 / 0.35);
+  color: #ecebe7;
+  transition: border-color 0.15s, color 0.15s;
+}
+[data-theme="sharpen"] .ss-dialog-close:hover {
+  border-color: var(--ss-amber);
+  color: var(--ss-amber);
+}
+[data-theme="sharpen"] .ss-dialog-close svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* "?" help: a small glass dot that unfolds into a card. */
+[data-theme="sharpen"] .ss-help[data-glass-host] {
+  height: 1.75rem;
+  width: 1.75rem;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ss-muted);
+}
+[data-theme="sharpen"] .ss-help[data-glass-host]:hover {
+  color: var(--ss-amber);
+}
+[data-theme="sharpen"] .ss-popover {
+  width: min(18rem, calc(100vw - 2rem));
+  color: #ecebe7;
+}
+
+/* Cards (notices, the empty state, the batch queue). */
+[data-theme="sharpen"] .ss-card {
+  color: #ecebe7;
+}
+
+/* Badge: amber glass, dark text flowing through it. */
+[data-theme="sharpen"] .ss-glass-badge {
+  width: 12.5rem;
+  height: 26px;
+  background: var(--ss-amber);
+  color: #191307;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+}
+
+[data-theme="sharpen"] .ss-option-selected {
+  border-color: var(--ss-amber);
+}
+[data-theme="sharpen"] .ss-onboarding .ss-dialog-title {
+  font-size: 1.9rem;
+}
+[data-theme="sharpen"] .ss-help-warning[data-glass-host] {
+  color: var(--ss-amber);
+}
+
+/* A one-line result under a button (Check for updates): icon + text, wraps under itself. */
+[data-theme="sharpen"] .ss-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 0.68);
+}
+[data-theme="sharpen"] .ss-status svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+}
+[data-theme="sharpen"] .ss-status-ok svg {
+  color: var(--ss-amber);
+}
+[data-theme="sharpen"] .ss-status-error {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid rgb(248 113 113 / 0.28);
+  border-radius: 12px;
+  background: rgb(248 113 113 / 0.07);
+  color: rgb(254 202 202 / 0.92);
+}
+[data-theme="sharpen"] .ss-status-error svg {
+  color: rgb(248 113 113);
 }

@@ -1,14 +1,13 @@
 {
-  "name": "upscayl",
+  "name": "sharpen-studio",
   "private": true,
-  "version": "2.15.0",
-  "productName": "Upscayl",
+  "version": "0.1.0",
+  "productName": "Sharpen Studio",
   "author": {
-    "name": "Nayam Amarshe",
-    "email": "nayam.emikx@aleeas.com",
-    "url": "https://github.com/NayamAmarshe"
+    "name": "Jorge Gomez",
+    "url": "https://github.com/jorgeadev"
   },
-  "homepage": "https://github.com/TGS963/upscayl",
+  "homepage": "https://github.com/jorgeadev/sharpen-studio",
   "contributors": [
     {
       "name": "Nayam Amarshe",
@@ -21,60 +20,38 @@
       "url": "https://github.com/TGS963"
     }
   ],
-  "email": "nayam.emikx@aleeas.com",
   "license": "AGPL-3.0",
-  "description": "Upscayl - Free and Open Source AI Image Upscaler",
+  "description": "Sharpen Studio - offline AI image upscaler for Windows (based on Upscayl)",
   "keywords": [
     "AI",
-    "Upscaler",
-    "Image Upscale",
-    "Linux image upscale",
-    "Topaz Gigapixel",
-    "Linux",
-    "KDE",
-    "Gnome"
+    "upscaler",
+    "image upscaling",
+    "Real-ESRGAN",
+    "Windows",
+    "offline"
   ],
   "main": "export/electron/index.js",
   "scripts": {
-    "clean": "rimraf dist renderer/.next renderer/out",
-    "start": "tsc && electron .",
-    "dev": "tsc && electron .",
-    "build": "tsc && npm run validate-schema && next build renderer",
-    "tsc": "tsc",
-    "pack-app": "tsc && npm run build && electron-builder --dir",
-    "dist": "tsc && npm run build && cross-env DEBUG=* electron-builder",
-    "dist:appimage": "tsc && npm run build && cross-env DEBUG=* electron-builder build -l AppImage",
-    "dist:flatpak": "tsc && npm run build && cross-env DEBUG=* electron-builder build -l flatpak",
-    "dist:deb": "tsc && npm run build && cross-env DEBUG=* electron-builder build -l deb",
-    "dist:rpm": "tsc && npm run build && cross-env DEBUG=* electron-builder build -l rpm",
-    "dist:zip": "tsc && npm run build && cross-env DEBUG=* electron-builder build -l zip",
-    "dist:mac-zip": "tsc && npm run build && electron-builder build -m --universal",
-    "dist:dmg": "tsc && npm run build && electron-builder build -m dmg",
-    "dist:msi": "tsc && npm run build && cross-env DEBUG=* electron-builder build -w nsis",
-    "dist:pkg": "tsc && npm run build && cross-env DEBUG=* electron-builder build -m pkg",
-    "dist:mac": "tsc && npm run build && electron-builder --mac --universal",
-    "dist:mac-dev": "tsc && npm run build && electron-builder --mac --arm64 -c mac-dev.json",
-    "dist:mac-arm64": "tsc && npm run build && electron-builder --mac --arm64",
-    "dist:mas": "npm run enable-store && tsc && npm run build && electron-builder --mac mas --universal -c mas.json && npm run disable-store",
-    "dist:mas-dev": "npm run enable-store && tsc && npm run build && electron-builder --mac mas-dev --universal -c mas-dev.json && npm run disable-store",
-    "dist:win": "tsc && npm run build && electron-builder --win",
-    "dist:linux": "tsc && npm run build && electron-builder --linux",
-    "publish-app": "tsc && npm run build && electron-builder -wlm --publish always",
-    "publish-linux-app": "tsc && npm run build && electron-builder -l --publish always",
-    "publish-win-app": "tsc && npm run build && electron-builder -w --publish always",
-    "publish-mac-universal-app": "tsc && npm run build && electron-builder --mac --universal --publish always",
-    "publish-mac-app": "tsc && npm run build && electron-builder --mac --x64 --publish always",
-    "publish-mac-arm-app": "tsc && npm run build && electron-builder --mac --arm64 --publish always",
-    "dist:appstore": "CSC_KEY_PASSWORD=$PASSWORD CSC_LINK=$(openssl base64 -in $CERTIFICATE_PATH) npm run dist:mac-mas",
-    "enable-store": "sed -i '' -e 's/APP_STORE_BUILD: false,/APP_STORE_BUILD: true,/' common/feature-flags.ts",
-    "disable-store": "sed -i '' -e 's/APP_STORE_BUILD: true,/APP_STORE_BUILD: false,/' common/feature-flags.ts",
-    "validate-schema": "node scripts/validate-schema.js"
+    "clean": "rimraf dist renderer/out export/electron",
+    "start": "electron-vite preview",
+    "dev": "electron-vite dev",
+    "typecheck": "tsc -p renderer --noEmit && tsc -p tsconfig.json --noEmit",
+    "build": "pnpm run validate-schema && electron-vite build",
+    "pack-app": "pnpm run build && electron-builder --win --dir",
+    "dist": "pnpm run build && electron-builder --win",
+    "publish-app": "pnpm run build && electron-builder --win --publish always",
+    "validate-schema": "node scripts/validate-schema.js",
+    "ui:dev": "vite --config renderer.vite.config.ts",
+    "ui:build": "vite build --config renderer.vite.config.ts",
+    "tauri": "tauri",
+    "tauri:prepare": "node scripts/prepare-tauri.mjs",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build"
   },
   "build": {
-    "productName": "Upscayl",
-    "appId": "org.upscayl.Upscayl",
-    "artifactName": "${name}-${version}-${os}.${ext}",
-    "afterSign": "./notarize.js",
+    "productName": "Sharpen Studio",
+    "appId": "com.jorgeadev.sharpenstudio",
+    "artifactName": "SharpenStudio-${version}-${os}.${ext}",
     "asar": true,
     "asarUnpack": [
       "**/node_modules/sharp/**/*"
@@ -103,84 +80,7 @@
         "to": "resources/512x512.png"
       }
     ],
-    "mas": {
-      "hardenedRuntime": false,
-      "electronLanguages": [
-        "en"
-      ],
-      "category": "public.app-category.photography",
-      "entitlements": "resources/entitlements.mas.plist",
-      "entitlementsInherit": "resources/entitlements.mas.inherit.plist",
-      "provisioningProfile": "embedded.provisionprofile",
-      "mergeASARs": false,
-      "gatekeeperAssess": false,
-      "icon": "build/icon.icns",
-      "x64ArchFiles": "*",
-      "target": [
-        {
-          "target": "mas",
-          "arch": [
-            "universal"
-          ]
-        }
-      ]
-    },
-    "mac": {
-      "hardenedRuntime": true,
-      "gatekeeperAssess": false,
-      "mergeASARs": false,
-      "x64ArchFiles": "*",
-      "minimumSystemVersion": "12.0.0",
-      "category": "public.app-category.photography",
-      "entitlements": "resources/entitlements.mac.plist",
-      "entitlementsInherit": "resources/entitlements.mac.plist",
-      "provisioningProfile": "embedded.provisionprofile",
-      "type": null,
-      "target": [
-        {
-          "target": "dmg",
-          "arch": [
-            "universal"
-          ]
-        },
-        {
-          "target": "zip",
-          "arch": [
-            "universal"
-          ]
-        }
-      ]
-    },
-    "dmg": {
-      "sign": "false",
-      "contents": [
-        {
-          "x": 130,
-          "y": 220
-        },
-        {
-          "x": 410,
-          "y": 220,
-          "type": "link",
-          "path": "/Applications"
-        }
-      ]
-    },
-    "linux": {
-      "target": [
-        "AppImage",
-        "zip",
-        "deb",
-        "rpm"
-      ],
-      "maintainer": "Nayam Amarshe <simplelogin-newsletter.j1zez@aleeas.com>",
-      "category": "Graphics;2DGraphics;RasterGraphics;ImageProcessing;",
-      "synopsis": "AI Image Upscaler",
-      "description": "Free and Open Source AI Image Upscaler",
-      "icon": "resources/icons/"
-    },
     "win": {
-      "publisherName": "Upscayl Team",
       "target": [
         "nsis",
         "zip"
@@ -199,65 +99,58 @@
     ],
     "publish": {
       "provider": "github",
-      "owner": "upscayl",
-      "repo": "upscayl"
+      "owner": "jorgeadev",
+      "repo": "sharpen-studio"
     }
   },
   "devDependencies": {
     "@electron/notarize": "^2.5.0",
-    "@tailwindcss/typography": "^0.5.15",
-    "@types/node": "^18.15.12",
-    "@types/react": "^18.0.37",
-    "@types/react-dom": "^18.0.11",
+    "@tailwindcss/postcss": "^4.1.18",
+    "@tailwindcss/vite": "^4.1.18",
+    "@tauri-apps/cli": "2.13.0",
+    "@types/node": "^25.0.3",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.2",
     "ajv": "^6.12.6",
-    "autoprefixer": "^10.4.20",
     "cross-env": "^7.0.3",
-    "daisyui": "^4.12.23",
-    "electron": "^33.2.1",
-    "electron-builder": "^25.1.8",
-    "next": "^15.2.4",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12",
+    "electron-vite": "^5.0.0",
+    "globals": "^16.5.0",
     "postcss": "^8.4.49",
-    "prettier": "^3.4.2",
-    "prettier-plugin-tailwindcss": "^0.6.9",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "tailwindcss": "^3.4.17",
-    "typescript": "^4.8.4"
+    "prettier": "^3.7.4",
+    "prettier-plugin-tailwindcss": "^0.7.2",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0",
+    "vite-tsconfig-paths": "^6.0.1"
   },
   "dependencies": {
-    "@radix-ui/react-dialog": "^1.1.4",
-    "@radix-ui/react-popover": "^1.1.4",
-    "@radix-ui/react-scroll-area": "^1.2.2",
-    "@radix-ui/react-slot": "^1.1.1",
-    "@radix-ui/react-toast": "^1.2.4",
-    "class-variance-authority": "^0.7.1",
+    "@tauri-apps/api": "2.13.0",
+    "@ui-sdk/core": "0.1.0-beta.13",
+    "@ui-sdk/react": "0.1.0-beta.13",
     "clsx": "^2.1.1",
-    "cmdk": "^1.0.4",
     "dotenv": "^16.4.7",
     "electron-is-dev": "^2.0.0",
     "electron-log": "^5.2.4",
-    "electron-next": "^3.1.5",
     "electron-settings": "^4.0.4",
     "electron-updater": "^6.3.9",
-    "eslint-config-next": "^14.2.7",
     "exiftool-vendored": "^29.3.0",
-    "firebase": "^11.1.0",
-    "gray-matter": "^4.0.3",
-    "jotai": "^2.11.0",
-    "lucide-react": "^0.469.0",
-    "posthog-js": "^1.203.2",
+    "jotai": "^2.18.0",
+    "lucide-react": "^0.562.0",
     "react-compare-slider": "^3.1.0",
-    "react-markdown": "^9.0.1",
-    "react-resizable-panels": "^2.1.7",
-    "react-select": "^5.9.0",
-    "react-tooltip": "^5.28.0",
-    "remark-gfm": "^4.0.0",
-    "tailwind-merge": "^2.6.0",
-    "tailwind-scrollbar": "^3.1.0",
-    "tailwindcss-animate": "^1.0.7",
-    "theme-change": "^2.5.0"
+    "react-error-boundary": "^6.0.0",
+    "tailwind-merge": "^3.5.0",
+    "tw-animate-css": "^1.4.0"
+  },
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=22 <25"
   },
   "volta": {
-    "node": "18.20.5"
+    "node": "22.21.1"
   }
 }

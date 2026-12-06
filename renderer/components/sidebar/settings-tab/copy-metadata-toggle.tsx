@@ -2,6 +2,7 @@ import React, { useState, useCallback } from "react";
 import { translationAtom } from "@/atoms/translations-atom";
 import { copyMetadataAtom } from "@/atoms/user-settings-atom";
 import { useAtom, useAtomValue } from "jotai";
+import { Button, CheckBox, Range, Toggle } from "@/components/sharpen/controls";
 
 type CopyMetadataToggleProps = {
   saveImageAs: string;
@@ -43,15 +44,7 @@ const CopyMetadataToggle = ({ saveImageAs, setExportType }: CopyMetadataTogglePr
       <p className="text-xs text-base-content/80" id="copy-metadata-description">
         {t("SETTINGS.COPY_METADATA.DESCRIPTION")}
       </p>
-      <input
-        type="checkbox"
-        className="toggle"
-        checked={copyMetadata}
-        onChange={handleToggle}
-        id="copy-metadata-toggle"
-        aria-labelledby="copy-metadata-title"
-        aria-describedby="copy-metadata-description"
-      />
+      <Toggle label={t("SETTINGS.COPY_METADATA.TITLE")} checked={copyMetadata} onChange={handleToggle} />
       {copyMetadata && !["jpg", "jpeg"].includes(saveImageAs.toLowerCase()) && (
         <p className="text-xs text-warning">
           {t("WARNING.METADATA_FORMAT.DESCRIPTION")}
@@ -73,30 +66,27 @@ const CopyMetadataToggle = ({ saveImageAs, setExportType }: CopyMetadataTogglePr
               <h3 className="text-lg font-semibold">
                 {t("SETTINGS.COPY_METADATA.SUGGEST_JPG_TITLE")}
               </h3>
-              <button 
-                className="btn btn-sm btn-ghost" 
+              <Button variant="ghost" size="sm" 
+                 
                 onClick={() => setShowSuggestModal(false)}
-                aria-label="Close"
-              >
+                aria-label={t("APP.DIALOG_BOX.CLOSE")}>
                 ×
-              </button>
+              </Button>
             </div>
             <p className="mb-4 text-sm text-base-content/80">
               {t("SETTINGS.COPY_METADATA.SUGGEST_JPG_DESCRIPTION")}
             </p>
             <div className="flex justify-end gap-2">
-              <button
-                className="btn btn-primary"
-                onClick={handleChangeToJpg}
-              >
+              <Button
+                
+                onClick={handleChangeToJpg}>
                 {t("SETTINGS.COPY_METADATA.CHANGE_TO_JPG")}
-              </button>
-              <button
-                className="btn"
-                onClick={handleKeepFormat}
-              >
+              </Button>
+              <Button
+                
+                onClick={handleKeepFormat}>
                 {t("SETTINGS.COPY_METADATA.KEEP_CURRENT_FORMAT").replace("{format}", saveImageAs.toUpperCase())}
-              </button>
+              </Button>
             </div>
           </div>
         </div>

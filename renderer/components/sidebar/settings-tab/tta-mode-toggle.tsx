@@ -1,6 +1,7 @@
 import { translationAtom } from "@/atoms/translations-atom";
 import { ttaModeAtom } from "@/atoms/user-settings-atom";
 import { useAtom, useAtomValue } from "jotai";
+import { CheckBox, Range, Toggle } from "@/components/sharpen/controls";
 
 const TTAModeToggle = () => {
   const [ttaMode, setTTAMode] = useAtom(ttaModeAtom);
@@ -12,14 +13,9 @@ const TTAModeToggle = () => {
       <p className="text-xs text-base-content/80">
         {t("SETTINGS.TTA_MODE.DESCRIPTION")}
       </p>
-      <input
-        type="checkbox"
-        className="toggle"
-        checked={ttaMode}
-        onClick={() => {
+      <Toggle label={t("SETTINGS.TTA_MODE.TITLE")} checked={ttaMode} onChange={() => {
           setTTAMode(!ttaMode);
-        }}
-      />
+        }} />
     </div>
   );
 };

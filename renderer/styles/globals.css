@@ -311,6 +311,13 @@
   outline-offset: 2px !important;
 }
 
+/* Glass tabs: their own focus ring is the kit's blue one; the amber ring above replaces it
+   (two rings read as a glitch). */
+[data-theme="sharpen"] [role="radiogroup"] [role="radio"]:focus-visible {
+  --tw-ring-shadow: 0 0 #0000;
+  box-shadow: none;
+}
+
 [data-theme="sharpen"] ::selection {
   background: var(--ss-amber-soft);
 }

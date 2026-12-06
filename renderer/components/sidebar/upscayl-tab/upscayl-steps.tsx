@@ -60,7 +60,7 @@ function UpscaylSteps({
   const outputHandler = async () => {
     const path = await api.selectFolder();
     if (path !== null) {
-      logit("🗂 Setting Output Path: ", path);
+      logit("Setting Output Path: ", path);
       setOutputPath(path);
     } else {
       setOutputPath(null);
@@ -145,7 +145,7 @@ function UpscaylSteps({
         </div>
 
         {!batchMode && (
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2.5">
             <CheckBox label={t("APP.DOUBLE_UPSCAYL.TITLE")} checked={doubleUpscayl} onChange={(checked) => {
                 if (checked) {
                   setDoubleUpscayl(true);
@@ -154,7 +154,7 @@ function UpscaylSteps({
                 }
               }} />
             <p
-              className="cursor-pointer text-sm"
+              className="cursor-pointer text-sm select-none"
               onClick={(e) => {
                 setDoubleUpscayl((prev) => !prev);
               }}

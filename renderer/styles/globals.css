@@ -649,13 +649,19 @@
 }
 
 /* Badge: amber glass, dark text flowing through it. */
-[data-theme="sharpen"] .ss-glass-badge {
-  width: 12.5rem;
-  height: 26px;
-  background: var(--ss-amber);
-  color: #191307;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 12px;
+[data-theme="sharpen"] .ss-badge-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 0.7rem;
+  border: 1px solid rgb(226 178 105 / 0.35);
+  border-radius: 999px;
+  background: rgb(226 178 105 / 0.1);
+  color: var(--ss-amber);
+  font-family: var(--ss-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 [data-theme="sharpen"] .ss-option-selected {

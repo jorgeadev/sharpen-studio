@@ -114,7 +114,7 @@ const MainContent = ({
 
   const openFolderHandler = (e) => {
     const logit = useLogger();
-    logit("📂 OPEN_FOLDER: ", upscaledBatchFolderPath);
+    logit("OPEN_FOLDER: ", upscaledBatchFolderPath);
     api.openFolder(upscaledBatchFolderPath);
   };
 
@@ -134,18 +134,18 @@ const MainContent = ({
       api.onFileDrop((filePath) => {
         resetImagePaths();
         const extension = filePath.split(".").at(-1)?.toLowerCase() ?? "";
-        logit("⤵️ Dropped file: ", JSON.stringify({ filePath, extension }));
+        logit("Dropped file: ", JSON.stringify({ filePath, extension }));
         if (!VALID_IMAGE_FORMATS.includes(extension as ImageFormat)) {
-          logit("🚫 Invalid file dropped");
+          logit("Invalid file dropped");
           toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
             description: t("ERRORS.INVALID_IMAGE_ERROR.ADDITIONAL_DESCRIPTION"),
           });
           return;
         }
-        logit("🖼 Setting image path: ", filePath);
+        logit("Setting image path: ", filePath);
         setImagePath(filePath);
         const dirname = getDirectoryFromPath(filePath);
-        logit("🗂 Setting output path: ", dirname);
+        logit("Setting output path: ", dirname);
         if (!FEATURE_FLAGS.APP_STORE_BUILD && !rememberOutputFolder) {
           setOutputPath(dirname);
         }
@@ -167,7 +167,7 @@ const MainContent = ({
         const isImage = fileObject.type.split("/")[0] === "image";
 
         logit(
-          "📋 Pasted file: ",
+          "Pasted file: ",
           JSON.stringify({ name: fileName, path: outputPath, extension }),
         );
 
@@ -176,7 +176,7 @@ const MainContent = ({
           reader.onload = (event) => {
             const result = event.target?.result;
             if (!(result instanceof ArrayBuffer)) {
-              logit("🚫 Invalid file pasted");
+              logit("Invalid file pasted");
               toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
                 description: t(
                   "ERRORS.INVALID_IMAGE_ERROR.CLIPBOARD_DESCRIPTION",
@@ -193,13 +193,13 @@ const MainContent = ({
           };
           reader.readAsArrayBuffer(fileObject);
         } else {
-          logit("🚫 Invalid file pasted");
+          logit("Invalid file pasted");
           toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
             description: t("ERRORS.INVALID_IMAGE_ERROR.CLIPBOARD_DESCRIPTION"),
           });
         }
       } else {
-        logit("🚫 Invalid file pasted");
+        logit("Invalid file pasted");
         toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
           description: t("ERRORS.INVALID_IMAGE_ERROR.CLIPBOARD_DESCRIPTION"),
         });

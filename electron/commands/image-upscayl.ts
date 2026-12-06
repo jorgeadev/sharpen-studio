@@ -79,11 +79,11 @@ const imageUpscayl = async (event, payload: ImageUpscaylPayload) => {
   // UPSCALE
   if (fs.existsSync(outFile) && !overwrite) {
     // If already upscayled, just output that file
-    logit("✅ Already upscayled at: ", outFile);
+    logit("Already upscayled at: ", outFile);
     mainWindow.webContents.send(ELECTRON_COMMANDS.UPSCAYL_DONE, outFile);
   } else {
     logit(
-      "✅ Upscayl Variables: ",
+      "Upscayl Variables: ",
       JSON.stringify({
         model,
         gpuId,
@@ -154,17 +154,17 @@ const imageUpscayl = async (event, payload: ImageUpscaylPayload) => {
     };
     const onClose = async () => {
       if (!failed && !stopped) {
-        logit("💯 Done upscaling");
+        logit("Done upscaling");
         // Free up memory
         upscayl.kill();
         mainWindow.setProgressBar(-1);
         if (payload.copyMetadata) {
-          logit("🏷️ Copying metadata...");
+          logit("Copying metadata...");
           try {
             await copyMetadata(imagePath, outFile);
-            logit("✅ Metadata copied to: ", outFile);
+            logit("Metadata copied to: ", outFile);
           } catch (error) {
-            logit("❌ Error copying metadata: ", error);
+            logit("Error copying metadata: ", error);
             mainWindow.webContents.send(
               ELECTRON_COMMANDS.METADATA_ERROR,
               error,

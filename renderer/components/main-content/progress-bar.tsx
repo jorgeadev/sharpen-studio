@@ -43,7 +43,7 @@ function ProgressBar({
     api.stop();
     // No backend reports the stop back; close the overlay here.
     setProgress("");
-    logit("🛑 Stopping Upscayl");
+    logit("Stopping Upscayl");
   };
 
   // const progressStyle = useMemo(() => {

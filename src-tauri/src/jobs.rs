@@ -108,7 +108,8 @@ impl Runner {
             match event {
                 CommandEvent::Stderr(bytes) | CommandEvent::Stdout(bytes) => {
                     for line in String::from_utf8_lossy(&bytes).lines() {
-                        let line = line.trim();
+                        let line = plain_text(line);
+                        let line = line.as_str();
                         if line.is_empty() {
                             continue;
                         }
@@ -151,5 +152,36 @@ impl Runner {
             log::warn!("engine failed ({exit_code:?}): {message}");
             Outcome::Failed(message)
         }
+    }
+}
+
+/// The engine decorates its lines with emoji ("🚨 Error: ..."). Logs and diagnostics are plain
+/// text: drop pictographs and symbols (and the joiners that hold them together), squeeze spaces.
+pub fn plain_text(line: &str) -> String {
+    let kept: String = line
+        .chars()
+        .filter(|&c| {
+            let n = c as u32;
+            !((0x1F000..=0x1FFFF).contains(&n)
+                || (0x2600..=0x27BF).contains(&n)
+                || (0x2B00..=0x2BFF).contains(&n)
+                || (0x2190..=0x21FF).contains(&n)
+                || (0x2900..=0x297F).contains(&n)
+                || n == 0xFE0F
+                || n == 0x200D)
+        })
+        .collect();
+    kept.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::plain_text;
+
+    #[test]
+    fn plain_text_drops_emoji() {
+        assert_eq!(plain_text("🚨 Error: Invalid GPU Device"), "Error: Invalid GPU Device");
+        assert_eq!(plain_text("  🏷️ Copying metadata... "), "Copying metadata...");
+        assert_eq!(plain_text("42.00%"), "42.00%");
     }
 }

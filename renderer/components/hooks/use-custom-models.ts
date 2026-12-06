@@ -11,7 +11,7 @@ export const initCustomModels = () => {
     );
     if (customModelsPath !== null) {
       api.requestCustomModels(customModelsPath);
-      logit("🎯 GET_MODELS_LIST: ", customModelsPath);
+      logit("GET_MODELS_LIST: ", customModelsPath);
     }
   }, []);
 };

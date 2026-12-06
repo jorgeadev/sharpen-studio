@@ -5,7 +5,6 @@
  */
 import type { CSSProperties, ReactNode } from "react";
 import { X } from "lucide-react";
-import { GlassBadge } from "@/components/liquid-glass/glass-badge";
 import { GlassCard } from "@/components/liquid-glass/glass-card";
 import {
   GlassDialog,
@@ -19,7 +18,6 @@ import {
   GlassPopoverTrigger,
 } from "@/components/liquid-glass/glass-popover";
 import { GlassToaster, toast as glassToast } from "@/components/liquid-glass/glass-toast";
-import { AMBER } from "./controls";
 
 /* ------------------------------------------------------------------ Dialog */
 
@@ -166,11 +164,7 @@ export function Card({ children, className = "", ...rest }: { children: ReactNod
 
 /* ------------------------------------------------------------------- Badge */
 
-/** A small amber glass drop with its text flowing through it. Text only. */
+/** A small, still amber chip (the kit's GlassBadge scrolls its text; not here). */
 export function Badge({ children, className = "" }: { children: string; className?: string }) {
-  return (
-    <GlassBadge className={`ss-glass-badge ${className}`.trim()} dotColor={AMBER} tint={0.55}>
-      {children}
-    </GlassBadge>
-  );
+  return <span className={`ss-badge-chip ${className}`.trim()}>{children}</span>;
 }

@@ -41,7 +41,7 @@ const MoreOptionsDrawer = ({
   const userStats = useAtomValue(userStatsAtom);
 
   const { systemInfo } = useSystemInfo();
-  console.log("🚀 => systemInfo:", systemInfo);
+  console.log("=> systemInfo:", systemInfo);
 
   useEffect(() => {
     if (!localStorage.getItem("zoomAmount")) {

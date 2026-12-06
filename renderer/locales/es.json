@@ -2,7 +2,7 @@
   "TITLE": "Sharpen Studio",
   "HEADER": {
     "GITHUB_BUTTON_TITLE": "Danos una estrella en GitHub 😁",
-    "DESCRIPTION": "Aumentador de imágenes con AI"
+    "DESCRIPTION": "Escalador de imágenes con IA"
   },
   "FOOTER": {
     "COPYRIGHT": "Copyright ©",
@@ -46,7 +46,7 @@
     },
     "COPY_METADATA": {
       "TITLE": "COPIAR METADATOS DE IMAGEN",
-      "DESCRIPTION": "Mantener los metadatos originales de la imagen (EXIF) en la imagen aumentada.",
+      "DESCRIPTION": "Mantener los metadatos originales de la imagen (EXIF) en la imagen escalada.",
       "SUGGEST_JPG_TITLE": "Cambio de Formato Recomendado",
       "SUGGEST_JPG_DESCRIPTION": "Para una mejor compatibilidad de metadatos entre diferentes sistemas, recomendamos usar el formato JPG. ¿Desea cambiar?",
       "CHANGE_TO_JPG": "Cambiar a JPG",
@@ -54,7 +54,7 @@
     },
     "IMAGE_SCALE": {
       "TITLE": "Escala de imagen",
-      "DESCRIPTION": "Por encima de 4X (excepto 16X con doble aumento) solo se redimensiona la imagen, sin aumento con IA.",
+      "DESCRIPTION": "Por encima de 4X (excepto 16X con doble escalado) solo se redimensiona la imagen, sin escalado con IA.",
       "WARNING": "¡Cualquier cosa por encima de 5X puede causar problemas de rendimiento en algunos dispositivos!",
       "ADDITIONAL_WARNING": "¡Esto puede causar problemas de rendimiento en algunos dispositivos!"
     },
@@ -65,7 +65,7 @@
       "TITLE": "REGISTRO"
     },
     "OVERWRITE_TOGGLE": {
-      "TITLE": "SOBREESCRIBIR AUMENTO ANTERIOR",
+      "TITLE": "SOBREESCRIBIR ESCALADO ANTERIOR",
       "DESCRIPTION": "Si está activado, Sharpen Studio procesará la imagen de nuevo en lugar de cargarla directamente."
     },
     "RESET_SETTINGS": {
@@ -119,10 +119,10 @@
     }
   },
   "APP": {
-    "TITLE": "Aumentar",
+    "TITLE": "Escalar",
     "BATCH_MODE": {
       "TITLE": "Modo por lotes",
-      "DESCRIPTION": "Aumenta todas las imágenes de una carpeta a la vez"
+      "DESCRIPTION": "Escala todas las imágenes de una carpeta a la vez"
     },
     "FILE_SELECTION": {
       "TITLE": "Paso 1",
@@ -143,7 +143,7 @@
         },
         "upscayl-lite-4x": {
           "NAME": "Upscayl Lite",
-          "DESCRIPTION": "Adecuado para la mayoría de las imágenes. Aumento de velocidad alta con mínima pérdida de calidad."
+          "DESCRIPTION": "Adecuado para la mayoría de las imágenes. Escalado de alta velocidad con mínima pérdida de calidad."
         },
         "remacri-4x": {
           "NAME": "Remacri (No Comercial)",
@@ -168,7 +168,7 @@
       }
     },
     "DOUBLE_UPSCAYL": {
-      "TITLE": "Doble aumento",
+      "TITLE": "Doble escalado",
       "DESCRIPTION": "Ejecuta el modelo dos veces sobre la imagen. Puede tardar mucho más y causar problemas de rendimiento en escalas mayores de 4X."
     },
     "OUTPUT_PATH_SELECTION": {
@@ -181,28 +181,28 @@
     },
     "SCALE_SELECTION": {
       "TITLE": "Paso 4",
-      "FROM_TITLE": "Aumentar de ",
+      "FROM_TITLE": "Escalar de ",
       "TO_TITLE": " a ",
       "NO_OUTPUT_FOLDER_ALERT": "Por favor, selecciona primero una carpeta de salida",
-      "START_BUTTON_TITLE": "Aumentar",
-      "IN_PROGRESS_BUTTON_TITLE": "Aumentando…"
+      "START_BUTTON_TITLE": "Escalar",
+      "IN_PROGRESS_BUTTON_TITLE": "Escalando…"
     },
     "MORE_OPTIONS_DRAWER": {
       "RESET_BUTTON_TITLE": "Restablecer imagen",
       "LENS_VIEW_TITLE": "Vista de lente",
       "SLIDER_VIEW_TITLE": "Vista de deslizador",
       "ZOOM_AMOUNT_TITLE": "Cantidad de zoom",
-      "TOTAL_UPSCAYLS": "Total de aumentos",
-      "TOTAL_BATCH_UPSCAYLS": "Total de aumentos por lotes",
-      "TOTAL_IMAGE_UPSCAYLS": "Total de imágenes aumentadas",
-      "TOTAL_DOUBLE_UPSCAYLS": "Total de dobles aumentos",
-      "AVERAGE_UPSCAYL_TIME": "Tiempo promedio de aumento",
-      "LAST_UPSCAYL_DURATION": "Duración del último aumento",
+      "TOTAL_UPSCAYLS": "Total de escalados",
+      "TOTAL_BATCH_UPSCAYLS": "Total de escalados por lotes",
+      "TOTAL_IMAGE_UPSCAYLS": "Total de imágenes escaladas",
+      "TOTAL_DOUBLE_UPSCAYLS": "Total de dobles escalados",
+      "AVERAGE_UPSCAYL_TIME": "Tiempo promedio de escalado",
+      "LAST_UPSCAYL_DURATION": "Duración del último escalado",
       "LAST_USED_AT": "Último uso",
       "TITLE": "Más opciones"
     },
     "PROGRESS_BAR": {
-      "BATCH_UPSCAYL_IN_PROGRESS_TITLE": "Aumento por lotes en progreso:",
+      "BATCH_UPSCAYL_IN_PROGRESS_TITLE": "Escalado por lotes en progreso:",
       "IN_PROGRESS_TITLE": "Afinando…",
       "STOP_BUTTON_TITLE": "DETENER"
     },
@@ -218,7 +218,7 @@
       "PROCESSING_TITLE": "Procesando la imagen...",
       "SCALING_CONVERTING_TITLE": "Escalando y convirtiendo la imagen...",
       "WAIT_TITLE": "Espera un momento...",
-      "SUCCESS_TITLE": "Aumento completado",
+      "SUCCESS_TITLE": "Escalado completado",
       "BATCH": {
         "SELECTED_FOLDER_TITLE": "Carpeta seleccionada:",
         "DONE_TITLE": "¡Todo listo!",
@@ -227,21 +227,21 @@
     },
     "SLIDER": {
       "ORIGINAL_TITLE": "Original",
-      "UPSCAYLED_TITLE": "Aumentado"
+      "UPSCAYLED_TITLE": "Escalado"
     },
     "DIALOG_BOX": {
       "CLOSE": "Cerrar"
     },
     "BATCH_QUEUE": {
       "TITLE": "Cola por lotes",
-      "SUMMARY_READY": "{total} imágenes listas. Haz clic en Aumentar para empezar.",
-      "SUMMARY_RUNNING": "Aumentando la imagen {current} de {total}",
-      "SUMMARY_FINISHED": "Terminado: {done} de {total} imágenes aumentadas",
-      "SUMMARY_STOPPED": "Detenido: {done} de {total} imágenes aumentadas",
+      "SUMMARY_READY": "{total} imágenes listas. Haz clic en Escalar para empezar.",
+      "SUMMARY_RUNNING": "Escalando la imagen {current} de {total}",
+      "SUMMARY_FINISHED": "Terminado: {done} de {total} imágenes escaladas",
+      "SUMMARY_STOPPED": "Detenido: {done} de {total} imágenes escaladas",
       "FAILED_COUNT": "{failed} con error",
       "STATUS": {
         "QUEUED": "En cola",
-        "RUNNING": "Aumentando",
+        "RUNNING": "Escalando",
         "DONE": "Hecho",
         "FAILED": "Error",
         "NOTPROCESSED": "Sin procesar"
@@ -287,7 +287,7 @@
     },
     "EXCEPTION_ERROR": {
       "TITLE": "Error de excepción",
-      "DESCRIPTION": "Sharpen Studio encontró un error. Es posible que el motor de aumento no haya ejecutado el comando. Revisa los registros y abre un issue en el repositorio de GitHub de Sharpen Studio si necesitas ayuda."
+      "DESCRIPTION": "Sharpen Studio encontró un error. Es posible que el motor de escalado no haya ejecutado el comando. Revisa los registros y abre un issue en el repositorio de GitHub de Sharpen Studio si necesitas ayuda."
     },
     "GENERIC_ERROR": {
       "TITLE": "Error"
@@ -304,7 +304,7 @@
     },
     "NO_IMAGE_ERROR": {
       "TITLE": "No se ha seleccionado imagen",
-      "DESCRIPTION": "Por favor, selecciona una imagen para aumentar"
+      "DESCRIPTION": "Por favor, selecciona una imagen para escalar"
     },
     "METADATA_ERROR": {
       "TITLE": "Error de Copia de Metadatos",
@@ -347,7 +347,7 @@
       "NEW": "nuevo",
       "SAME_FOLDER": "Por defecto, el resultado se guarda junto al original, con la escala y el modelo en su nombre.",
       "BATCH": "En modo por lotes, los resultados van a una carpeta nueva dentro de la carpeta de salida.",
-      "CHANGE": "Para guardarlos en otro lugar, usa Establecer carpeta de salida en el paso 3 de la pestaña Aumentar."
+      "CHANGE": "Para guardarlos en otro lugar, usa Establecer carpeta de salida en el paso 3 de la pestaña Escalar."
     },
     "MODELS": {
       "TITLE": "Elegir un modelo",
@@ -363,9 +363,9 @@
   "GPU_CHECK": {
     "CAPTION": "Comprobación gráfica",
     "NO_VULKAN_TITLE": "Tu controlador gráfico necesita una actualización",
-    "NO_VULKAN": "Sharpen Studio aumenta las imágenes en tu tarjeta gráfica mediante Vulkan, y Vulkan no está instalado en esta computadora. Viene con el controlador gráfico: instala el más reciente del fabricante de tu tarjeta y vuelve a comprobar.",
-    "FAILED_TITLE": "Tu tarjeta gráfica no pudo hacer un aumento de prueba",
-    "FAILED": "Sharpen Studio probó un aumento muy pequeño en tu tarjeta gráfica y no funcionó. Actualizar el controlador gráfico lo resuelve en la mayoría de los casos. Si sigue fallando, copia el diagnóstico y reporta el problema.",
+    "NO_VULKAN": "Sharpen Studio escala las imágenes en tu tarjeta gráfica mediante Vulkan, y Vulkan no está instalado en esta computadora. Viene con el controlador gráfico: instala el más reciente del fabricante de tu tarjeta y vuelve a comprobar.",
+    "FAILED_TITLE": "Tu tarjeta gráfica no pudo hacer un escalado de prueba",
+    "FAILED": "Sharpen Studio probó un escalado muy pequeño en tu tarjeta gráfica y no funcionó. Actualizar el controlador gráfico lo resuelve en la mayoría de los casos. Si sigue fallando, copia el diagnóstico y reporta el problema.",
     "DRIVERS": "Controladores más recientes:",
     "CHECK_AGAIN": "Comprobar de nuevo",
     "CHECKING": "Comprobando…",
@@ -381,7 +381,11 @@
     "INSTALLING": "Descargando y verificando la actualización…",
     "CHECK_NOW": "Buscar actualizaciones",
     "CHECKING": "Buscando…",
-    "UP_TO_DATE": "Tienes la versión más reciente."
+    "UP_TO_DATE": "Tienes la versión más reciente.",
+    "ERRORS": {
+      "OFFLINE": "No se pudo conectar con el servidor de actualizaciones. Revisa tu conexión a internet e inténtalo de nuevo.",
+      "FAILED": "No se pudo buscar actualizaciones. Inténtalo más tarde."
+    }
   },
   "TOASTS": {
     "TITLE": "Notificaciones",

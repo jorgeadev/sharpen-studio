@@ -29,15 +29,23 @@ struct Progress {
 /// Asks GitHub whether a newer version exists.
 #[tauri::command]
 pub async fn check_update(app: AppHandle, pending: State<'_, PendingUpdate>) -> Result<Option<UpdateInfo>, String> {
-    let update = app
-        .updater()
-        .map_err(|e| e.to_string())?
-        .check()
-        .await
-        .map_err(|e| {
+    // Errors are codes the page translates (UPDATES.ERRORS.<code>), not English sentences.
+    let update = match app.updater().map_err(|e| e.to_string())?.check().await {
+        Ok(update) => update,
+        // No release published yet (the update file is a 404): nothing newer exists.
+        Err(tauri_plugin_updater::Error::ReleaseNotFound) => {
+            log::info!("Update check: no release published yet");
+            None
+        }
+        Err(e @ (tauri_plugin_updater::Error::Reqwest(_) | tauri_plugin_updater::Error::Network(_))) => {
             log::warn!("Update check failed: {e}");
-            "Could not check for updates. Check your internet connection and try again.".to_string()
-        })?;
+            return Err("OFFLINE".into());
+        }
+        Err(e) => {
+            log::warn!("Update check failed: {e}");
+            return Err("FAILED".into());
+        }
+    };
     let info = update.as_ref().map(|u| UpdateInfo {
         version: u.version.clone(),
         current_version: u.current_version.clone(),

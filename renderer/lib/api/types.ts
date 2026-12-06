@@ -1,8 +1,7 @@
 /**
  * What the UI needs from a backend. Components import `api` from
- * "@/lib/api" and never talk to Electron or Tauri directly, so the same UI
- * runs on Electron today, on Tauri after the port, and in a plain browser
- * with the mock (for previews and tests).
+ * "@/lib/api" and never talk to Tauri directly, so the same UI also runs
+ * in a plain browser with the mock (for previews and tests).
  */
 import type {
   BatchUpscaylPayload,
@@ -25,7 +24,7 @@ type InfoValue = string | number | boolean | null;
 /** Shown as-is in Settings → System info: one level of nesting at most. */
 export type SystemInfo = Record<string, InfoValue | Record<string, InfoValue>>;
 
-/** Events a backend sends while it works. Payloads keep the Electron shapes. */
+/** Events a backend sends while it works. */
 export type BackendEvents = {
   log: string;
   /** Raw engine progress line, e.g. "42.00%", per mode. */
@@ -39,7 +38,7 @@ export type BackendEvents = {
   customModels: string[];
   pasteSaved: string;
   /** Batch: image `index` (1-based) of `total` is starting. Tauri only. */
-  /** Double upscale: pass 1 or 2 is starting (Tauri; Electron only sends engine lines). */
+  /** Double upscale: pass 1 or 2 is starting. */
   pass: { number: number };
   batchFile: { index: number; total: number; name?: string };
   /** Batch queue (Tauri only): one image was written. */
@@ -54,7 +53,7 @@ export type BackendEvents = {
 export type Unsubscribe = () => void;
 
 export interface Backend {
-  readonly kind: "electron" | "tauri" | "mock";
+  readonly kind: "tauri" | "mock";
   readonly platform: "win" | "mac" | "linux";
 
   selectImage(): Promise<string | null>;
@@ -64,17 +63,17 @@ export interface Backend {
   requestCustomModels(folder: string): void;
   /**
    * The images a batch of `folder` would upscale, for the queue panel.
-   * null when this backend has no queue panel (Electron, browser preview).
+   * null when this backend has no queue panel (browser preview).
    */
   listBatchInputs(folder: string): Promise<string[] | null>;
   /**
    * Can this machine upscale? null where the backend does not check
-   * (Electron, browser preview). `again` re-runs the check.
+   * (browser preview). `again` re-runs the check.
    */
   checkGpu(again?: boolean): Promise<GpuCheck | null>;
   /**
-   * App updates from GitHub Releases. null where the backend updates
-   * itself some other way (Electron) or not at all (browser preview).
+   * App updates from GitHub Releases. null where the backend cannot
+   * update (browser preview).
    */
   updates: Updates | null;
 

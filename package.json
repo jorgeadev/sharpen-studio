@@ -30,16 +30,10 @@
     "Windows",
     "offline"
   ],
-  "main": "export/electron/index.js",
   "scripts": {
-    "clean": "rimraf dist renderer/out export/electron",
-    "start": "electron-vite preview",
-    "dev": "electron-vite dev",
+    "dev": "tauri dev",
+    "build": "pnpm run validate-schema && tauri build",
     "typecheck": "tsc -p renderer --noEmit && tsc -p tsconfig.json --noEmit",
-    "build": "pnpm run validate-schema && electron-vite build",
-    "pack-app": "pnpm run build && electron-builder --win --dir",
-    "dist": "pnpm run build && electron-builder --win",
-    "publish-app": "pnpm run build && electron-builder --win --publish always",
     "validate-schema": "node scripts/validate-schema.js",
     "ui:dev": "vite --config renderer.vite.config.ts",
     "ui:build": "vite build --config renderer.vite.config.ts",
@@ -48,64 +42,7 @@
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build"
   },
-  "build": {
-    "productName": "Sharpen Studio",
-    "appId": "com.jorgeadev.sharpenstudio",
-    "artifactName": "SharpenStudio-${version}-${os}.${ext}",
-    "asar": true,
-    "asarUnpack": [
-      "**/node_modules/sharp/**/*"
-    ],
-    "extraFiles": [
-      {
-        "from": "resources/${os}/bin",
-        "to": "resources/bin",
-        "filter": [
-          "**/*"
-        ]
-      },
-      {
-        "from": "resources/models",
-        "to": "resources/models",
-        "filter": [
-          "**/*"
-        ]
-      },
-      {
-        "from": "resources/icons/128x128.png",
-        "to": "resources/128x128.png"
-      },
-      {
-        "from": "resources/icons/512x512.png",
-        "to": "resources/512x512.png"
-      }
-    ],
-    "win": {
-      "target": [
-        "nsis",
-        "zip"
-      ],
-      "icon": "build/icon.png"
-    },
-    "nsis": {
-      "allowToChangeInstallationDirectory": true,
-      "oneClick": false,
-      "allowElevation": true,
-      "perMachine": true
-    },
-    "files": [
-      "export",
-      "renderer/out"
-    ],
-    "publish": {
-      "provider": "github",
-      "owner": "jorgeadev",
-      "repo": "sharpen-studio"
-    }
-  },
   "devDependencies": {
-    "@electron/notarize": "^2.5.0",
-    "@tailwindcss/postcss": "^4.1.18",
     "@tailwindcss/vite": "^4.1.18",
     "@tauri-apps/cli": "2.13.0",
     "@types/node": "^25.0.3",
@@ -113,12 +50,6 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.2",
     "ajv": "^6.12.6",
-    "cross-env": "^7.0.3",
-    "electron": "^39.2.7",
-    "electron-builder": "^26.0.12",
-    "electron-vite": "^5.0.0",
-    "globals": "^16.5.0",
-    "postcss": "^8.4.49",
     "prettier": "^3.7.4",
     "prettier-plugin-tailwindcss": "^0.7.2",
     "react": "^19.2.3",
@@ -133,12 +64,6 @@
     "@ui-sdk/core": "0.1.0-beta.13",
     "@ui-sdk/react": "0.1.0-beta.13",
     "clsx": "^2.1.1",
-    "dotenv": "^16.4.7",
-    "electron-is-dev": "^2.0.0",
-    "electron-log": "^5.2.4",
-    "electron-settings": "^4.0.4",
-    "electron-updater": "^6.3.9",
-    "exiftool-vendored": "^29.3.0",
     "jotai": "^2.18.0",
     "lucide-react": "^0.562.0",
     "react-compare-slider": "^3.1.0",
@@ -148,7 +73,7 @@
   },
   "packageManager": "pnpm@12.18.0",
   "engines": {
-    "node": ">=22 <25"
+    "node": ">=22"
   },
   "volta": {
     "node": "22.21.1"

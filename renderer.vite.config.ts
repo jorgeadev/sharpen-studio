@@ -1,7 +1,6 @@
 /**
- * The UI's Vite settings, shared by both shells:
- * - Electron: electron.vite.config.ts uses them for its renderer build.
- * - Tauri: `vite --config renderer.vite.config.ts` serves and builds the UI.
+ * The UI's Vite settings: Tauri runs `vite --config renderer.vite.config.ts`
+ * to serve and build the UI.
  */
 import { defineConfig, type UserConfig } from "vite";
 import react from "@vitejs/plugin-react";
@@ -39,11 +38,9 @@ export default defineConfig({
       // and Windows locks the .exe being written (EBUSY crashes the watcher).
       ignored: [
         "**/src-tauri/**",
-        "**/export/**",
         "**/renderer/out/**",
         "**/resources/**",
         "**/bench/**",
-        "**/spike/**",
         "**/docs/**",
         "**/dist/**",
       ],

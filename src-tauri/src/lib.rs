@@ -258,7 +258,7 @@ async fn upscale_image(
     let output = request.output_file();
     let _busy = runner.begin()?;
 
-    // As in the Electron build: an existing result is reused unless the user
+    // As in Upscayl: an existing result is reused unless the user
     // asked to overwrite it.
     if output.is_file() && !request.overwrite {
         allow(&app, &output);

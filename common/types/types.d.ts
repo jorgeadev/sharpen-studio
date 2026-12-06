@@ -1,4 +1,4 @@
-import { ImageFormat } from "@electron/types/types";
+import type { ImageFormat } from "@/lib/valid-formats";
 
 export type ImageUpscaylPayload = {
   imagePath: string;

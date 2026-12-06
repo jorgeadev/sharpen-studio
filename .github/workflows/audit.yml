@@ -2,8 +2,7 @@ name: Dependency audit
 
 # Weekly, and on demand. Rust advisories fail the run (accepted ones are
 # listed with reasons in src-tauri/.cargo/audit.toml). npm advisories are
-# reported in the run summary only: the remaining ones are in the Electron
-# build's packages and go away when Electron is retired.
+# reported in the run summary only.
 on:
   schedule:
     - cron: "0 6 * * 1" # Mondays 06:00 UTC

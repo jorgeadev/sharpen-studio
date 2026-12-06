@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
 import { customModelIdsAtom } from "@/atoms/models-list-atom";
 import {
@@ -43,8 +43,6 @@ const App = () => {
   const [upscaledBatchFolderPath, setUpscaledBatchFolderPath] = useState("");
   const setProgress = useSetAtom(progressAtom);
   const [doubleUpscaylCounter, setDoubleUpscaylCounter] = useState(0);
-  // Set once the backend reports passes itself (Tauri).
-  const passEvents = useRef(false);
   const setModelIds = useSetAtom(customModelIdsAtom);
   const setUserStats = useSetAtom(userStatsAtom);
 
@@ -168,15 +166,10 @@ const App = () => {
         resetImagePaths();
       }),
       api.on("pass", ({ number }) => {
-        passEvents.current = true;
         setDoubleUpscaylCounter(number);
       }),
       api.on("progress", ({ mode, data }) => {
         if (data.length > 0 && data.length < 10) {
-          // Electron sends no pass events: count a pass at each engine "0.00%" there.
-          if (mode === "double" && data === "0.00%" && !passEvents.current) {
-            setDoubleUpscaylCounter((n) => n + 1);
-          }
           setProgress(data);
         } else if (mode === "image" && data.includes("converting")) {
           setProgress(t("APP.PROGRESS.SCALING_CONVERTING_TITLE"));

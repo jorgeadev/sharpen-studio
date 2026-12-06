@@ -18,14 +18,12 @@ license terms (CC-BY-NC-SA requires attribution and share-alike).
 | `upscayl-standard-4x` | Upscayl Standard | Upscayl team | Not stated | Unknown | Ask Upscayl maintainers |
 | `upscayl-lite-4x` | Upscayl Lite | Upscayl team | Not stated | Unknown | Ask Upscayl maintainers |
 | `digital-art-4x` | Digital Art | Upscayl team (Real-ESRGAN based) | Not stated | Unknown | Ask Upscayl maintainers |
-| `models/realesr-animevideov3-x2/x3/x4` | (anime video) | Xintao Wang | Credited to [Real-ESRGAN-ncnn-vulkan LICENSE](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan/blob/master/LICENSE) | Not yet checked | Read that license |
 
 ## Open items
 
 - [ ] Get a written license for UltraMix Balanced from Kim2091.
 - [ ] Ask the Upscayl team (issue or discussion) under which license their
       own models (Standard, Lite, Digital Art) are distributed.
-- [ ] Read the Real-ESRGAN-ncnn-vulkan license for the animevideov3 models.
 - [ ] Re-check this table every quarter and before each paid release.
 
 This is a checklist, not legal advice.

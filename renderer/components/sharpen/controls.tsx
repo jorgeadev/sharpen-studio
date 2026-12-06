@@ -51,7 +51,9 @@ export function Button({ variant = "default", size = "md", className = "", ...pr
     <GlassButton
       material={variant === "primary" ? "tinted" : "clear"}
       tint={variant === "ghost" ? 0.15 : 0.35}
-      size={size === "xs" ? "sm" : size}
+      // One kit step up from the name: the kit's sm/md (32/40 px) read cramped
+      // in the sidebar. xs 32 · sm 40 · md 48 · lg 64.
+      size={size === "xs" ? "sm" : size === "sm" ? "md" : size === "md" ? "lg" : "xl"}
       className={`${look} ${className}`.trim()}
       {...props}
     />

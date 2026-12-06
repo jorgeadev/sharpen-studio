@@ -25,7 +25,7 @@ import LensViewer from "./lens-view";
 import ImageViewer from "./image-viewer";
 import useTranslation from "../hooks/use-translation";
 import SliderView from "./slider-view";
-import { toast } from "sonner";
+import { toast } from "@/components/sharpen/glass";
 import { Button } from "@/components/sharpen/controls";
 
 type MainContentProps = {

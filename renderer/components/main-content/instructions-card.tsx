@@ -1,12 +1,12 @@
 import { translationAtom } from "@/atoms/translations-atom";
 import { useAtomValue } from "jotai";
-import React from "react";
+import { Badge, Card } from "@/components/sharpen/glass";
 
 function InstructionsCard({ version, batchMode }) {
   const t = useAtomValue(translationAtom);
 
   return (
-    <div className="rounded-box border-base-content/10 bg-base-300/60 flex flex-col items-center gap-4 border p-6">
+    <Card className="flex flex-col items-center gap-4 px-10 py-8">
       <p className="ss-serif text-[22px]">
         {batchMode
           ? t("APP.RIGHT_PANE_INFO.SELECT_FOLDER")
@@ -22,8 +22,8 @@ function InstructionsCard({ version, batchMode }) {
           <p>{t("APP.RIGHT_PANE_INFO.PASTE_IMAGE_DESCRIPTION")}</p>
         </div>
       )}
-      <p className="ss-badge ss-badge-accent text-sm">{t("TITLE")} v{version}</p>
-    </div>
+      <Badge>{`${t("TITLE")} v${version}`}</Badge>
+    </Card>
   );
 }
 

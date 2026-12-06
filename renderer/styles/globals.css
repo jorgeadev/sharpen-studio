@@ -139,7 +139,7 @@
   }
 }
 
-/* shadcn components (dialog, select, sonner) read these names. */
+/* Theme colour names some Tailwind classes use (bg-background, text-foreground). */
 :root {
   --background: var(--color-base-100);
   --foreground: var(--color-base-content);
@@ -339,14 +339,14 @@
    (components/sharpen/controls.tsx). These rules only set type and size;
    the glass draws itself. */
 [data-theme="sharpen"] .ss-btn {
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.01em;
   color: #ecebe7;
 }
 [data-theme="sharpen"] .ss-btn-primary {
   color: #191307;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 650;
 }
 [data-theme="sharpen"] .ss-btn-ghost {
@@ -458,26 +458,6 @@
   font-weight: 400;
 }
 
-/* ---------------------------------------------------------- surfaces */
-[data-theme="sharpen"] [role="dialog"] {
-  border: 1px solid var(--ss-line-strong);
-  border-radius: 14px;
-  background: #0c0c10;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
-}
-[data-theme="sharpen"] li[role="status"] {
-  border: 1px solid var(--ss-line-strong);
-  border-radius: 8px;
-  background: #15151b;
-}
-[data-theme="sharpen"] .react-tooltip {
-  border: 1px solid var(--ss-line-strong);
-  border-radius: 7px;
-  background: #15151b !important;
-  color: #ecebe7;
-  font-size: 11.5px;
-}
-
 /* ----------------------------------------------- before/after compare */
 /* A hairline that stays visible on light and dark images alike. */
 [data-theme="sharpen"] .ss-compare-line {
@@ -564,14 +544,103 @@
   white-space: nowrap;
 }
 [data-theme="sharpen"] .ss-select [data-glass-host] {
-  height: 2.25rem;
-  padding-left: 1rem;
-  padding-right: 0.75rem;
-  font-size: 13px;
+  height: 2.75rem;
+  padding-left: 1.1rem;
+  padding-right: 0.85rem;
+  font-size: 14px;
   box-shadow: none;
 }
 [data-theme="sharpen"] .ss-select [data-glass-host] > span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* ---- Liquid Glass surfaces (components/sharpen/glass.tsx) ---- */
+
+/* Dialog: serif title, corner close button, roomy pane. */
+[data-theme="sharpen"] .ss-dialog {
+  padding: 1.75rem;
+  color: #ecebe7;
+}
+[data-theme="sharpen"] .ss-dialog-bare {
+  padding: 0;
+  gap: 0;
+  border-radius: 20px;
+  overflow: hidden !important;
+}
+[data-theme="sharpen"] .ss-dialog-title {
+  padding-right: 2.5rem;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+[data-theme="sharpen"] .ss-dialog-description {
+  color: var(--ss-muted);
+  opacity: 1;
+}
+[data-theme="sharpen"] .ss-dialog-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(0 0 0 / 0.35);
+  color: #ecebe7;
+  transition: border-color 0.15s, color 0.15s;
+}
+[data-theme="sharpen"] .ss-dialog-close:hover {
+  border-color: var(--ss-amber);
+  color: var(--ss-amber);
+}
+[data-theme="sharpen"] .ss-dialog-close svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* "?" help: a small glass dot that unfolds into a card. */
+[data-theme="sharpen"] .ss-help[data-glass-host] {
+  height: 1.75rem;
+  width: 1.75rem;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ss-muted);
+}
+[data-theme="sharpen"] .ss-help[data-glass-host]:hover {
+  color: var(--ss-amber);
+}
+[data-theme="sharpen"] .ss-popover {
+  width: min(18rem, calc(100vw - 2rem));
+  color: #ecebe7;
+}
+
+/* Cards (notices, the empty state, the batch queue). */
+[data-theme="sharpen"] .ss-card {
+  color: #ecebe7;
+}
+
+/* Badge: amber glass, dark text flowing through it. */
+[data-theme="sharpen"] .ss-glass-badge {
+  width: 12.5rem;
+  height: 26px;
+  background: var(--ss-amber);
+  color: #191307;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+}
+
+[data-theme="sharpen"] .ss-option-selected {
+  border-color: var(--ss-amber);
+}
+[data-theme="sharpen"] .ss-onboarding .ss-dialog-title {
+  font-size: 1.9rem;
+}
+[data-theme="sharpen"] .ss-help-warning[data-glass-host] {
+  color: var(--ss-amber);
 }

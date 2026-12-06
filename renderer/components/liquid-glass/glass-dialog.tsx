@@ -123,7 +123,8 @@ export function GlassDialog(props: GlassDialogProps) {
       </AlertDialog>
     )
   }
-  const { alert: _, children, modal = true, ...options } = props
+  // Sharpen Studio edit: TypeScript does not narrow the alert/non-alert union here; the cast names `modal`.
+  const { alert: _, children, modal = true, ...options } = props as typeof props & { modal?: boolean | 'trap-focus' }
   return (
     <Dialog modal={modal} {...options}>
       <Modal.Provider value={modal}>{children}</Modal.Provider>

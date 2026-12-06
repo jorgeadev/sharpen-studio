@@ -20,7 +20,7 @@ import { initCustomModels } from "@/components/hooks/use-custom-models";
 import { OnboardingDialog } from "@/components/main-content/onboarding-dialog";
 import useSystemInfo from "@/components/hooks/use-system-info";
 import { api } from "@/lib/api";
-import { toast } from "sonner";
+import { toast } from "@/components/sharpen/glass";
 
 const App = () => {
   const t = useAtomValue(translationAtom);

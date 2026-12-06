@@ -1,6 +1,7 @@
 import useTranslation from "../hooks/use-translation";
 import useUpdates from "../hooks/use-updates";
 import { Button } from "@/components/sharpen/controls";
+import { Card } from "@/components/sharpen/glass";
 
 /**
  * A quiet card in the bottom-right corner when a new version is ready.
@@ -19,8 +20,9 @@ export function UpdateBanner() {
     <section
       role="status"
       aria-labelledby="update-title"
-      className="rounded-box border-base-content/15 bg-base-100/95 absolute right-10 bottom-6 z-40 flex w-80 flex-col gap-2 border p-4 shadow-xl backdrop-blur-md"
+      className="absolute right-10 bottom-6 z-40 w-80"
     >
+      <Card className="flex flex-col gap-2 p-5">
       <p className="ss-mono text-primary text-[10px] tracking-widest uppercase">{t("UPDATES.CAPTION")}</p>
       <h2 id="update-title" className="font-serif text-lg">
         {t("UPDATES.AVAILABLE_TITLE", { version })}
@@ -55,6 +57,7 @@ export function UpdateBanner() {
           </Button>
         </div>
       )}
+      </Card>
     </section>
   );
 }

@@ -382,5 +382,10 @@
     "CHECK_NOW": "Check for updates",
     "CHECKING": "Checking…",
     "UP_TO_DATE": "You have the latest version."
+  },
+  "TOASTS": {
+    "TITLE": "Notifications",
+    "SHOW_LESS": "Show less",
+    "CLEAR": "Clear"
   }
 }

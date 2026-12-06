@@ -29,7 +29,7 @@ export function SelectImageFormat({
         {batchMode && <p className="text-xs text-base-content/80"></p>}
         <GlassTabs
           aria-label={t("SETTINGS.IMAGE_FORMAT.TITLE")}
-          size="sm"
+          className="self-start"
           value={saveImageAs as "png" | "jpg" | "webp"}
           onValueChange={setExportType}
           options={[
@@ -37,7 +37,6 @@ export function SelectImageFormat({
             { value: "jpg", label: t("SETTINGS.IMAGE_FORMAT.JPG") },
             { value: "webp", label: t("SETTINGS.IMAGE_FORMAT.WEBP") },
           ]}
-          highlightClassName="bg-[#e2b269]/15"
         />
       </div>
     </div>

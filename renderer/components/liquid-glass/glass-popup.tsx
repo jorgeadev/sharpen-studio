@@ -73,9 +73,11 @@ const TINT = 0.6
  * 11% of the sharp page through and is a little heavier at the rim, what shows through 1.5 times
  * as vivid, and a bend that stays close to the edge.
  */
-// Sharpen Studio edit: denser dark glass (0.6 → 0.94) and a heavier frost (10.25 → 28 px), so a
-// select's list or a popover reads cleanly over the text behind it.
-const CARD = { tint: 0.6, darkTint: 0.94, dark: [0, 0, 0] as Rgb, blur: 28, frostMix: 0.89, frostEdge: 1.15, saturation: 1.5, bendCurve: 12, bendDepth: 0.7 }
+// Sharpen Studio edit: a little more frost (10.25 → 18 px, sharp page let through 11% → 3%) so
+// text and colours behind an open list blur away; the tint is the kit's own.
+const CARD = { tint: 0.6, darkTint: 0.6, dark: [0, 0, 0] as Rgb, blur: 18, frostMix: 0.97, frostEdge: 1.15, saturation: 1.5, bendCurve: 12, bendDepth: 0.7 }
+/** Sharpen Studio edit: the frost (px) of a shut control. */
+const CLOSED_BLUR = 6
 /** Under a control painted in its own colour, the surface's tint covers this much. */
 const FILLED = 0.92
 /** The surface has no light of its own: this 0.3 px line draws its edge (black at 8% on light glass, white at 79% on dark), a soft CSS shadow lifts it. */
@@ -955,7 +957,9 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
         blurCenter: 0.35,
         blurEdge: 2.2,
         frost: lerp(cover, cardCover, card),
-        blur: CARD.blur * card,
+        // Sharpen Studio edit: shut, the control keeps a light frost (the kit's is none), so
+        // what is behind it reads as colour, not as sharp bent text.
+        blur: lerp(CLOSED_BLUR, CARD.blur, card),
         blurMix: CARD.frostMix,
       },
       screenX: s.body.cx,

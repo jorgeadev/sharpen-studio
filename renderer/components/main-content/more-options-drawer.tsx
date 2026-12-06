@@ -4,8 +4,8 @@ import { useAtom, useAtomValue } from "jotai";
 import { EdgeTab } from "@/components/sharpen/edge-tab";
 import { IconViewOptions } from "@/components/sharpen/icons";
 import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
-import { useEffect, useState } from "react";
-import { Button, Range } from "@/components/sharpen/controls";
+import { useState } from "react";
+import { Button } from "@/components/sharpen/controls";
 
 const formatDuration = (seconds: number): string => {
   if (seconds < 60) return `${seconds.toFixed(1)}s`;
@@ -33,28 +33,12 @@ function Stat({ label, value, wide = false }: { label: string; value: string | n
 }
 
 /** The right-hand drawer: the result's view (lens or slider, zoom), Reset, and usage stats. */
-const MoreOptionsDrawer = ({
-  zoomAmount,
-  setZoomAmount,
-  resetImagePaths,
-}: {
-  zoomAmount: string;
-  setZoomAmount: (arg: any) => void;
-  resetImagePaths: () => void;
-}) => {
+const MoreOptionsDrawer = ({ resetImagePaths }: { resetImagePaths: () => void }) => {
   const [openSidebar, setOpenSidebar] = useState(false);
   const [viewType, setViewType] = useAtom(viewTypeAtom);
   const t = useAtomValue(translationAtom);
   const userStats = useAtomValue(userStatsAtom);
   const language = useAtomValue(localeAtom);
-
-  useEffect(() => {
-    if (!localStorage.getItem("zoomAmount")) {
-      localStorage.setItem("zoomAmount", zoomAmount);
-    } else {
-      setZoomAmount(localStorage.getItem("zoomAmount"));
-    }
-  }, []);
 
   return (
     <div
@@ -95,26 +79,6 @@ const MoreOptionsDrawer = ({
             ]}
           />
 
-          {viewType !== "lens" && (
-            <div className="mt-2 flex flex-col gap-2">
-              <div className="flex items-baseline justify-between gap-2">
-                <p className="ss-caption">{t("APP.MORE_OPTIONS_DRAWER.ZOOM_AMOUNT_TITLE")}</p>
-                <span className="ss-field-value">{zoomAmount}%</span>
-              </div>
-              <Range
-                label={t("APP.MORE_OPTIONS_DRAWER.ZOOM_AMOUNT_TITLE")}
-                value={parseInt(zoomAmount)}
-                onChange={(value) => {
-                  setZoomAmount(String(value));
-                  localStorage.setItem("zoomAmount", String(value));
-                }}
-                min={100}
-                max={1000}
-                step={10}
-                className="w-full"
-              />
-            </div>
-          )}
         </section>
 
         <Button className="w-full" onClick={resetImagePaths}>

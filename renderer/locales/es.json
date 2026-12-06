@@ -197,7 +197,6 @@
       "RESET_BUTTON_TITLE": "Restablecer imagen",
       "LENS_VIEW_TITLE": "Lente",
       "SLIDER_VIEW_TITLE": "Deslizador",
-      "ZOOM_AMOUNT_TITLE": "Zoom",
       "TOTAL_UPSCAYLS": "Escalados",
       "TOTAL_BATCH_UPSCAYLS": "Lotes",
       "TOTAL_IMAGE_UPSCAYLS": "Imágenes sueltas",
@@ -280,6 +279,14 @@
     "SIDEBAR": {
       "HIDE": "Ocultar la barra lateral",
       "SHOW": "Mostrar la barra lateral"
+    },
+    "VIEWER": {
+      "LABEL": "Resultado. Desplaza la rueda para hacer zoom, arrastra para moverte y haz doble clic para alternar entre ajustar y píxeles reales.",
+      "TOOLBAR": "Zoom",
+      "ZOOM_IN": "Acercar",
+      "ZOOM_OUT": "Alejar",
+      "FIT": "Ajustar a la ventana",
+      "ACTUAL_PIXELS": "Píxeles reales"
     }
   },
   "ERRORS": {

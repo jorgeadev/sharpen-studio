@@ -71,7 +71,6 @@ const MainContent = ({
   const viewType = useAtomValue(viewTypeAtom);
   const lensSize = useAtomValue(lensSizeAtom);
   const rememberOutputFolder = useAtomValue(rememberOutputFolderAtom);
-  const [zoomAmount, setZoomAmount] = useState("100");
   // Tauri lists the batch folder; then the queue panel shows the batch.
   const [queueShown, setQueueShown] = useState(false);
   const showQueue = batchMode && batchFolderPath.length > 0;
@@ -260,11 +259,7 @@ const MainContent = ({
         <InstructionsCard version={version} batchMode={batchMode} />
       )}
 
-      <MoreOptionsDrawer
-        zoomAmount={zoomAmount}
-        setZoomAmount={setZoomAmount}
-        resetImagePaths={resetImagePaths}
-      />
+      <MoreOptionsDrawer resetImagePaths={resetImagePaths} />
 
       {/* SHOW SELECTED IMAGE */}
       {!batchMode && upscaledImagePath.length === 0 && imagePath.length > 0 && (
@@ -321,7 +316,6 @@ const MainContent = ({
           <SliderView
             sanitizedImagePath={sanitizedImagePath}
             sanitizedUpscaledImagePath={sanitizedUpscaledImagePath}
-            zoomAmount={zoomAmount}
           />
         )}
     </div>

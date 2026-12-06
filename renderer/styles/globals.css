@@ -538,12 +538,38 @@
   transition: color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 [data-theme="sharpen"] .ss-compare-handle:hover .ss-compare-grip,
-[data-theme="sharpen"] .__rcs-handle-root:focus-visible .ss-compare-grip,
-[data-theme="sharpen"] [data-rcs="handle-container"]:focus-visible .ss-compare-grip {
+[data-theme="sharpen"] [role="slider"]:focus-visible .ss-compare-grip {
   color: var(--ss-amber);
   border-color: rgba(226, 178, 105, 0.7);
   transform: scale(1.06);
 }
+/* Result viewer: what shows while the image decodes, or why it cannot. */
+[data-theme="sharpen"] .ss-viewer-notice {
+  max-width: 22rem;
+  padding: 8px 14px;
+  border: 1px solid rgba(236, 235, 231, 0.14);
+  border-radius: 999px;
+  background: rgba(13, 13, 16, 0.72);
+  color: rgba(236, 235, 231, 0.8);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Lens view: the square under the pointer and the two enlarged boxes. */
+[data-theme="sharpen"] .ss-lens-mark {
+  border: 1px solid var(--ss-amber);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
+  will-change: transform;
+}
+[data-theme="sharpen"] .ss-lens-box {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(236, 235, 231, 0.22);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
 [data-theme="sharpen"] .ss-compare-label {
   font-size: 11px;
   font-weight: 600;

@@ -1,6 +1,17 @@
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
+import { fitIn, useCanvasSurface } from "./image-canvas";
+import { usePyramid } from "@/lib/image-pyramid";
 import useTranslation from "../hooks/use-translation";
 
+/** The lens boxes' size in CSS px, and how much they enlarge the original. */
+const BOX = 192;
+const ZOOM = 4;
+
+/**
+ * The original, fitted, with a lens: under the pointer, two boxes show the same spot of the
+ * original and of the result, enlarged. Everything is drawn on canvases from image pyramids, and
+ * pointer moves only update a ref and redraw once per frame.
+ */
 const LensViewer = ({
   sanitizedImagePath,
   sanitizedUpscaledImagePath,
@@ -8,162 +19,108 @@ const LensViewer = ({
   sanitizedImagePath: string;
   sanitizedUpscaledImagePath: string;
 }) => {
-  const originalImageContainerRef = useRef<HTMLDivElement>(null);
-  const originalImageRef = useRef<HTMLImageElement>(null);
-
-  const [hoverPosition, setHoverPosition] = useState({
-    relativeMouseX: 0, // To show the lens horizontally within the image
-    mouseY: 0, // To show the lens vertically in the viewport
-    relativeMouseXPercent: 0,
-    relativeMouseYPercent: 0,
-    originalImageMouseX: 0,
-    originalImageMouseY: 0,
-  });
-  const zoomLevel = 4;
-
   const t = useTranslation();
+  const original = usePyramid(sanitizedImagePath);
+  const result = usePyramid(sanitizedUpscaledImagePath);
+  /** Pointer in CSS px of the box, or null when it is off the image. */
+  const pointer = useRef<{ x: number; y: number } | null>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
+  const markRef = useRef<HTMLDivElement>(null);
+  const beforeRef = useRef<HTMLCanvasElement>(null);
+  const afterRef = useRef<HTMLCanvasElement>(null);
+  const announced = useRef(false);
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!originalImageRef.current || !originalImageContainerRef.current) return;
-
-    const containerRect =
-      originalImageContainerRef.current.getBoundingClientRect();
-
-    // Image w-h is actually equal to container w-h, even in object-fit: contain
-    let viewportImageWidth = originalImageRef.current.width;
-    let viewportImageHeight = originalImageRef.current.height;
-    let imageTop = 0;
-    const mouseX = e.clientX;
-    const mouseY = e.clientY;
-    const containerHeight = containerRect.height;
-    const containerLeft = containerRect.left; // Since sidebar pushes the container to the right
-    const containerTop = containerRect.top;
-
-    // Image is width-constrained
-    const originalImageAspectRatio =
-      originalImageRef.current.naturalWidth /
-      originalImageRef.current.naturalHeight;
-    viewportImageHeight = viewportImageWidth / originalImageAspectRatio;
-    // Divide by 2 because image is centered
-    imageTop = (containerHeight - viewportImageHeight) / 2;
-
-    // Find relative mouse position within the image
-    const relativeMouseX = mouseX - containerLeft;
-    const relativeMouseY = mouseY - imageTop;
-
-    // Check if the mouse is within the actual image boundaries
-    const isWithinImage =
-      relativeMouseX >= 0 &&
-      relativeMouseX <= viewportImageWidth &&
-      relativeMouseY >= 0 &&
-      relativeMouseY <= viewportImageHeight;
-
-    if (!isWithinImage) {
-      // Hide the lens if the mouse is outside the image
-      setHoverPosition({
-        relativeMouseXPercent: -1000,
-        relativeMouseYPercent: -1000,
-        relativeMouseX: -1000,
-        mouseY: -1000,
-        originalImageMouseX: -1000,
-        originalImageMouseY: -1000,
-      });
-      return;
+  const { boxRef, canvasRef, schedule } = useCanvasSurface((ctx, w, h) => {
+    const o = original.pyramid;
+    if (!o) return;
+    const fit = fitIn({ w: o.width, h: o.height }, { w, h });
+    o.draw(ctx, { x: 0, y: 0, w: o.width, h: o.height }, { x: fit.x, y: fit.y, w: fit.w, h: fit.h });
+    if (!announced.current) {
+      announced.current = true;
+      window.dispatchEvent(new Event("viewer-drawn"));
     }
 
-    // Find image-relative mouse position as percentage
-    const relativeMouseXPercent = (relativeMouseX / viewportImageWidth) * 100;
-    const relativeMouseYPercent = (relativeMouseY / viewportImageHeight) * 100;
+    const p = pointer.current;
+    const inside = p && p.x >= fit.x && p.x <= fit.x + fit.w && p.y >= fit.y && p.y <= fit.y + fit.h;
+    if (popupRef.current) popupRef.current.style.display = inside ? "flex" : "none";
+    if (markRef.current) markRef.current.style.display = inside ? "block" : "none";
+    if (!inside || !p) return;
 
-    // Find the pixel position within the image relative to the original image
-    const bgPosX =
-      (relativeMouseX / viewportImageWidth) *
-      originalImageRef.current.naturalWidth;
-    const bgPosY =
-      (relativeMouseY / viewportImageHeight) *
-      originalImageRef.current.naturalHeight;
+    // The spot under the pointer, in the original's px: BOX / ZOOM px square around it.
+    const side = BOX / ZOOM;
+    const u = (p.x - fit.x) / fit.scale;
+    const v = (p.y - fit.y) / fit.scale;
+    const src = { x: u - side / 2, y: v - side / 2, w: side, h: side };
+    const mark = side * fit.scale;
+    if (markRef.current) {
+      markRef.current.style.transform = `translate(${p.x - mark / 2}px, ${p.y - mark / 2}px)`;
+      markRef.current.style.width = markRef.current.style.height = `${mark}px`;
+    }
+    if (popupRef.current) {
+      // Below the pointer, kept inside the box.
+      const left = Math.min(Math.max(p.x - BOX, 8), w - 2 * BOX - 8);
+      const top = p.y + mark / 2 + 12 + BOX > h ? p.y - mark / 2 - 12 - BOX - 22 : p.y + mark / 2 + 12;
+      popupRef.current.style.transform = `translate(${left}px, ${top}px)`;
+    }
+    const dpr = window.devicePixelRatio || 1;
+    const lens = (canvas: HTMLCanvasElement | null, draw: (c: CanvasRenderingContext2D) => void) => {
+      const c = canvas?.getContext("2d");
+      if (!canvas || !c) return;
+      const px = Math.round(BOX * dpr);
+      if (canvas.width !== px) canvas.width = canvas.height = px;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.fillStyle = "#0b0b0d";
+      c.fillRect(0, 0, px, px);
+      draw(c);
+    };
+    const dst = { x: 0, y: 0, w: Math.round(BOX * dpr), h: Math.round(BOX * dpr) };
+    lens(beforeRef.current, (c) => o.draw(c, src, dst, true));
+    const r = result.pyramid;
+    if (r) {
+      const k = r.width / o.width;
+      lens(afterRef.current, (c) => r.draw(c, { x: src.x * k, y: src.y * k, w: src.w * k, h: src.h * k }, dst));
+    }
+  });
 
-    setHoverPosition({
-      relativeMouseXPercent,
-      relativeMouseYPercent,
-      relativeMouseX,
-      mouseY,
-      originalImageMouseX: bgPosX,
-      originalImageMouseY: bgPosY,
-    });
+  useEffect(schedule, [schedule, original.version, result.version]);
+  useEffect(() => {
+    announced.current = false;
+  }, [sanitizedImagePath]);
+
+  const onPointerMove = (e: React.PointerEvent) => {
+    const r = boxRef.current!.getBoundingClientRect();
+    pointer.current = { x: e.clientX - r.left, y: e.clientY - r.top };
+    schedule();
+  };
+  const onPointerLeave = () => {
+    pointer.current = null;
+    schedule();
   };
 
-  const originalImage = useMemo(
-    () => sanitizedImagePath,
-    [sanitizedImagePath],
-  );
-  const upscaledImage = useMemo(
-    () => sanitizedUpscaledImagePath,
-    [sanitizedUpscaledImagePath],
-  );
-
   return (
-    <div className="group relative flex h-full flex-col items-center">
-      {/* Main image container */}
-      <div
-        className="relative h-full w-full cursor-crosshair"
-        ref={originalImageContainerRef}
-      >
-        <img
-          src={originalImage}
-          alt={t("APP.SLIDER.ORIGINAL_TITLE")}
-          className="h-full w-full object-contain"
-          onMouseMove={handleMouseMove}
-          ref={originalImageRef}
-        />
-        {/* Lens */}
-        <div
-          className="pointer-events-none absolute hidden cursor-cell border border-primary bg-black/10 group-hover:block"
-          style={{
-            left: `${hoverPosition.relativeMouseX}px`,
-            top: `${hoverPosition.mouseY}px`,
-            transform: "translate(-50%, -50%)",
-            height: `48px`,
-            width: `48px`,
-          }}
-        />
-      </div>
-
-      {/* Enlarged views for original and upscaled images */}
-      <div
-        className="pointer-events-none absolute hidden group-hover:flex"
-        style={{
-          left: `${hoverPosition.relativeMouseX}px`,
-          top: `${hoverPosition.mouseY + 25}px`,
-          transform: "translate(-50%, 0)",
-        }}
-      >
-        {/* ORIGINAL IMAGE */}
-        <div
-          className="relative h-48 w-48 border border-gray-300 bg-cover bg-no-repeat"
-          style={{
-            backgroundImage: `url(${originalImage})`,
-            backgroundPosition: `-${hoverPosition.originalImageMouseX * zoomLevel - 96}px -${hoverPosition.originalImageMouseY * zoomLevel - 96}px`,
-            backgroundSize: `${originalImageRef.current?.naturalWidth * zoomLevel}px ${originalImageRef.current?.naturalHeight * zoomLevel}px`,
-          }}
-        >
-          <span className="absolute bottom-0 w-full bg-black bg-opacity-60 px-2 py-1 text-center text-xs text-white">
-            Original
-          </span>
-        </div>
-        {/* UPSCALED IMAGE */}
-        <div
-          className="relative h-48 w-48 border border-gray-300 bg-cover bg-no-repeat"
-          style={{
-            backgroundImage: `url(${upscaledImage})`,
-            backgroundPosition: `-${hoverPosition.originalImageMouseX * zoomLevel - 96}px -${hoverPosition.originalImageMouseY * zoomLevel - 96}px`,
-            backgroundSize: `${originalImageRef.current?.naturalWidth * zoomLevel}px ${originalImageRef.current?.naturalHeight * zoomLevel}px`,
-          }}
-        >
-          <span className="absolute bottom-0 w-full bg-black bg-opacity-60 px-2 py-1 text-center text-xs text-white">
-            {t("APP.SLIDER.UPSCAYLED_TITLE")}
-          </span>
-        </div>
+    <div
+      ref={boxRef}
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
+      className="relative h-full w-full cursor-crosshair overflow-hidden select-none"
+    >
+      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-label={t("APP.SLIDER.ORIGINAL_TITLE")} />
+      {!original.pyramid && (
+        <p className="ss-viewer-notice absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2" role="status">
+          {original.error ? t("APP.VIEWER.ERROR") : t("APP.VIEWER.LOADING")}
+        </p>
+      )}
+      <div ref={markRef} className="ss-lens-mark pointer-events-none absolute top-0 left-0" style={{ display: "none" }} />
+      <div ref={popupRef} className="pointer-events-none absolute top-0 left-0 gap-2" style={{ display: "none" }}>
+        {[
+          [beforeRef, t("APP.SLIDER.ORIGINAL_TITLE")],
+          [afterRef, t("APP.SLIDER.UPSCAYLED_TITLE")],
+        ].map(([ref, label]) => (
+          <figure key={label as string} className="ss-lens-box relative">
+            <canvas ref={ref as React.RefObject<HTMLCanvasElement>} style={{ width: BOX, height: BOX }} className="block" />
+            <figcaption className="ss-compare-label absolute bottom-2 left-1/2 -translate-x-1/2">{label as string}</figcaption>
+          </figure>
+        ))}
       </div>
     </div>
   );

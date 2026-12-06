@@ -100,19 +100,15 @@ const MainContent = ({
   // DRAG AND DROP HANDLERS
   const handleDragEnter = (e) => {
     e.preventDefault();
-    console.log("drag enter");
   };
   const handleDragLeave = (e) => {
     e.preventDefault();
-    console.log("drag leave");
   };
   const handleDragOver = (e) => {
     e.preventDefault();
-    console.log("drag over");
   };
 
-  const openFolderHandler = (e) => {
-    const logit = useLogger();
+  const openFolderHandler = () => {
     logit("OPEN_FOLDER: ", upscaledBatchFolderPath);
     api.openFolder(upscaledBatchFolderPath);
   };

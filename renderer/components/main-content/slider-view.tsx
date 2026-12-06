@@ -1,7 +1,8 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ReactCompareSlider } from "react-compare-slider";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Maximize2, Minus, Plus } from "lucide-react";
 import { CompareHandle } from "./compare-handle";
+import { fitIn, useCanvasSurface } from "./image-canvas";
+import { usePyramid, type Pyramid } from "@/lib/image-pyramid";
 import useTranslation from "../hooks/use-translation";
 
 /** Zoom, relative to the whole image fitting the view (1 = fit = "100%"), and the pan in px. */
@@ -15,10 +16,13 @@ const MAX_PIXEL_ZOOM = 4;
 const STEP = 1.25;
 
 /**
- * The before/after comparison of a finished upscale. It opens with the whole image in view
- * (100%); the wheel zooms where the pointer is, a drag pans, and the toolbar has zoom out,
- * zoom in, fit and actual pixels (1:1). Both images share one view, so they stay aligned.
- * Only the handle moves the divider, so a drag on the image always pans.
+ * The before/after comparison of a finished upscale, drawn on one canvas: the original left of
+ * the divider, the result right of it. It opens with the whole image in view (100%); the wheel
+ * zooms where the pointer is, a drag pans, and the toolbar has zoom out, zoom in, fit and actual
+ * pixels (1:1). The divider moves by its handle or the arrow keys.
+ *
+ * Input only updates refs and asks for one draw per frame; the images are drawn from a pyramid of
+ * tiles (lib/image-pyramid), so the cost follows the size of the window, not of the image.
  */
 const SliderView = ({
   sanitizedImagePath,
@@ -28,69 +32,124 @@ const SliderView = ({
   sanitizedUpscaledImagePath: string;
 }) => {
   const t = useTranslation();
-  const boxRef = useRef<HTMLDivElement>(null);
-  const [box, setBox] = useState({ w: 0, h: 0 });
-  const [natural, setNatural] = useState({ w: 0, h: 0 });
-  const [view, setView] = useState<View>(FIT);
+  const original = usePyramid(sanitizedImagePath);
+  const result = usePyramid(sanitizedUpscaledImagePath);
+
+  const view = useRef<View>(FIT);
+  const divider = useRef(0.5);
+  const handleRef = useRef<HTMLDivElement>(null);
+  const [percent, setPercent] = useState(100);
+  const [zoomed, setZoomed] = useState(false);
   const [panning, setPanning] = useState(false);
-  const drag = useRef<{ id: number; x: number; y: number } | null>(null);
+  const drag = useRef<{ id: number; x: number; y: number; mode: "pan" | "divider" } | null>(null);
+  const announced = useRef(false);
 
-  useLayoutEffect(() => {
-    const el = boxRef.current;
-    if (!el) return;
-    const measure = () => setBox({ w: el.clientWidth, h: el.clientHeight });
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
+  /** Geometry of the result in a box of w × h, from what is loaded now. */
+  const geometry = (w: number, h: number) => {
+    const natural = result.pyramid ? { w: result.pyramid.width, h: result.pyramid.height } : { w: 0, h: 0 };
+    const fitted = fitIn(natural, { w, h });
+    const actualPixels = fitted.scale > 0 ? 1 / fitted.scale : 1;
+    return {
+      fitted,
+      actualPixels,
+      maxZoom: Math.max(MAX_FIT_ZOOM, actualPixels * MAX_PIXEL_ZOOM),
+      // Out as far as the fit, or to actual pixels when a small image is enlarged to fit.
+      minZoom: Math.min(1, actualPixels),
+    };
+  };
 
-  // A new result opens fitted again.
-  useEffect(() => setView(FIT), [sanitizedUpscaledImagePath]);
+  const { boxRef, canvasRef, size, schedule } = useCanvasSurface((ctx, w, h) => {
+    const v = view.current;
+    const split = Math.round(divider.current * w);
+    const dpr = window.devicePixelRatio || 1;
+    const paint = (p: Pyramid | null, from: number, to: number) => {
+      if (!p || to <= from) return;
+      const fit = fitIn({ w: p.width, h: p.height }, { w, h });
+      const s = fit.scale * v.zoom; // CSS px per image px
+      const x0 = fit.x * v.zoom + v.x;
+      const y0 = fit.y * v.zoom + v.y;
+      // The part of the image inside [from, to] × [0, h].
+      const u0 = Math.max(0, (from - x0) / s);
+      const u1 = Math.min(p.width, (to - x0) / s);
+      const t0 = Math.max(0, -y0 / s);
+      const t1 = Math.min(p.height, (h - y0) / s);
+      if (u1 <= u0 || t1 <= t0) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(from, 0, to - from, h);
+      ctx.clip();
+      p.draw(
+        ctx,
+        { x: u0, y: t0, w: u1 - u0, h: t1 - t0 },
+        { x: x0 + u0 * s, y: y0 + t0 * s, w: (u1 - u0) * s, h: (t1 - t0) * s },
+        s * dpr >= 2,
+      );
+      ctx.restore();
+    };
+    paint(original.pyramid, 0, split);
+    paint(result.pyramid, split, w);
 
-  // Where the fitted image sits in the box (object-fit: contain).
-  const fitScale = natural.w && box.w ? Math.min(box.w / natural.w, box.h / natural.h) : 1;
-  const fitted = { w: natural.w * fitScale, h: natural.h * fitScale };
-  const offset = { x: (box.w - fitted.w) / 2, y: (box.h - fitted.h) / 2 };
-  /** Zoom at which one image pixel is one screen pixel. */
-  const actualPixels = fitScale > 0 ? 1 / fitScale : 1;
-  const maxZoom = Math.max(MAX_FIT_ZOOM, actualPixels * MAX_PIXEL_ZOOM);
-  /** Out as far as the fit, or to actual pixels when a small image is enlarged to fit. */
-  const minZoom = Math.min(1, actualPixels);
+    if (handleRef.current) {
+      handleRef.current.style.left = `${split}px`;
+      handleRef.current.setAttribute("aria-valuenow", String(Math.round(divider.current * 100)));
+    }
+    const next = Math.round(v.zoom * 100);
+    setPercent((p) => (p === next ? p : next));
+    setZoomed((z) => (z === v.zoom > 1.001 ? z : v.zoom > 1.001));
+    if (result.pyramid && !announced.current) {
+      announced.current = true;
+      window.dispatchEvent(new Event("viewer-drawn"));
+    }
+  });
 
   /** Keeps the image covering the view when it is larger than it, centred when it is smaller. */
   const clamp = useCallback(
     (v: View): View => {
+      const { fitted, maxZoom, minZoom } = geometry(size.w, size.h);
       if (!fitted.w || !fitted.h) return FIT; // not loaded yet
       const zoom = Math.min(maxZoom, Math.max(minZoom, v.zoom));
-      // On one axis: the picture starts `start` px into the box and is `size` px long when fitted.
-      // Zoomed, its near edge lands at start * zoom + pan.
-      const axis = (pan: number, size: number, start: number, room: number) => {
-        const scaled = size * zoom;
+      // On one axis: the picture starts `start` px into the box and is `length` px long when
+      // fitted. Zoomed, its near edge lands at start * zoom + pan.
+      const axis = (pan: number, length: number, start: number, room: number) => {
+        const scaled = length * zoom;
         const edge = start * zoom + pan;
         // Smaller than the view: centred. Larger: no gap at either side.
         const wanted = scaled <= room ? (room - scaled) / 2 : Math.min(0, Math.max(room - scaled, edge));
         return wanted - start * zoom;
       };
-      return { zoom, x: axis(v.x, fitted.w, offset.x, box.w), y: axis(v.y, fitted.h, offset.y, box.h) };
+      return { zoom, x: axis(v.x, fitted.w, fitted.x, size.w), y: axis(v.y, fitted.h, fitted.y, size.h) };
     },
-    [maxZoom, minZoom, fitted.w, fitted.h, offset.x, offset.y, box.w, box.h],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [size.w, size.h, result.pyramid],
+  );
+
+  const setView = useCallback(
+    (v: View) => {
+      view.current = clamp(v);
+      schedule();
+    },
+    [clamp, schedule],
   );
 
   /** Zooms to `zoom`, keeping the point (px, py) of the box where it is. */
   const zoomAt = useCallback(
-    (zoom: number, px = box.w / 2, py = box.h / 2) => {
-      setView((v) => {
-        const next = Math.min(maxZoom, Math.max(minZoom, zoom));
-        const k = next / v.zoom;
-        return clamp({ zoom: next, x: px - (px - v.x) * k, y: py - (py - v.y) * k });
-      });
+    (zoom: number, px = size.w / 2, py = size.h / 2) => {
+      const { maxZoom, minZoom } = geometry(size.w, size.h);
+      const v = view.current;
+      const next = Math.min(maxZoom, Math.max(minZoom, zoom));
+      const k = next / v.zoom;
+      setView({ zoom: next, x: px - (px - v.x) * k, y: py - (py - v.y) * k });
     },
-    [box.w, box.h, maxZoom, minZoom, clamp],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [size.w, size.h, result.pyramid, setView],
   );
 
-  // A resized window or a newly loaded image: keep the view inside the new bounds.
-  useEffect(() => setView((v) => clamp(v)), [clamp]);
+  // A new result opens fitted again; a resize or a finer level keeps the view in bounds and redraws.
+  useEffect(() => {
+    view.current = FIT;
+    announced.current = false;
+  }, [sanitizedUpscaledImagePath]);
+  useEffect(() => setView(view.current), [setView, original.version, result.version]);
 
   // The wheel zooms where the pointer is. (A non-passive listener, so the page does not scroll.)
   useEffect(() => {
@@ -99,74 +158,74 @@ const SliderView = ({
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       const r = el.getBoundingClientRect();
-      const factor = Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018));
-      setView((v) => {
-        const next = Math.min(maxZoom, Math.max(minZoom, v.zoom * factor));
-        const k = next / v.zoom;
-        const px = e.clientX - r.left;
-        const py = e.clientY - r.top;
-        return clamp({ zoom: next, x: px - (px - v.x) * k, y: py - (py - v.y) * k });
-      });
+      zoomAt(view.current.zoom * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)), e.clientX - r.left, e.clientY - r.top);
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
-  }, [maxZoom, minZoom, clamp]);
+  }, [boxRef, zoomAt]);
 
-  // Keys, while the pointer or focus is on the viewer: + and - zoom, 0 fits, 1 shows actual pixels.
+  const { actualPixels, maxZoom, minZoom } = geometry(size.w, size.h);
+
+  // Keys, while the viewer has focus: + and - zoom, 0 fits, 1 shows actual pixels.
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "+" || e.key === "=") zoomAt(view.zoom * STEP);
-    else if (e.key === "-" || e.key === "_") zoomAt(view.zoom / STEP);
+    if ((e.target as HTMLElement).closest("[data-viewer-control], [role='slider']")) return;
+    if (e.key === "+" || e.key === "=") zoomAt(view.current.zoom * STEP);
+    else if (e.key === "-" || e.key === "_") zoomAt(view.current.zoom / STEP);
     else if (e.key === "0") setView(FIT);
     else if (e.key === "1") zoomAt(actualPixels);
     else return;
     e.preventDefault();
   };
 
+  // The divider's keys: arrows move it (with Shift, further), Home and End go to the sides.
+  const onHandleKey = (e: React.KeyboardEvent) => {
+    const step = e.shiftKey ? 0.1 : 0.02;
+    const at = divider.current;
+    const next =
+      e.key === "ArrowLeft" ? at - step : e.key === "ArrowRight" ? at + step : e.key === "Home" ? 0 : e.key === "End" ? 1 : null;
+    if (next === null) return;
+    e.preventDefault();
+    divider.current = Math.min(1, Math.max(0, next));
+    schedule();
+  };
+
   const onPointerDown = (e: React.PointerEvent) => {
-    if (e.button !== 0 || (e.target as HTMLElement).closest("[data-viewer-control], .ss-compare-handle")) return;
-    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    if (e.button !== 0 || (e.target as HTMLElement).closest("[data-viewer-control]")) return;
+    const onHandle = !!(e.target as HTMLElement).closest("[role='slider']");
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, mode: onHandle ? "divider" : "pan" };
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    setPanning(true);
+    if (!onHandle) setPanning(true);
   };
   const onPointerMove = (e: React.PointerEvent) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
-    const dx = e.clientX - d.x;
-    const dy = e.clientY - d.y;
+    if (d.mode === "divider") {
+      const r = boxRef.current!.getBoundingClientRect();
+      divider.current = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      schedule();
+      return;
+    }
+    const v = view.current;
+    setView({ ...v, x: v.x + e.clientX - d.x, y: v.y + e.clientY - d.y });
     d.x = e.clientX;
     d.y = e.clientY;
-    setView((v) => clamp({ ...v, x: v.x + dx, y: v.y + dy }));
   };
-  const endPan = (e: React.PointerEvent) => {
+  const endDrag = (e: React.PointerEvent) => {
     if (drag.current?.id !== e.pointerId) return;
     drag.current = null;
     setPanning(false);
   };
 
-  // Double-click: fit when zoomed in, else actual pixels (or 2× for a small image) where it was clicked.
+  // Double-click: fit when zoomed, else actual pixels (or 2× for a small image) where it was clicked.
   const onDoubleClick = (e: React.MouseEvent) => {
     e.stopPropagation(); // the page behind opens the image picker on a double-click
-    if ((e.target as HTMLElement).closest("[data-viewer-control]")) return;
-    if (Math.abs(view.zoom - 1) > 0.01) return setView(FIT);
+    if ((e.target as HTMLElement).closest("[data-viewer-control], [role='slider']")) return;
+    if (Math.abs(view.current.zoom - 1) > 0.01) return setView(FIT);
     const r = boxRef.current!.getBoundingClientRect();
     zoomAt(actualPixels > 1.05 ? actualPixels : 2, e.clientX - r.left, e.clientY - r.top);
   };
 
-  const transform = `translate(${view.x}px, ${view.y}px) scale(${view.zoom})`;
-  const layer = (src: string, alt: string, onLoad?: (e: React.SyntheticEvent<HTMLImageElement>) => void) => (
-    <div className="absolute inset-0 overflow-hidden">
-      <img
-        src={src}
-        alt={alt}
-        onLoad={onLoad}
-        draggable={false}
-        style={{ transform, transformOrigin: "0 0", imageRendering: view.zoom * fitScale >= 2 ? "pixelated" : "auto" }}
-        className="h-full w-full object-contain select-none"
-      />
-    </div>
-  );
-
-  const percent = Math.round(view.zoom * 100);
+  const zoom = percent / 100;
 
   return (
     <div
@@ -176,30 +235,35 @@ const SliderView = ({
       onKeyDown={onKeyDown}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
-      onPointerUp={endPan}
-      onPointerCancel={endPan}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
       onDoubleClick={onDoubleClick}
-      className={`relative h-screen w-full overflow-hidden outline-none ${view.zoom > 1.001 ? (panning ? "cursor-grabbing" : "cursor-grab") : ""}`}
+      className={`relative h-screen w-full touch-none overflow-hidden outline-none select-none ${zoomed ? (panning ? "cursor-grabbing" : "cursor-grab") : ""}`}
     >
-      <ReactCompareSlider
-        onlyHandleDraggable
-        itemOne={
-          <>
-            {layer(sanitizedImagePath, t("APP.SLIDER.ORIGINAL_TITLE"))}
-            <p className="ss-compare-label absolute bottom-4 left-4 z-10">{t("APP.SLIDER.ORIGINAL_TITLE")}</p>
-          </>
-        }
-        itemTwo={
-          <>
-            {layer(sanitizedUpscaledImagePath, t("APP.SLIDER.UPSCAYLED_TITLE"), (e) =>
-              setNatural({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight }),
-            )}
-            <p className="ss-compare-label absolute right-4 bottom-4 z-10">{t("APP.SLIDER.UPSCAYLED_TITLE")}</p>
-          </>
-        }
-        handle={<CompareHandle />}
-        className="h-full w-full"
-      />
+      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden />
+      {!result.pyramid && (
+        <p className="ss-viewer-notice absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2" role="status">
+          {result.error ? t("APP.VIEWER.ERROR") : t("APP.VIEWER.LOADING")}
+        </p>
+      )}
+
+      <p className="ss-compare-label absolute bottom-4 left-4 z-10">{t("APP.SLIDER.ORIGINAL_TITLE")}</p>
+      <p className="ss-compare-label absolute right-4 bottom-4 z-10">{t("APP.SLIDER.UPSCAYLED_TITLE")}</p>
+
+      <div
+        ref={handleRef}
+        role="slider"
+        tabIndex={0}
+        aria-label={t("APP.VIEWER.DIVIDER")}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={50}
+        onKeyDown={onHandleKey}
+        className="absolute top-0 z-10 h-full -translate-x-1/2 outline-none"
+        style={{ left: "50%" }}
+      >
+        <CompareHandle />
+      </div>
 
       <div
         data-viewer-control=""
@@ -207,18 +271,18 @@ const SliderView = ({
         aria-label={t("APP.VIEWER.TOOLBAR")}
         className="ss-viewer-toolbar absolute top-4 left-1/2 z-20 flex -translate-x-1/2 items-center"
       >
-        <button type="button" onClick={() => zoomAt(view.zoom / STEP)} disabled={view.zoom <= minZoom + 0.001} aria-label={t("APP.VIEWER.ZOOM_OUT")} title={`${t("APP.VIEWER.ZOOM_OUT")} (−)`}>
+        <button type="button" onClick={() => zoomAt(view.current.zoom / STEP)} disabled={zoom <= minZoom + 0.005} aria-label={t("APP.VIEWER.ZOOM_OUT")} title={`${t("APP.VIEWER.ZOOM_OUT")} (−)`}>
           <Minus aria-hidden />
         </button>
         <output className="ss-viewer-zoom" aria-live="polite">{percent}%</output>
-        <button type="button" onClick={() => zoomAt(view.zoom * STEP)} disabled={view.zoom >= maxZoom} aria-label={t("APP.VIEWER.ZOOM_IN")} title={`${t("APP.VIEWER.ZOOM_IN")} (+)`}>
+        <button type="button" onClick={() => zoomAt(view.current.zoom * STEP)} disabled={zoom >= maxZoom - 0.005} aria-label={t("APP.VIEWER.ZOOM_IN")} title={`${t("APP.VIEWER.ZOOM_IN")} (+)`}>
           <Plus aria-hidden />
         </button>
         <span className="ss-viewer-sep" aria-hidden />
-        <button type="button" onClick={() => setView(FIT)} aria-pressed={Math.abs(view.zoom - 1) < 0.001} aria-label={t("APP.VIEWER.FIT")} title={`${t("APP.VIEWER.FIT")} (0)`}>
+        <button type="button" onClick={() => setView(FIT)} aria-pressed={Math.abs(zoom - 1) < 0.005} aria-label={t("APP.VIEWER.FIT")} title={`${t("APP.VIEWER.FIT")} (0)`}>
           <Maximize2 aria-hidden />
         </button>
-        <button type="button" className="ss-viewer-text" onClick={() => zoomAt(actualPixels)} aria-pressed={Math.abs(view.zoom - actualPixels) < 0.01} aria-label={t("APP.VIEWER.ACTUAL_PIXELS")} title={`${t("APP.VIEWER.ACTUAL_PIXELS")} (1)`}>
+        <button type="button" onClick={() => zoomAt(actualPixels)} aria-pressed={Math.abs(zoom - actualPixels) < 0.01} aria-label={t("APP.VIEWER.ACTUAL_PIXELS")} title={`${t("APP.VIEWER.ACTUAL_PIXELS")} (1)`}>
           1:1
         </button>
       </div>

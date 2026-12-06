@@ -10,11 +10,10 @@ export function InputTileSize() {
   return (
     <div>
       <div className="flex flex-col gap-1">
-        <p className="text-sm font-medium">
+        <p className="ss-setting-title">
           {t("SETTINGS.CUSTOM_TILE_SIZE.TITLE")}
         </p>
         <p className="text-xs text-base-content/80">
-          <br />
           {t("SETTINGS.CUSTOM_TILE_SIZE.DESCRIPTION")}
         </p>
       </div>
@@ -30,7 +29,7 @@ export function InputTileSize() {
             setTileSize(Number.isFinite(value) && value >= 0 ? value : DEFAULT_TILE_SIZE);
           }}
           placeholder={String(DEFAULT_TILE_SIZE)}
-          className="ss-input [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="ss-input w-36 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
       </div>
     </div>

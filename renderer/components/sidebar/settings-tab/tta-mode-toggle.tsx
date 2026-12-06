@@ -9,7 +9,7 @@ const TTAModeToggle = () => {
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-sm font-medium">{t("SETTINGS.TTA_MODE.TITLE")}</p>
+      <p className="ss-setting-title">{t("SETTINGS.TTA_MODE.TITLE")}</p>
       <p className="text-xs text-base-content/80">
         {t("SETTINGS.TTA_MODE.DESCRIPTION")}
       </p>

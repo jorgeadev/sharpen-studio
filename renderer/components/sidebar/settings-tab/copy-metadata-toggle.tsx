@@ -38,7 +38,7 @@ const CopyMetadataToggle = ({ saveImageAs, setExportType }: CopyMetadataTogglePr
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-sm font-medium" id="copy-metadata-title">
+      <p className="ss-setting-title" id="copy-metadata-title">
         {t("SETTINGS.COPY_METADATA.TITLE")}
       </p>
       <p className="text-xs text-base-content/80" id="copy-metadata-description">

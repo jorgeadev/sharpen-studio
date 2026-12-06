@@ -23,7 +23,7 @@ const AutoUpdateToggle = () => {
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-sm font-medium">{t("SETTINGS.AUTO_UPDATE.TITLE")}</p>
+      <p className="ss-setting-title">{t("SETTINGS.AUTO_UPDATE.TITLE")}</p>
       <p className="text-xs text-base-content/80">
         {t("SETTINGS.AUTO_UPDATE.DESCRIPTION")}
       </p>

@@ -34,7 +34,7 @@ export function SelectImageScale({
             )}
           </>
         ) : (
-          <p className="text-sm font-medium">
+          <p className="ss-setting-title">
             {t("SETTINGS.IMAGE_SCALE.TITLE")} ({scale}X){" "}
             {useCustomWidth && "DISABLED"}
           </p>

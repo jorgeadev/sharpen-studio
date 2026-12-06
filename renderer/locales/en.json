@@ -28,12 +28,12 @@
     },
     "CUSTOM_INPUT_RESOLUTION": {
       "TITLE": "CUSTOM OUTPUT WIDTH",
-      "RESTART": "REQUIRES RESTART",
+      "RESTART": "Takes effect after a restart.",
       "DESCRIPTION": "Use a custom width for the output images. The height will be adjusted automatically. Enabling this will override the scale setting."
     },
     "GPU_ID_INPUT": {
       "TITLE": "GPU ID",
-      "DESCRIPTION": "Please read the Sharpen Studio documentation for more information.",
+      "DESCRIPTION": "Which graphics card to use, by its number in the list below. Leave it empty to use the first one.",
       "ADDITIONAL_DESCRIPTION": "Enable performance mode on Windows for better results.",
       "PLACEHOLDER": "Default (0)",
       "DEVICES": "Graphics cards found"
@@ -69,8 +69,8 @@
       "DESCRIPTION": "If enabled, Sharpen Studio will process the image again instead of loading it directly."
     },
     "RESET_SETTINGS": {
-      "BUTTON_TITLE": "RESET SETTINGS",
-      "ALERT": "Sharpen Studio has been reset. Please restart the app."
+      "BUTTON_TITLE": "Reset settings",
+      "ALERT": "Settings reset. Restart Sharpen Studio to finish."
     },
     "SAVE_OUTPUT_FOLDER": {
       "TITLE": "SAVE OUTPUT FOLDER",
@@ -100,10 +100,16 @@
     },
     "TTA_MODE": {
       "TITLE": "TTA Mode",
-      "DESCRIPTION": "Enable Test Time Augmentation for better results, such as removing artifacts BUT this will increase the processing time by 8x!"
+      "DESCRIPTION": "Runs the model on flipped and rotated copies of the image and averages them. Slightly cleaner results, but about 8 times slower."
     },
     "SYSTEM_INFO": {
-      "TITLE": "System Info"
+      "TITLE": "System Info",
+      "ARCH": "Architecture",
+      "CPUCOUNT": "CPU cores",
+      "GPU": "Graphics card",
+      "PLATFORM": "Platform",
+      "RELEASE": "System",
+      "SHELL": "App shell"
     },
     "ABOUT": {
       "TITLE": "ABOUT",

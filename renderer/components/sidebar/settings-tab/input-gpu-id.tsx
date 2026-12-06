@@ -16,7 +16,7 @@ export function InputGpuId({ gpuId, handleGpuIdChange }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor="gpu-id" className="text-sm font-medium">{t("SETTINGS.GPU_ID_INPUT.TITLE")}</label>
+      <label htmlFor="gpu-id" className="ss-setting-title">{t("SETTINGS.GPU_ID_INPUT.TITLE")}</label>
       <p className="text-xs text-base-content/80">
         {t("SETTINGS.GPU_ID_INPUT.DESCRIPTION")}
       </p>

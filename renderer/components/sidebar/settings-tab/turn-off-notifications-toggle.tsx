@@ -11,7 +11,7 @@ const TurnOffNotificationsToggle = () => {
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-sm font-medium">
+      <p className="ss-setting-title">
         {t("SETTINGS.TURN_OFF_NOTIFICATIONS.TITLE")}
       </p>
       <p className="text-xs text-base-content/80">

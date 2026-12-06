@@ -2,6 +2,7 @@ import { translationAtom } from "@/atoms/translations-atom";
 import { useAtomValue } from "jotai";
 import React from "react";
 import { Button } from "@/components/sharpen/controls";
+import { toast } from "@/components/sharpen/glass";
 
 export function ResetSettingsButton({
   hideLabel = false,
@@ -12,7 +13,7 @@ export function ResetSettingsButton({
   return (
     <div className="flex flex-col items-start gap-2">
       {!hideLabel && (
-        <p className="text-sm font-medium">
+        <p className="ss-setting-title">
           {t("SETTINGS.RESET_SETTINGS.BUTTON_TITLE")}
         </p>
       )}
@@ -20,7 +21,7 @@ export function ResetSettingsButton({
         
         onClick={async () => {
           localStorage.clear();
-          alert(t("SETTINGS.RESET_SETTINGS.ALERT"));
+          toast(t("SETTINGS.RESET_SETTINGS.ALERT"));
         }}>
         {t("SETTINGS.RESET_SETTINGS.BUTTON_TITLE")}
       </Button>

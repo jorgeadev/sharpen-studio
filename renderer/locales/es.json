@@ -28,12 +28,12 @@
     },
     "CUSTOM_INPUT_RESOLUTION": {
       "TITLE": "ANCHO DE SALIDA PERSONALIZADO",
-      "RESTART": "REQUIERE REINICIO",
+      "RESTART": "Se aplica después de reiniciar.",
       "DESCRIPTION": "Usa un ancho personalizado para las imágenes de salida. La altura se ajustará automáticamente. Al habilitar esto, se anulará la configuración de escala."
     },
     "GPU_ID_INPUT": {
       "TITLE": "ID de GPU",
-      "DESCRIPTION": "Consulta la documentación de Sharpen Studio para más información.",
+      "DESCRIPTION": "Qué tarjeta gráfica usar, por su número en la lista de abajo. Déjalo vacío para usar la primera.",
       "ADDITIONAL_DESCRIPTION": "Habilita el modo de rendimiento en Windows para obtener mejores resultados.",
       "PLACEHOLDER": "Predeterminada (0)",
       "DEVICES": "Tarjetas gráficas encontradas"
@@ -69,8 +69,8 @@
       "DESCRIPTION": "Si está activado, Sharpen Studio procesará la imagen de nuevo en lugar de cargarla directamente."
     },
     "RESET_SETTINGS": {
-      "BUTTON_TITLE": "RESTABLECER AJUSTES",
-      "ALERT": "Sharpen Studio se ha restablecido. Reinicia la aplicación."
+      "BUTTON_TITLE": "Restablecer ajustes",
+      "ALERT": "Ajustes restablecidos. Reinicia Sharpen Studio para terminar."
     },
     "SAVE_OUTPUT_FOLDER": {
       "TITLE": "GUARDAR CARPETA DE SALIDA",
@@ -100,10 +100,16 @@
     },
     "TTA_MODE": {
       "TITLE": "Modo TTA",
-      "DESCRIPTION": "Habilita la Aumentación en Tiempo de Prueba para obtener mejores resultados, como eliminar artefactos, ¡PERO esto aumentará el tiempo de procesamiento en 8x!"
+      "DESCRIPTION": "Ejecuta el modelo sobre copias volteadas y giradas de la imagen y las promedia. Resultados algo más limpios, pero unas 8 veces más lento."
     },
     "SYSTEM_INFO": {
-      "TITLE": "Información del sistema"
+      "TITLE": "Información del sistema",
+      "ARCH": "Arquitectura",
+      "CPUCOUNT": "Núcleos de CPU",
+      "GPU": "Tarjeta gráfica",
+      "PLATFORM": "Plataforma",
+      "RELEASE": "Sistema",
+      "SHELL": "Entorno de la app"
     },
     "ABOUT": {
       "TITLE": "ACERCA DE",

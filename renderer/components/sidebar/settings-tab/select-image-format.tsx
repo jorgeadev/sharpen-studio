@@ -18,7 +18,7 @@ export function SelectImageFormat({
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-row gap-1">
-        <p className="text-sm font-medium">
+        <p className="ss-setting-title">
           {t("SETTINGS.IMAGE_FORMAT.TITLE")}
         </p>
         {/* <p className="ss-badge ss-badge-accent text-[10px] font-medium">

@@ -15,13 +15,12 @@ export function InputCustomResolution() {
   return (
     <div>
       <div className="flex flex-col gap-1">
-        <p className="text-sm font-medium">
+        <p className="ss-setting-title">
           {t("SETTINGS.CUSTOM_INPUT_RESOLUTION.TITLE")}
         </p>
         <p className="text-xs text-base-content/80">
-          <b>{t("SETTINGS.CUSTOM_INPUT_RESOLUTION.RESTART")}</b>
-          <br />
-          {t("SETTINGS.CUSTOM_INPUT_RESOLUTION.DESCRIPTION")}
+          {t("SETTINGS.CUSTOM_INPUT_RESOLUTION.DESCRIPTION")}{" "}
+          <span className="text-[var(--ss-amber)]">{t("SETTINGS.CUSTOM_INPUT_RESOLUTION.RESTART")}</span>
         </p>
       </div>
       <div className="mt-2 flex items-center gap-2">
@@ -47,7 +46,7 @@ export function InputCustomResolution() {
           }}
           step="1"
           min="1"
-          className="ss-input h-7 w-32 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="ss-input w-36 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
       </div>
     </div>

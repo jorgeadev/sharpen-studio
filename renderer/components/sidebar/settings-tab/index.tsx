@@ -117,7 +117,7 @@ function SettingsTab({
       }}
     >
       <div className="flex flex-col gap-2">
-        <p className="text-sm font-medium uppercase">{t("SETTINGS.SUPPORT.TITLE")}</p>
+        <p className="ss-setting-title">{t("SETTINGS.SUPPORT.TITLE")}</p>
         <div className="flex flex-wrap gap-2">
           <Button asChild>
             <a

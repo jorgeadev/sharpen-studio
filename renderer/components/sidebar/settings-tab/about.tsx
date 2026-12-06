@@ -20,7 +20,7 @@ export function About() {
 
   return (
     <section className="flex flex-col gap-3" aria-labelledby="about-title">
-      <p id="about-title" className="text-sm font-medium">
+      <p id="about-title" className="ss-setting-title">
         {t("SETTINGS.ABOUT.TITLE")}
       </p>
       <div className="rounded-box border-base-content/10 flex flex-col gap-3 border p-4 text-xs leading-relaxed">

@@ -365,26 +365,49 @@
   text-transform: uppercase;
 }
 
-/* ---------------------------------------------------------- inputs (plain, hairline) */
+/* ---------------------------------------------------------- inputs
+   Same height and rounded ends as the glass controls beside them. Focus is
+   one amber border with a soft glow, never the global ring outside it too. */
 [data-theme="sharpen"] .ss-input,
 [data-theme="sharpen"] textarea {
-  height: 32px;
-  padding: 0 10px;
-  border: 1px solid var(--ss-line);
-  border-radius: 7px;
-  background-color: #0d0d10;
+  height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 999px;
+  background-color: rgb(255 255 255 / 0.035);
   color: #ecebe7;
-  font-size: 12px;
+  font-size: 14px;
   outline: none;
-  transition: border-color 0.15s;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    background-color 0.15s;
+}
+[data-theme="sharpen"] .ss-input::placeholder,
+[data-theme="sharpen"] textarea::placeholder {
+  color: rgb(255 255 255 / 0.38);
+}
+[data-theme="sharpen"] .ss-input:hover:not(:focus),
+[data-theme="sharpen"] textarea:hover:not(:focus) {
+  border-color: rgb(255 255 255 / 0.2);
 }
 [data-theme="sharpen"] textarea {
   height: auto;
-  padding: 8px 10px;
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
 }
 [data-theme="sharpen"] .ss-input:focus,
-[data-theme="sharpen"] textarea:focus {
+[data-theme="sharpen"] .ss-input:focus-visible,
+[data-theme="sharpen"] textarea:focus,
+[data-theme="sharpen"] textarea:focus-visible {
+  outline: none !important;
   border-color: var(--ss-amber);
+  background-color: rgb(255 255 255 / 0.05);
+  box-shadow: 0 0 0 3px rgb(226 178 105 / 0.16);
+}
+[data-theme="sharpen"] .ss-input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 [data-theme="sharpen"] .ss-link {
   color: var(--ss-amber);
@@ -672,4 +695,31 @@
 }
 [data-theme="sharpen"] .ss-status-error svg {
   color: rgb(248 113 113);
+}
+
+/* ---------------------------------------------------------- settings sections
+   One heading style whatever case the words are written in. */
+[data-theme="sharpen"] .ss-setting-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #ecebe7;
+}
+/* A quiet sunken panel for read-only blocks (log, system info). */
+[data-theme="sharpen"] .ss-panel {
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 14px;
+  background: rgb(0 0 0 / 0.28);
+  color: rgb(236 235 231 / 0.82);
+}
+
+/* The app is one screen: only its panels scroll, never the page. (Glass canvases
+   are drawn a little past their elements and would otherwise make the page taller
+   than the window, so scrolling past the end of the sidebar dragged the app up.) */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
 }

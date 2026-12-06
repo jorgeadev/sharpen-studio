@@ -18,12 +18,12 @@ export function CustomModelsFolderSelect({
 
   return (
     <div className="flex flex-col items-start gap-2">
-      <p className="text-sm font-medium">{t("SETTINGS.CUSTOM_MODELS.TITLE")}</p>
+      <p className="ss-setting-title">{t("SETTINGS.CUSTOM_MODELS.TITLE")}</p>
       <p className="text-xs text-base-content/80">
         {t("SETTINGS.CUSTOM_MODELS.DESCRIPTION")}{" "}
         <a
           href="https://github.com/upscayl/custom-models/blob/main/README.md"
-          className="ss-link uppercase"
+          className="ss-link"
           target="_blank"
         >
           {t("SETTINGS.CUSTOM_MODELS.LINK_TITLE")}

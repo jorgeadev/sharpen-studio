@@ -10,7 +10,7 @@ const OverwriteToggle = () => {
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-sm font-medium">
+      <p className="ss-setting-title">
         {t("SETTINGS.OVERWRITE_TOGGLE.TITLE")}
       </p>
       <p className="text-xs text-base-content/80">

@@ -63,7 +63,7 @@ const SelectModelDialog = () => {
                     <p className="font-semibold">
                       {t(`APP.MODEL_SELECTION.MODELS.${modelId}.NAME`)}
                     </p>
-                    <p className="text-base-content/70 mb-2 text-left leading-normal font-normal">
+                    <p className="text-base-content/70 mb-2 text-left text-sm leading-normal font-normal">
                       {t(`APP.MODEL_SELECTION.MODELS.${modelId}.DESCRIPTION`)}
                     </p>
                     <div className="relative h-52 w-full overflow-hidden rounded-xl">

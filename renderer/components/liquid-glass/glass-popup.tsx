@@ -938,7 +938,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
             drawDom(page.ctx, document.body, {
               origin: { left: box.L, top: box.T },
               region,
-              skip: (el) => el === host || el === content || el.hasAttribute('data-glass-skip'),
+              skip: skipInPicture,
               onStale: () => {
                 page.stale = true
                 repaint()
@@ -971,12 +971,21 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
     }
   }
 
+  /**
+   * What the glass leaves out of its picture of the page: itself, its surface, and anything marked
+   * `data-glass-skip`. Sharpen Studio edit: not a marked element the control sits inside (a dialog
+   * is marked so its own glass leaves it out); a select in a dialog pictures the dialog, not the
+   * page under it.
+   */
+  const skipInPicture = (el: Element) =>
+    el === host || el === content || (el.hasAttribute('data-glass-skip') && !(host && el.contains(host)))
+
   /** What a rim mirrors of the page around its canvas (`height`: the control's own). */
   const mirrorOf = (box: Box, height: number): NonNullable<GlassLens['reflection']> => ({
     height,
     paint: (around, reach) => {
       drawAround(around, document.body, { left: box.L, top: box.T, width: box.W, height: box.H }, reach, {
-        skip: (el) => el === host || el === content || el.hasAttribute('data-glass-skip'),
+        skip: skipInPicture,
         onStale: dirty,
       })
     },

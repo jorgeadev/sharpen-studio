@@ -13,16 +13,17 @@ const STORAGE_KEY = "showOnboarding";
 /** A thin-bordered panel, like the rest of the app. */
 function Panel({ children }: { children: React.ReactNode }) {
   return (
-    // A dark, faint fill: the kit reads the colour behind a control to pick light or dark
-    // glass, and a white fill (however faint) would make the language select light.
-    <div className="w-full rounded-2xl border border-white/10 bg-black/25 p-6 text-left text-sm">
+    // An opaque dark fill: the kit reads the colour behind a control to pick light or dark
+    // glass (a white fill would make the select light), and its glass bends what is behind:
+    // opaque, that is this panel and not the page under the dialog.
+    <div className="w-full rounded-2xl border border-white/10 bg-[#0c0c0f] p-6 text-left text-sm">
       {children}
     </div>
   );
 }
 
 function Caption({ children }: { children: React.ReactNode }) {
-  return <p className="ss-mono text-base-content/50 mb-3 text-[10px] tracking-widest uppercase">{children}</p>;
+  return <p className="ss-caption mb-3">{children}</p>;
 }
 
 function WelcomeStep() {
@@ -30,7 +31,7 @@ function WelcomeStep() {
   return (
     <Panel>
       <div className="flex items-center justify-between gap-6">
-        <label className="text-base-content/70 text-xs tracking-widest uppercase">{t("SETTINGS.LANGUAGE.TITLE")}</label>
+        <label className="ss-caption">{t("SETTINGS.LANGUAGE.TITLE")}</label>
         <LanguageSwitcher hideLabel={true} />
       </div>
     </Panel>
@@ -54,7 +55,7 @@ function OfflineStep() {
       {api.updates && (
         <div className="border-base-content/10 mt-5 flex items-center justify-between gap-4 border-t pt-4">
           <div>
-            <p className="text-xs tracking-widest uppercase">{t("SETTINGS.AUTO_UPDATE.TITLE")}</p>
+            <p className="ss-caption">{t("SETTINGS.AUTO_UPDATE.TITLE")}</p>
             <p className="text-base-content/60 text-xs">{t("ONBOARDING_DIALOG.OFFLINE.UPDATES")}</p>
           </div>
           <Toggle checked={autoUpdate} onChange={setAutoUpdate} label={t("SETTINGS.AUTO_UPDATE.TITLE")} />
@@ -152,7 +153,7 @@ export function OnboardingDialog() {
       eyebrow={
         <>
           {step === 0 && <SharpenLogo variant="mark" className="text-secondary h-14 w-12" />}
-          <p className="ss-mono text-base-content/50 text-[10px] tracking-widest uppercase" aria-hidden>
+          <p className="ss-caption tabular-nums" aria-hidden>
             {step + 1} / {STEPS.length}
           </p>
         </>

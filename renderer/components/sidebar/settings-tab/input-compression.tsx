@@ -17,7 +17,7 @@ export function InputCompression({
     <div className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between gap-2">
         <p className="ss-setting-title">{t("SETTINGS.IMAGE_COMPRESSION.TITLE")}</p>
-        <span className="ss-mono text-xs text-[var(--ss-amber)]">{compression}%</span>
+        <span className="ss-field-value">{compression}%</span>
       </div>
       {compression > 0 && (
         <p className="text-xs text-base-content/80">

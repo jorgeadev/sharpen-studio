@@ -142,10 +142,10 @@ export function BatchQueue({
       <header className="border-base-content/10 flex flex-col gap-3 border-b p-4">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="ss-mono text-base-content/50 text-[10px] tracking-widest uppercase">
+            <p className="ss-caption">
               {t("APP.BATCH_QUEUE.TITLE")}
             </p>
-            <h2 id="batch-queue-title" className="truncate font-serif text-lg" title={folder}>
+            <h2 id="batch-queue-title" className="ss-title mt-1 truncate" title={folder}>
               {folder.split(/[\\/]/).filter(Boolean).pop() ?? folder}
             </h2>
             <p className="text-base-content/70 text-xs" aria-live="polite">
@@ -196,7 +196,7 @@ export function BatchQueue({
               row.status === "running" && "bg-secondary/5",
             )}
           >
-            <span className="ss-mono text-base-content/40 w-10 shrink-0 text-right text-[11px]">{i + 1}</span>
+            <span className="text-base-content/40 w-10 shrink-0 text-right text-xs tabular-nums">{i + 1}</span>
             <span className="min-w-0 flex-1">
               <span className="block truncate" title={row.name}>
                 {row.name}
@@ -205,7 +205,7 @@ export function BatchQueue({
             </span>
             <span
               className={cn(
-                "ss-mono shrink-0 text-[11px] tracking-wider uppercase",
+                "ss-caption shrink-0",
                 row.status === "queued" && "text-base-content/40",
                 row.status === "running" && "text-secondary",
                 row.status === "done" && "text-success",

@@ -35,8 +35,8 @@ export function GpuNotice() {
       onDoubleClick={(e) => e.stopPropagation()}
     >
       <Card className="flex flex-col gap-3 p-6">
-      <p className="ss-mono text-warning text-[10px] tracking-widest uppercase">{t("GPU_CHECK.CAPTION")}</p>
-      <h2 id="gpu-notice-title" className="font-serif text-xl">
+      <p className="ss-caption text-warning!">{t("GPU_CHECK.CAPTION")}</p>
+      <h2 id="gpu-notice-title" className="ss-title">
         {noVulkan ? t("GPU_CHECK.NO_VULKAN_TITLE") : t("GPU_CHECK.FAILED_TITLE")}
       </h2>
       <p className="text-base-content/80 text-sm">

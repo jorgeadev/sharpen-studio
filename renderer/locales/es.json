@@ -47,14 +47,14 @@
     "COPY_METADATA": {
       "TITLE": "COPIAR METADATOS DE IMAGEN",
       "DESCRIPTION": "Mantener los metadatos originales de la imagen (EXIF) en la imagen escalada.",
-      "SUGGEST_JPG_TITLE": "Cambio de Formato Recomendado",
+      "SUGGEST_JPG_TITLE": "Cambio de formato recomendado",
       "SUGGEST_JPG_DESCRIPTION": "Para una mejor compatibilidad de metadatos entre diferentes sistemas, recomendamos usar el formato JPG. ¿Desea cambiar?",
       "CHANGE_TO_JPG": "Cambiar a JPG",
       "KEEP_CURRENT_FORMAT": "Mantener {format}"
     },
     "IMAGE_SCALE": {
       "TITLE": "Escala de imagen",
-      "DESCRIPTION": "Por encima de 4X (excepto 16X con doble escalado) solo se redimensiona la imagen, sin escalado con IA.",
+      "DESCRIPTION": "Por encima de 4× (excepto 16× con doble escalado) solo se redimensiona la imagen, sin escalado con IA.",
       "WARNING": "¡Cualquier cosa por encima de 5X puede causar problemas de rendimiento en algunos dispositivos!",
       "ADDITIONAL_WARNING": "¡Esto puede causar problemas de rendimiento en algunos dispositivos!"
     },
@@ -131,13 +131,13 @@
       "DESCRIPTION": "Escala todas las imágenes de una carpeta a la vez"
     },
     "FILE_SELECTION": {
-      "TITLE": "Paso 1",
+      "TITLE": "Paso 1 · Imagen",
       "BATCH_MODE_TYPE": "Seleccionar carpeta",
       "SINGLE_MODE_TYPE": "Seleccionar imagen"
     },
     "MODEL_SELECTION": {
-      "TITLE": "Paso 2",
-      "DESCRIPTION": "Seleccionar modelo de IA",
+      "TITLE": "Paso 2 · Modelo de IA",
+      "DESCRIPTION": "Elige un modelo de IA",
       "IMPORTED_CUSTOM_MODELS": "Modelos personalizados importados",
       "BEFORE": "Antes",
       "AFTER": "Después",
@@ -178,15 +178,15 @@
       "DESCRIPTION": "Ejecuta el modelo dos veces sobre la imagen. Puede tardar mucho más y causar problemas de rendimiento en escalas mayores de 4X."
     },
     "OUTPUT_PATH_SELECTION": {
-      "TITLE": "Paso 3",
+      "TITLE": "Paso 3 · Carpeta de salida",
       "MAC_APP_STORE_ALERT": "Selecciona una carpeta de salida.",
       "NOT_SELECTED": "No seleccionado",
-      "DEFAULT_IMG_PATH": "Ruta predeterminada de la imagen",
-      "DEFAULT_FOLDER_PATH": "Ruta predeterminada de la carpeta",
+      "DEFAULT_IMG_PATH": "Se guarda junto a la imagen si no eliges una carpeta.",
+      "DEFAULT_FOLDER_PATH": "Se guarda en la carpeta si no eliges otra.",
       "BUTTON_TITLE": "Establecer carpeta de salida"
     },
     "SCALE_SELECTION": {
-      "TITLE": "Paso 4",
+      "TITLE": "Paso 4 · Escalar",
       "FROM_TITLE": "Escalar de ",
       "TO_TITLE": " a ",
       "NO_OUTPUT_FOLDER_ALERT": "Por favor, selecciona primero una carpeta de salida",
@@ -195,17 +195,19 @@
     },
     "MORE_OPTIONS_DRAWER": {
       "RESET_BUTTON_TITLE": "Restablecer imagen",
-      "LENS_VIEW_TITLE": "Vista de lente",
-      "SLIDER_VIEW_TITLE": "Vista de deslizador",
-      "ZOOM_AMOUNT_TITLE": "Cantidad de zoom",
-      "TOTAL_UPSCAYLS": "Total de escalados",
-      "TOTAL_BATCH_UPSCAYLS": "Total de escalados por lotes",
-      "TOTAL_IMAGE_UPSCAYLS": "Total de imágenes escaladas",
-      "TOTAL_DOUBLE_UPSCAYLS": "Total de dobles escalados",
-      "AVERAGE_UPSCAYL_TIME": "Tiempo promedio de escalado",
-      "LAST_UPSCAYL_DURATION": "Duración del último escalado",
+      "LENS_VIEW_TITLE": "Lente",
+      "SLIDER_VIEW_TITLE": "Deslizador",
+      "ZOOM_AMOUNT_TITLE": "Zoom",
+      "TOTAL_UPSCAYLS": "Escalados",
+      "TOTAL_BATCH_UPSCAYLS": "Lotes",
+      "TOTAL_IMAGE_UPSCAYLS": "Imágenes sueltas",
+      "TOTAL_DOUBLE_UPSCAYLS": "Dobles",
+      "AVERAGE_UPSCAYL_TIME": "Tiempo medio",
+      "LAST_UPSCAYL_DURATION": "Última duración",
       "LAST_USED_AT": "Último uso",
-      "TITLE": "Más opciones"
+      "TITLE": "Más opciones",
+      "VIEW_TITLE": "Vista",
+      "STATS_TITLE": "Estadísticas"
     },
     "PROGRESS_BAR": {
       "BATCH_UPSCAYL_IN_PROGRESS_TITLE": "Escalado por lotes en progreso:",
@@ -224,7 +226,7 @@
       "SELECT_IMAGE": "Selecciona una imagen",
       "SELECT_FOLDER_DESCRIPTION": "Asegúrate de que la carpeta no contenga nada excepto imágenes PNG, JPG, JPEG y WEBP.",
       "SELECT_IMAGES_DESCRIPTION": "Selecciona o arrastra y suelta una imagen PNG, JPG, JPEG o WEBP.",
-      "PASTE_IMAGE_DESCRIPTION": "Presiona Ctrl+V o ⌘+V para pegar la imagen desde el portapapeles"
+      "PASTE_IMAGE_DESCRIPTION": "Pulsa Ctrl+V para pegar una imagen del portapapeles."
     },
     "PROGRESS": {
       "PROCESSING_TITLE": "Guardando la imagen…",
@@ -298,28 +300,28 @@
       "DESCRIPTION": "El tamaño del mosaico es incorrecto. Cambia el tamaño del mosaico en los ajustes o configúralo en 0 ({data})"
     },
     "EXCEPTION_ERROR": {
-      "TITLE": "Error de excepción",
+      "TITLE": "Error inesperado",
       "DESCRIPTION": "Sharpen Studio encontró un error. Es posible que el motor de escalado no haya ejecutado el comando. Revisa los registros y abre un issue en el repositorio de GitHub de Sharpen Studio si necesitas ayuda."
     },
     "GENERIC_ERROR": {
       "TITLE": "Error"
     },
     "NO_OUTPUT_FOLDER_ERROR": {
-      "TITLE": "Establecer carpeta de salida",
+      "TITLE": "Elige una carpeta de salida",
       "DESCRIPTION": "Por favor, selecciona primero una carpeta de salida"
     },
     "INVALID_IMAGE_ERROR": {
       "TITLE": "Imagen inválida",
       "DESCRIPTION": "Por favor, selecciona/pega una imagen con una extensión válida como PNG, JPG, JPEG, JFIF o WEBP.",
       "ADDITIONAL_DESCRIPTION": "Por favor, arrastra y suelta una imagen",
-      "CLIPBOARD_DESCRIPTION": "¡No se encontró ningún archivo de imagen en el portapapeles para pegar!"
+      "CLIPBOARD_DESCRIPTION": "No hay ninguna imagen en el portapapeles para pegar."
     },
     "NO_IMAGE_ERROR": {
       "TITLE": "No se ha seleccionado imagen",
       "DESCRIPTION": "Por favor, selecciona una imagen para escalar"
     },
     "METADATA_ERROR": {
-      "TITLE": "Error de Copia de Metadatos",
+      "TITLE": "Error al copiar metadatos",
       "DESCRIPTION": "No se pudieron copiar los metadatos de la imagen original a la imagen generada. ({data})"
     },
     "OPEN_DOCS_TITLE": "Abrir documentación",

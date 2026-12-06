@@ -50,10 +50,10 @@ const App = () => {
     resetImagePaths();
     const path = await api.selectImage();
     if (path === null) return;
-    logit("🖼 Selected Image Path: ", path);
+    logit("Selected Image Path: ", path);
     setImagePath(path);
     const dirname = getDirectoryFromPath(path);
-    logit("📁 Selected Image Directory: ", dirname);
+    logit("Selected Image Directory: ", dirname);
     if (!FEATURE_FLAGS.APP_STORE_BUILD) {
       if (!rememberOutputFolder) {
         setOutputPath(dirname);
@@ -66,13 +66,13 @@ const App = () => {
     resetImagePaths();
     const path = await api.selectFolder();
     if (path !== null) {
-      logit("🖼 Selected Folder Path: ", path);
+      logit("Selected Folder Path: ", path);
       setBatchFolderPath(path);
       if (!rememberOutputFolder) {
         setOutputPath(path);
       }
     } else {
-      logit("🚫 Folder selection cancelled");
+      logit("Folder selection cancelled");
       setBatchFolderPath("");
       if (!rememberOutputFolder) {
         setOutputPath("");
@@ -82,9 +82,9 @@ const App = () => {
 
   const validateImagePath = (path: string) => {
     if (path.length > 0) {
-      logit("🖼 imagePath: ", path);
+      logit("imagePath: ", path);
       const extension = path.split(".").pop().toLowerCase() as ImageFormat;
-      logit("🔤 Extension: ", extension);
+      logit("Extension: ", extension);
       if (!VALID_IMAGE_FORMATS.includes(extension)) {
         toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
           description: t("ERRORS.INVALID_IMAGE_ERROR.DESCRIPTION"),
@@ -150,7 +150,7 @@ const App = () => {
 
     const offs = [
       api.on("log", (data) => {
-        logit(`🎒 BACKEND REPORTED: `, data);
+        logit(`BACKEND REPORTED: `, data);
       }),
       api.on("finishing", () => {
         setProgress(t("APP.PROGRESS.PROCESSING_TITLE"));
@@ -177,7 +177,7 @@ const App = () => {
           setProgress(t("APP.PROGRESS.SUCCESS_TITLE"));
         }
         handleErrors(data);
-        logit(`🚧 ${mode.toUpperCase()}_PROGRESS: `, data);
+        logit(`${mode.toUpperCase()}_PROGRESS: `, data);
       }),
       api.on("done", ({ mode, path }) => {
         setProgress("");
@@ -190,10 +190,10 @@ const App = () => {
           setUpscaledImagePath(path);
         }
         recordStats();
-        logit(`💯 ${mode.toUpperCase()}_DONE: `, path);
+        logit(`${mode.toUpperCase()}_DONE: `, path);
       }),
       api.on("customModels", (data) => {
-        logit(`📜 CUSTOM_MODEL_FILES_LIST: `, data);
+        logit(`CUSTOM_MODEL_FILES_LIST: `, data);
         setModelIds(data);
       }),
     ];
@@ -207,12 +207,12 @@ const App = () => {
 
   // SYSTEM INFO
   useEffect(() => {
-    if (systemInfo) logit("💻 System Info:", JSON.stringify(systemInfo));
+    if (systemInfo) logit("System Info:", JSON.stringify(systemInfo));
   }, [systemInfo]);
 
   // HANDLERS
   const resetImagePaths = () => {
-    logit("🔄 Resetting image paths");
+    logit("Resetting image paths");
     setDimensions({
       width: null,
       height: null,

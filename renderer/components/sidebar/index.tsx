@@ -93,7 +93,7 @@ const Sidebar = ({
   const [copyMetadata] = useAtom(copyMetadataAtom);
 
   const upscaylHandler = async () => {
-    logit("🔄 Resetting Upscaled Image Path");
+    logit("Resetting Upscaled Image Path");
     setUpscaledImagePath("");
     setUpscaledBatchFolderPath("");
     if (imagePath !== "" || batchFolderPath !== "") {
@@ -123,7 +123,7 @@ const Sidebar = ({
           doubleUpscayls: prev.doubleUpscayls + 1,
           imageUpscayls: prev.imageUpscayls + 1,
         }));
-        logit("🏁 DOUBLE_UPSCAYL");
+        logit("DOUBLE_UPSCAYL");
       } else if (batchMode) {
         // Batch Upscayl
         setDoubleUpscayl(false);
@@ -149,7 +149,7 @@ const Sidebar = ({
           lastUsedAt: new Date().getTime(),
           batchUpscayls: prev.batchUpscayls + 1,
         }));
-        logit("🏁 FOLDER_UPSCAYL");
+        logit("FOLDER_UPSCAYL");
       } else {
         // Single Image Upscayl
         api.upscaleImage({
@@ -174,13 +174,13 @@ const Sidebar = ({
           lastUsedAt: new Date().getTime(),
           imageUpscayls: prev.imageUpscayls + 1,
         }));
-        logit("🏁 UPSCAYL");
+        logit("UPSCAYL");
       }
     } else {
       toast(t("ERRORS.NO_IMAGE_ERROR.TITLE"), {
         description: t("ERRORS.NO_IMAGE_ERROR.DESCRIPTION"),
       });
-      logit("🚫 No valid image selected");
+      logit("No valid image selected");
     }
   };
 

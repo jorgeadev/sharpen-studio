@@ -60,7 +60,7 @@ export function BatchQueue({
       })
       .catch((e) => {
         if (!live) return;
-        logit("⚠️ BATCH_QUEUE: ", String(e));
+        logit("BATCH_QUEUE: ", String(e));
         setRows(null);
         onNames(false);
       });
@@ -122,7 +122,7 @@ export function BatchQueue({
     api.stop();
     setProgress("");
     // The Electron build does not report the stop; Tauri does ("stopped").
-    logit("🛑 Stopping the batch");
+    logit("Stopping the batch");
   };
 
   const summary = finished

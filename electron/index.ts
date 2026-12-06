@@ -39,30 +39,30 @@ app.on("ready", async () => {
       );
       callback(asarPath);
     });
-    logit("🚃 App Path: ", app.getAppPath());
+    logit("App Path: ", app.getAppPath());
   });
 
   createMainWindow();
 
   log.info(
-    "🆙 Sharpen Studio version:",
+    "Sharpen Studio version:",
     app.getVersion(),
     FEATURE_FLAGS.APP_STORE_BUILD ? "MAC-APP-STORE" : "FOSS",
   );
-  log.info("🚀 ENGINE PATH: ", execPath);
-  log.info("🚀 MODELS PATH: ", modelsPath);
+  log.info("ENGINE PATH: ", execPath);
+  log.info("MODELS PATH: ", modelsPath);
 
   let closeAccess: Function;
 
   const folderBookmarks = await settings.get("folder-bookmarks");
   if (FEATURE_FLAGS.APP_STORE_BUILD && folderBookmarks) {
-    logit("🚨 Folder Bookmarks: ", folderBookmarks);
+    logit("Folder Bookmarks: ", folderBookmarks);
     try {
       closeAccess = app.startAccessingSecurityScopedResource(
         folderBookmarks as string,
       );
     } catch (error) {
-      logit("📁 Folder Bookmarks Error: ", error);
+      logit("Folder Bookmarks Error: ", error);
     }
   }
 });
@@ -74,7 +74,7 @@ app.on("window-all-closed", () => {
 
 // ! ENABLE THIS FOR MACOS APP STORE BUILD
 if (FEATURE_FLAGS.APP_STORE_BUILD) {
-  logit("🚀 APP STORE BUILD ENABLED");
+  logit("APP STORE BUILD ENABLED");
   app.commandLine.appendSwitch("in-process-gpu");
 }
 

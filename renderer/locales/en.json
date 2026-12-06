@@ -287,7 +287,10 @@
       "ZOOM_IN": "Zoom in",
       "ZOOM_OUT": "Zoom out",
       "FIT": "Fit to window",
-      "ACTUAL_PIXELS": "Actual pixels"
+      "ACTUAL_PIXELS": "Actual pixels",
+      "DIVIDER": "Divider between original and upscaled",
+      "LOADING": "Loading the result…",
+      "ERROR": "This image could not be shown here. The file was saved; open its folder to view it."
     }
   },
   "ERRORS": {

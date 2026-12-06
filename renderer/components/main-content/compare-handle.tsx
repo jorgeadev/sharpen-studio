@@ -1,7 +1,6 @@
 /**
- * The before/after divider: a hairline with a slim grip. Drawn here instead
- * of react-compare-slider's default circle; the slider still moves it and
- * handles the keyboard.
+ * The before/after divider: a hairline with a slim grip. The comparison view
+ * (slider-view) moves it and gives it the slider role and keys.
  */
 export function CompareHandle() {
   return (

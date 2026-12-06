@@ -287,7 +287,10 @@
       "ZOOM_IN": "Acercar",
       "ZOOM_OUT": "Alejar",
       "FIT": "Ajustar a la ventana",
-      "ACTUAL_PIXELS": "Píxeles reales"
+      "ACTUAL_PIXELS": "Píxeles reales",
+      "DIVIDER": "Divisor entre original y escalada",
+      "LOADING": "Cargando el resultado…",
+      "ERROR": "No se pudo mostrar esta imagen aquí. El archivo se guardó; abre su carpeta para verlo."
     }
   },
   "ERRORS": {

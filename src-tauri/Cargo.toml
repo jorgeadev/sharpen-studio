@@ -40,3 +40,6 @@ strip = true
 
 [target."cfg(windows)".dependencies]
 winreg = "0.56"
+# Already in the tree through the notification plugin; used directly so toasts always carry
+# Sharpen Studio's own app ID (the plugin sends them as PowerShell when run from target/).
+notify-rust = "4"

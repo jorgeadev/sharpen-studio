@@ -39,6 +39,8 @@ export type BackendEvents = {
   customModels: string[];
   pasteSaved: string;
   /** Batch: image `index` (1-based) of `total` is starting. Tauri only. */
+  /** Double upscale: pass 1 or 2 is starting (Tauri; Electron only sends engine lines). */
+  pass: { number: number };
   batchFile: { index: number; total: number; name?: string };
   /** Batch queue (Tauri only): one image was written. */
   batchFileDone: { index: number; output: string };

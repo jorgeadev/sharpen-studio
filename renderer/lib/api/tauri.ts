@@ -44,8 +44,7 @@ export function createTauriBackend(): Backend {
           emit("progress", { mode, data: `${event.percent.toFixed(2)}%` });
           break;
         case "pass":
-          // The UI counts passes by a "0.00%" line, as the Electron build sent.
-          emit("progress", { mode, data: "0.00%" });
+          emit("pass", { number: event.number });
           break;
         case "file":
           emit("batchFile", { index: event.index, total: event.total, name: event.name });

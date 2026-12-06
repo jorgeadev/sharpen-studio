@@ -210,7 +210,13 @@
     "PROGRESS_BAR": {
       "BATCH_UPSCAYL_IN_PROGRESS_TITLE": "Batch upscale in progress:",
       "IN_PROGRESS_TITLE": "Sharpening…",
-      "STOP_BUTTON_TITLE": "STOP"
+      "STOP_BUTTON_TITLE": "Stop",
+      "CAPTION": "Upscaling",
+      "BATCH_CAPTION": "Batch upscale",
+      "PASS": "Double upscale · pass {pass} of 2",
+      "BATCH_POSITION": "Image {index} of {total}",
+      "BATCH_DONE": "{done} images done",
+      "ELAPSED": "Elapsed time"
     },
     "RESET_BUTTON_TITLE": "Reset",
     "RIGHT_PANE_INFO": {
@@ -221,9 +227,9 @@
       "PASTE_IMAGE_DESCRIPTION": "Hit Ctrl+V or ⌘+V to Paste image from Clipboard"
     },
     "PROGRESS": {
-      "PROCESSING_TITLE": "Processing the image...",
-      "SCALING_CONVERTING_TITLE": "Scaling and converting image...",
-      "WAIT_TITLE": "Hold on...",
+      "PROCESSING_TITLE": "Saving the image…",
+      "SCALING_CONVERTING_TITLE": "Resizing and converting…",
+      "WAIT_TITLE": "Starting…",
       "SUCCESS_TITLE": "Upscale complete",
       "BATCH": {
         "SELECTED_FOLDER_TITLE": "Selected folder:",

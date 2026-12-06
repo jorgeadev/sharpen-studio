@@ -3,7 +3,7 @@ import { useAtomValue } from "jotai";
 import { translationAtom } from "@/atoms/translations-atom";
 import { Button } from "@/components/sharpen/controls";
 import { api } from "@/lib/api";
-import { toast } from "sonner";
+import { toast } from "@/components/sharpen/glass";
 
 type CustomModelsFolderSelectProps = {
   customModelsPath: string;

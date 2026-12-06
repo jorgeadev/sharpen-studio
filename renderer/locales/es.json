@@ -382,5 +382,10 @@
     "CHECK_NOW": "Buscar actualizaciones",
     "CHECKING": "Buscando…",
     "UP_TO_DATE": "Tienes la versión más reciente."
+  },
+  "TOASTS": {
+    "TITLE": "Notificaciones",
+    "SHOW_LESS": "Mostrar menos",
+    "CLEAR": "Borrar"
   }
 }

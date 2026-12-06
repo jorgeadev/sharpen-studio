@@ -1,13 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAtom } from "jotai";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "../ui/dialog";
+import { Dialog } from "@/components/sharpen/glass";
 import { autoUpdateAtom } from "@/atoms/user-settings-atom";
 import useTranslation from "../hooks/use-translation";
 import LanguageSwitcher from "../sidebar/settings-tab/language-switcher";
@@ -20,7 +13,9 @@ const STORAGE_KEY = "showOnboarding";
 /** A thin-bordered panel, like the rest of the app. */
 function Panel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-box border-base-content/10 bg-base-200/60 w-full max-w-xl border p-6 text-left text-sm">
+    // A dark, faint fill: the kit reads the colour behind a control to pick light or dark
+    // glass, and a white fill (however faint) would make the language select light.
+    <div className="w-full rounded-2xl border border-white/10 bg-black/25 p-6 text-left text-sm">
       {children}
     </div>
   );
@@ -145,24 +140,27 @@ export function OnboardingDialog() {
   const isLast = step === STEPS.length - 1;
 
   return (
-    <Dialog open={open} onOpenChange={(next) => (next ? setOpen(true) : finish())}>
-      <DialogContent className="bg-base-100 flex max-h-[90%] w-full flex-col items-center gap-8 overflow-y-auto py-10 sm:max-w-3xl">
-        <DialogHeader className="flex flex-col items-center gap-3">
+    <Dialog
+      open={open}
+      onOpenChange={(next) => (next ? setOpen(true) : finish())}
+      title={t(`ONBOARDING_DIALOG.${key}.TITLE`)}
+      description={t(`ONBOARDING_DIALOG.${key}.DESCRIPTION`)}
+      closeLabel={t("APP.DIALOG_BOX.CLOSE")}
+      maxWidth={42}
+      center
+      className="ss-onboarding"
+      eyebrow={
+        <>
           {step === 0 && <SharpenLogo variant="mark" className="text-secondary h-14 w-12" />}
           <p className="ss-mono text-base-content/50 text-[10px] tracking-widest uppercase" aria-hidden>
             {step + 1} / {STEPS.length}
           </p>
-          <DialogTitle className="text-center font-serif text-3xl font-normal">
-            {t(`ONBOARDING_DIALOG.${key}.TITLE`)}
-          </DialogTitle>
-          <DialogDescription className="text-base-content/70 max-w-xl text-center text-base">
-            {t(`ONBOARDING_DIALOG.${key}.DESCRIPTION`)}
-          </DialogDescription>
-        </DialogHeader>
+        </>
+      }
+    >
+      <Body />
 
-        <Body />
-
-        <DialogFooter className="flex w-full max-w-xl flex-row items-center justify-between gap-2 border-none bg-inherit sm:justify-between">
+      <div className="flex w-full flex-row items-center justify-between gap-2 pt-2">
           {step > 0 ? (
             <Button variant="ghost" onClick={() => setStep(step - 1)}>
               {t("ONBOARDING_DIALOG.BACK_BUTTON_TITLE")}
@@ -175,8 +173,7 @@ export function OnboardingDialog() {
           <Button variant="primary" className="min-w-40" onClick={() => (isLast ? finish() : setStep(step + 1))}>
             {isLast ? t("ONBOARDING_DIALOG.GET_STARTED_BUTTON_TITLE") : t("ONBOARDING_DIALOG.NEXT_BUTTON_TITLE")}
           </Button>
-        </DialogFooter>
-      </DialogContent>
+      </div>
     </Dialog>
   );
 }

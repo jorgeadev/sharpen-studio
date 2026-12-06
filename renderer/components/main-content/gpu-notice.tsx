@@ -5,6 +5,7 @@ import useGpuCheck from "../hooks/use-gpu-check";
 import { logAtom } from "@/atoms/log-atom";
 import { buildDiagnostics } from "@/lib/diagnostics";
 import { Button } from "@/components/sharpen/controls";
+import { Card } from "@/components/sharpen/glass";
 
 const DRIVERS = [
   ["NVIDIA", "https://www.nvidia.com/Download/index.aspx"],
@@ -30,9 +31,10 @@ export function GpuNotice() {
     <section
       role="alert"
       aria-labelledby="gpu-notice-title"
-      className="rounded-box border-warning/40 bg-base-100/95 absolute top-6 left-1/2 z-40 flex w-[min(40rem,90%)] -translate-x-1/2 flex-col gap-3 border p-5 shadow-xl backdrop-blur-md"
+      className="absolute top-6 left-1/2 z-40 w-[min(40rem,90%)] -translate-x-1/2"
       onDoubleClick={(e) => e.stopPropagation()}
     >
+      <Card className="flex flex-col gap-3 p-6">
       <p className="ss-mono text-warning text-[10px] tracking-widest uppercase">{t("GPU_CHECK.CAPTION")}</p>
       <h2 id="gpu-notice-title" className="font-serif text-xl">
         {noVulkan ? t("GPU_CHECK.NO_VULKAN_TITLE") : t("GPU_CHECK.FAILED_TITLE")}
@@ -73,6 +75,7 @@ export function GpuNotice() {
           {t("GPU_CHECK.DISMISS")}
         </Button>
       </div>
+      </Card>
     </section>
   );
 }

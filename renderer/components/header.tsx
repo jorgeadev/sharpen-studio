@@ -12,8 +12,8 @@ export default function Header({ version }: { version: string }) {
       href="https://github.com/jorgeadev/sharpen-studio"
       target="_blank"
       className={`outline-none focus-visible:ring-2`}
-      data-tooltip-id="tooltip"
-      data-tooltip-content={t("HEADER.GITHUB_BUTTON_TITLE")}
+      rel="noreferrer"
+      title={t("HEADER.GITHUB_BUTTON_TITLE")}
     >
       <div className="flex items-center gap-3 border-b border-base-content/10 px-5 py-4">
         <SharpenLogo variant="mark" className="text-secondary inline-block h-9 w-8" />

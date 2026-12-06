@@ -1,15 +1,16 @@
 import SharpenLogo from "../icons/sharpen-logo";
 import useTranslation from "../hooks/use-translation";
+import { Card } from "../sharpen/glass";
 
 // Shown in the corner when the sidebar is hidden.
 const AppBadge = () => {
   const t = useTranslation();
 
   return (
-    <div className="bg-base-300 text-base-content border-base-content/10 fixed top-2 right-2 z-50 flex items-center justify-center gap-2 rounded-[7px] border px-2 py-1 font-medium">
+    <Card className="fixed top-3 right-3 z-50 flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium">
       <SharpenLogo className="w-5" />
       {t("TITLE")}
-    </div>
+    </Card>
   );
 };
 

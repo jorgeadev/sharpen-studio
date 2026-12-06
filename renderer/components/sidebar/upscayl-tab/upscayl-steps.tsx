@@ -1,6 +1,5 @@
 import { useAtom, useAtomValue } from "jotai";
 import React, { useMemo } from "react";
-import { Tooltip } from "react-tooltip";
 import useLogger from "../../hooks/use-logger";
 import {
   savedOutputPathAtom,
@@ -13,7 +12,7 @@ import {
 import { FEATURE_FLAGS } from "@common/feature-flags";
 import { translationAtom } from "@/atoms/translations-atom";
 import { Presets } from "./presets";
-import { toast } from "sonner";
+import { HelpPopover, toast } from "@/components/sharpen/glass";
 import { SelectImageScale } from "../settings-tab/select-image-scale";
 import SelectModelDialog from "./select-model-dialog";
 import { ImageFormat } from "@/lib/valid-formats";
@@ -117,13 +116,8 @@ function UpscaylSteps({
             setProgress("");
             setBatchMode((oldValue) => !oldValue);
           }} />
-        <p
-          className="text-sm"
-          data-tooltip-id="tooltip"
-          data-tooltip-content={t("APP.BATCH_MODE.DESCRIPTION")}
-        >
-          {t("APP.BATCH_MODE.TITLE")}
-        </p>
+        <p className="text-sm">{t("APP.BATCH_MODE.TITLE")}</p>
+        <HelpPopover label={`${t("APP.BATCH_MODE.TITLE")}: ?`}>{t("APP.BATCH_MODE.DESCRIPTION")}</HelpPopover>
       </div>
 
       <Presets />
@@ -134,8 +128,7 @@ function UpscaylSteps({
         <Button
           
           onClick={!batchMode ? selectImageHandler : selectFolderHandler}
-          data-tooltip-id="tooltip"
-          data-tooltip-content={imagePath}>
+          title={imagePath || undefined}>
           {batchMode
             ? t("APP.FILE_SELECTION.BATCH_MODE_TYPE")
             : t("APP.FILE_SELECTION.SINGLE_MODE_TYPE")}
@@ -168,15 +161,7 @@ function UpscaylSteps({
             >
               {t("APP.DOUBLE_UPSCAYL.TITLE")}
             </p>
-            <button
-              type="button"
-              className="ss-badge cursor-help"
-              data-tooltip-id="tooltip"
-              data-tooltip-content={t("APP.DOUBLE_UPSCAYL.DESCRIPTION")}
-              aria-label={t("APP.DOUBLE_UPSCAYL.DESCRIPTION")}
-            >
-              <span aria-hidden>?</span>
-            </button>
+            <HelpPopover label={`${t("APP.DOUBLE_UPSCAYL.TITLE")}: ?`}>{t("APP.DOUBLE_UPSCAYL.DESCRIPTION")}</HelpPopover>
           </div>
         )}
 
@@ -218,8 +203,7 @@ function UpscaylSteps({
         )}
         <Button
           
-          data-tooltip-content={outputPath}
-          data-tooltip-id="tooltip"
+          title={outputPath || undefined}
           onClick={outputHandler}>
           {t("APP.OUTPUT_PATH_SELECTION.BUTTON_TITLE")}
         </Button>

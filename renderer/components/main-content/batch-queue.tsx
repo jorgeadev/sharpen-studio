@@ -4,6 +4,7 @@ import { progressAtom } from "@/atoms/user-settings-atom";
 import useTranslation from "../hooks/use-translation";
 import useLogger from "../hooks/use-logger";
 import { Button } from "@/components/sharpen/controls";
+import { Card } from "@/components/sharpen/glass";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -135,9 +136,10 @@ export function BatchQueue({
   return (
     <section
       aria-labelledby="batch-queue-title"
-      className="rounded-box border-base-content/10 bg-base-100/80 z-40 flex max-h-[80vh] w-[min(42rem,90%)] flex-col border backdrop-blur-sm"
+      className="z-40 w-[min(42rem,90%)]"
       onDoubleClick={(e) => e.stopPropagation()}
     >
+      <Card className="flex max-h-[80vh] flex-col">
       <header className="border-base-content/10 flex flex-col gap-3 border-b p-4">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
@@ -217,6 +219,7 @@ export function BatchQueue({
           </li>
         ))}
       </ol>
+      </Card>
     </section>
   );
 }

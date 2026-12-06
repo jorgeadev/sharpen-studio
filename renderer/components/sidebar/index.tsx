@@ -37,7 +37,7 @@ import useUpscaylVersion from "../hooks/use-upscayl-version";
 import useTranslation from "../hooks/use-translation";
 import AppBadge from "./app-badge";
 import SidebarToggleButton, { useSidebarShortcut } from "./sidebar-button";
-import { toast } from "sonner";
+import { toast } from "@/components/sharpen/glass";
 import { api } from "@/lib/api";
 
 const Sidebar = ({

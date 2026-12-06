@@ -78,7 +78,7 @@
     },
     "AUTO_UPDATE": {
       "TITLE": "ACTUALIZACIÓN AUTOMÁTICA",
-      "DESCRIPTION": "Si está habilitado, la aplicación buscará nuevas actualizaciones y te notificará."
+      "DESCRIPTION": "Buscar una versión nueva al abrir la aplicación. No se instala nada hasta que lo elijas."
     },
     "LANGUAGE": {
       "TITLE": "IDIOMA"
@@ -370,5 +370,17 @@
     "CHECK_AGAIN": "Comprobar de nuevo",
     "CHECKING": "Comprobando…",
     "DISMISS": "Cerrar"
+  },
+  "UPDATES": {
+    "CAPTION": "Actualización",
+    "AVAILABLE_TITLE": "Sharpen Studio {version} está disponible",
+    "AVAILABLE": "La aplicación se cierra un momento mientras se instala la actualización y luego se vuelve a abrir. Tu configuración se conserva.",
+    "RESTART": "Reiniciar y actualizar",
+    "LATER": "Más tarde",
+    "TRY_AGAIN": "Intentar de nuevo",
+    "INSTALLING": "Descargando y verificando la actualización…",
+    "CHECK_NOW": "Buscar actualizaciones",
+    "CHECKING": "Buscando…",
+    "UP_TO_DATE": "Tienes la versión más reciente."
   }
 }

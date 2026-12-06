@@ -34,12 +34,18 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      - name: Tag matches package.json version
-        if: startsWith(github.ref, 'refs/tags/')
+      # package.json is the app version (tauri.conf.json reads it); Cargo.toml
+      # sets the .exe's file version, so both must say the same.
+      - name: Versions match
         shell: bash
         run: |
           version=$(node -p "require('./package.json').version")
-          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+          cargo=$(grep -m 1 '^version' src-tauri/Cargo.toml | cut -d '"' -f 2)
+          if [ "${cargo}" != "${version}" ]; then
+            echo "::error::src-tauri/Cargo.toml version ${cargo} does not match package.json version ${version}"
+            exit 1
+          fi
+          if [[ "${GITHUB_REF}" == refs/tags/* ]] && [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
             echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${version}"
             exit 1
           fi
@@ -69,8 +75,10 @@ jobs:
         uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # action-v1.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Updater signing (TAURI_SIGNING_PRIVATE_KEY[_PASSWORD]) is added
-          # with the updater; code signing with the certificate.
+          # Signs the update (installer .sig + latest.json) for the in-app
+          # updater. Code signing of the .exe is not set up yet.
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tauriScript: pnpm tauri
           tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
@@ -79,3 +87,4 @@ jobs:
           releaseDraft: true
           prerelease: false
           uploadWorkflowArtifacts: true
+          uploadUpdaterJson: true

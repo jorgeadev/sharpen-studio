@@ -55,8 +55,8 @@ function OfflineStep() {
           </li>
         ))}
       </ul>
-      {/* Only the Electron build can update itself so far. */}
-      {api.kind === "electron" && (
+      {/* Builds that can update themselves (not the browser preview). */}
+      {(api.kind === "electron" || api.updates) && (
         <div className="border-base-content/10 mt-5 flex items-center justify-between gap-4 border-t pt-4">
           <div>
             <p className="text-xs tracking-widest uppercase">{t("SETTINGS.AUTO_UPDATE.TITLE")}</p>

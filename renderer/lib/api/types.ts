@@ -70,6 +70,11 @@ export interface Backend {
    * (Electron, browser preview). `again` re-runs the check.
    */
   checkGpu(again?: boolean): Promise<GpuCheck | null>;
+  /**
+   * App updates from GitHub Releases. null where the backend updates
+   * itself some other way (Electron) or not at all (browser preview).
+   */
+  updates: Updates | null;
 
   upscaleImage(payload: ImageUpscaylPayload): void;
   upscaleDouble(payload: DoubleUpscaylPayload): void;
@@ -100,3 +105,15 @@ export type GpuCheck =
   | { status: "ok"; devices: string[] }
   | { status: "noVulkan" }
   | { status: "failed"; message: string; devices: string[] };
+
+export type UpdateInfo = { version: string; currentVersion: string; notes: string | null };
+
+export type Updates = {
+  /** A newer version, or null when up to date. Rejects when offline. */
+  check(): Promise<UpdateInfo | null>;
+  /**
+   * Downloads, verifies and installs the update found by check(). The app
+   * closes while the installer runs and reopens on the new version.
+   */
+  install(onProgress: (downloaded: number, total: number | null) => void): Promise<void>;
+};

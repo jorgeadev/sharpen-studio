@@ -16,6 +16,7 @@ import { ImageFormat, VALID_IMAGE_FORMATS } from "@/lib/valid-formats";
 import ProgressBar from "./progress-bar";
 import { BatchQueue } from "./batch-queue";
 import { GpuNotice } from "./gpu-notice";
+import { UpdateBanner } from "./update-banner";
 import InstructionsCard from "./instructions-card";
 import MoreOptionsDrawer from "./more-options-drawer";
 import useUpscaylVersion from "../hooks/use-upscayl-version";
@@ -240,6 +241,7 @@ const MainContent = ({
       <MacTitlebarDragRegion />
 
       <GpuNotice />
+      <UpdateBanner />
 
       {progress.length > 0 &&
         !queueActive &&

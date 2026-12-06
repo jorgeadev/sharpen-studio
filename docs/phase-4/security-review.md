@@ -11,7 +11,7 @@ dependency audit.
 | --- | --- |
 | What JavaScript may call | `core:default` only: Sharpen Studio's own commands, events, app info. No shell, file-system, dialog or opener access from the page. |
 | Engine (sidecar) arguments | Built in Rust from checked settings; passed as separate arguments, never through a shell. |
-| Network | None. No HTTP client in Rust; no `fetch`/XHR/WebSocket in the UI; the CSP allows only the app itself and IPC. Links open in the user's browser, http(s) only. |
+| Network | One call: the update check to GitHub Releases, from Rust, only when the user allows auto-update or clicks "Check for updates". No `fetch`/XHR/WebSocket in the UI; the CSP allows only the app itself and IPC. Links open in the user's browser, http(s) only. |
 | Files the page can display | Asset scope starts empty; only picked or dropped files and folders, and results, are added. |
 | Folder listing | Only folders the user picked or dropped (`list_batch_inputs`). |
 | Test hooks | `SHARPEN_TEST_PICK`, `SHARPEN_TEST_PICK_IMAGE`, `SHARPEN_TEST_GPU` exist only in debug builds (`#[cfg(debug_assertions)]`). |
@@ -44,10 +44,21 @@ the engine.
 
 ### Network
 
-The Tauri app makes no network requests. The CSP is
+The only request the app makes is the update check (`src-tauri/src/updater.rs`):
+`https://github.com/jorgeadev/sharpen-studio/releases/latest/download/latest.json`,
+then, if the user accepts, the installer it names. It runs in Rust, so the
+page's CSP stays
 `default-src 'self'; img-src 'self' asset: http://asset.localhost data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost`
-(no remote scripts, no `eval`). The updater (Phase 4) will add exactly one
-destination, GitHub Releases, for the update check.
+(no remote scripts, no `eval`). It happens 5 s after launch when
+"Auto update" is on (the default; the onboarding shows the switch), or when
+the user clicks "Check for updates". Nothing installs without a click.
+
+Every update is checked against the public key in `tauri.conf.json`
+(minisign) before it runs; a file not signed with the private key is
+refused. The private key and its password are GitHub secrets
+(`TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`); the
+owner keeps a backup offline. HTTPS only: plain HTTP is allowed only by a
+test config passed at build time, never in the shipped config.
 
 ### Files
 
@@ -71,7 +82,6 @@ side; revisit if the app ever loads remote content.
 
 ## Still to do in Phase 4
 
-- Retire the Electron build once the Tauri installer and updater ship
-  (removes most npm advisories).
-- Run `cargo audit` and `pnpm audit` weekly in CI.
+- Retire the Electron build now that the Tauri installer and updater are
+  in place (removes most npm advisories).
 - Sign the executable and installer.

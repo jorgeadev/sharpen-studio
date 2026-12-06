@@ -6,8 +6,6 @@
 out/
 /renderer/out/
 /dist/
-/export/electron
-/export/common
 *.tsbuildinfo
 
 # testing

@@ -65,7 +65,6 @@ const Sidebar = ({
   const version = useUpscaylVersion();
 
   // LOCAL STATES
-  // TODO: Add electron handler for os
   const [selectedModelId, setSelectedModelId] = useAtom(selectedModelIdAtom);
   const [doubleUpscayl, setDoubleUpscayl] = useAtom(doubleUpscaylAtom);
   const [gpuId, setGpuId] = useAtom(gpuIdAtom);

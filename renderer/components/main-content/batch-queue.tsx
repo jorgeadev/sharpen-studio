@@ -24,7 +24,7 @@ const fresh = (names: string[]): Row[] => names.map((name) => ({ name, status: "
 /**
  * Batch mode in the Tauri build: every image of the folder with its state,
  * the overall progress, Stop, and the results folder when it is done.
- * Renders nothing where the backend cannot list the folder (Electron).
+ * Renders nothing where the backend cannot list the folder (browser preview).
  */
 export function BatchQueue({
   folder,
@@ -121,7 +121,6 @@ export function BatchQueue({
   const stop = () => {
     api.stop();
     setProgress("");
-    // The Electron build does not report the stop; Tauri does ("stopped").
     logit("Stopping the batch");
   };
 

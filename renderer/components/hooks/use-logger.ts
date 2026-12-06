@@ -1,5 +1,4 @@
 import { logAtom } from "../../atoms/log-atom";
-import log from "electron-log/renderer";
 import { useSetAtom } from "jotai";
 
 /** Drops emoji and pictographs (and the joiners between them) and squeezes spaces. */
@@ -16,7 +15,7 @@ const useLogger = () => {
   const logit = (...args: any) => {
     // Plain text only: engine lines arrive decorated with emoji ("🚨 Error: ...").
     const data = plainText([...args].join(" "));
-    log.log(data);
+    console.info(data);
     setLogData((prevLogData) => [...prevLogData, data]);
   };
 

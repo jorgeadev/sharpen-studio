@@ -10,13 +10,11 @@
     "noImplicitAny": false,
     "skipLibCheck": true,
     "paths": {
-      "@electron/*": ["./electron/*"],
       "@/*": ["./renderer/*"],
       "@common/*": ["./common/*"]
     }
   },
   "include": [
-    "./electron/**/*",
     "./common/**/*",
     "./renderer/**/*",
     "scripts/generate-schema.js",

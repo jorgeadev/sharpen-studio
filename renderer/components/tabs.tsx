@@ -1,5 +1,5 @@
 import { translationAtom } from "@/atoms/translations-atom";
-import { GlassTabs } from "@/components/liquid-glass";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import { useAtomValue } from "jotai";
 
 type TabsProps = {

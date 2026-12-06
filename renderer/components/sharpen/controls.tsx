@@ -3,7 +3,7 @@
  * Call sites use these, never the kit directly, so the look (amber accent,
  * dark glass) lives in one place and a kit update touches only this file.
  */
-import { GlassButton, type GlassButtonProps } from "@/components/liquid-glass";
+import { GlassButton, type GlassButtonProps } from "@/components/liquid-glass/glass-button";
 import Checkbox from "@/components/liquid-glass/controls/Checkbox";
 import RangeSlider from "@/components/liquid-glass/controls/RangeSlider";
 import Switch from "@/components/liquid-glass/controls/Switch";

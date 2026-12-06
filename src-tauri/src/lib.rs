@@ -13,6 +13,7 @@ mod engine;
 mod gpu;
 mod jobs;
 mod system;
+mod updater;
 
 use engine::{BatchRequest, ImageRequest, Pass};
 use jobs::{Line, Outcome, Runner};
@@ -433,10 +434,12 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_notification::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(Runner::default())
         .manage(CustomModels::default())
         .manage(PickedFolders::default())
         .manage(GpuState::default())
+        .manage(updater::PendingUpdate::default())
         .invoke_handler(tauri::generate_handler![
             select_image,
             select_folder,
@@ -444,6 +447,8 @@ pub fn run() {
             list_custom_models,
             list_batch_inputs,
             gpu_check,
+            updater::check_update,
+            updater::install_update,
             open_folder,
             open_url,
             system_info,

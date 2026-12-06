@@ -42,6 +42,7 @@ export function createMockBackend(): Backend & {
     getSystemInfo: async () => ({ platform: "browser" }),
     listBatchInputs: async () => null,
     checkGpu: async () => null,
+    updates: null,
 
     onFileDrop: () => () => {},
     on: (event, handler) => {

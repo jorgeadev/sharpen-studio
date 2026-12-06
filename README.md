@@ -57,6 +57,12 @@ pnpm tauri:build  # build the Tauri installer into src-tauri/target/release/bund
 cd src-tauri && cargo test
 ```
 
+`pnpm tauri:build` also signs the update files for the in-app updater, so it
+needs the updater key in `TAURI_SIGNING_PRIVATE_KEY` (the key or its path) and
+its password in `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. Releases are built by
+CI from a `v*` tag, which has both as secrets; `pnpm tauri build --no-bundle`
+builds the app without them.
+
 Branching: feature branches merge into `develop` by pull request, and only
 `develop` merges into `main`. See [CONTRIBUTING-BRANCHES.md](CONTRIBUTING-BRANCHES.md).
 

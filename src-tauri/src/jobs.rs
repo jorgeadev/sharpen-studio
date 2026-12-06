@@ -51,6 +51,11 @@ impl Runner {
         Ok(Busy(self))
     }
 
+    /// Whether a job is running.
+    pub fn is_busy(&self) -> bool {
+        self.busy.load(Ordering::SeqCst)
+    }
+
     pub fn is_cancelled(&self) -> bool {
         self.cancelled.load(Ordering::SeqCst)
     }

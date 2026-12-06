@@ -49,6 +49,7 @@ export function createElectronBackend(): Backend {
     requestCustomModels: (folder) => e.send(ELECTRON_COMMANDS.GET_MODELS_LIST, folder),
     listBatchInputs: async () => null,
     checkGpu: async () => null,
+    updates: null,
 
     upscaleImage: (payload) => e.send(ELECTRON_COMMANDS.UPSCAYL, payload),
     upscaleDouble: (payload) => e.send(ELECTRON_COMMANDS.DOUBLE_UPSCAYL, payload),

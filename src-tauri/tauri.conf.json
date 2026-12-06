@@ -24,14 +24,27 @@
     ],
     "security": {
       "csp": "default-src 'self'; img-src 'self' asset: http://asset.localhost data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost",
-      "assetProtocol": { "enable": true, "scope": [] }
+      "assetProtocol": {
+        "enable": true,
+        "scope": []
+      }
     }
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
-    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico", "icons/icon.png"],
-    "externalBin": ["binaries/upscayl-bin"],
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "externalBin": [
+      "binaries/upscayl-bin"
+    ],
     "resources": {
       "../resources/win/bin/vcomp140.dll": "vcomp140.dll",
       "../resources/models/": "models/"
@@ -39,7 +52,21 @@
     "licenseFile": "../LICENSE",
     "copyright": "Copyright © 2026 Jorge Gomez. AGPL-3.0. Based on Upscayl.",
     "windows": {
-      "nsis": { "installMode": "currentUser" }
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    },
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDE1MUY0NEIyNDFDNDEwMzAKUldRd0VNUkJza1FmRlRmV3pldjBLbkVWaTE4NE12K3pSZWlXdWYyTmJFTDMrMU40bm5meE1HMVgK",
+      "endpoints": [
+        "https://github.com/jorgeadev/sharpen-studio/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
     }
   }
 }

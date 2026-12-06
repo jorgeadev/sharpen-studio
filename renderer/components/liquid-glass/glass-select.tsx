@@ -9,6 +9,9 @@
 // UI SDK owns the behaviour (keyboard, typeahead, focus, the top layer, positioning, ARIA); the
 // kit's engine owns the material. Needs @ui-sdk/core and @ui-sdk/react.
 // Without WebGL2 it is a plain frosted list.
+//
+// Sharpen Studio edit: `className` replaces the default width (w-64) instead of
+// adding to it, so a caller can make the select fill its row.
 
 import { Select, SelectContent, SelectItem, SelectLabel, SelectList, SelectTrigger, SelectValue } from '@ui-sdk/react/select'
 import type { CSSProperties, ReactNode } from 'react'
@@ -46,7 +49,7 @@ export function GlassSelect({ label, options, value, defaultValue, onValueChange
       disabled={disabled}
       name={name}
     >
-      <div className={`flex w-64 flex-col gap-2 ${className}`}>
+      <div className={`flex flex-col gap-2 ${className || 'w-64'}`}>
         <SelectLabel className="text-sm font-medium text-neutral-900 dark:text-white">{label}</SelectLabel>
         <SelectTrigger
           data-glass-host=""

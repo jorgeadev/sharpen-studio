@@ -539,3 +539,39 @@
   background: rgba(255, 255, 255, 0.2);
   background-clip: padding-box;
 }
+
+/* GlassSelect (components/sharpen/controls.tsx): caption like the step
+   headings, a trigger the height of the sidebar's small buttons, and the
+   app's amber focus outline instead of the kit's blue ring. */
+[data-theme="sharpen"] .ss-select {
+  gap: 0;
+}
+[data-theme="sharpen"] .ss-select > :first-child {
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--ss-faint);
+}
+[data-theme="sharpen"] .ss-select-label-hidden > :first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-theme="sharpen"] .ss-select [data-glass-host] {
+  height: 2.25rem;
+  padding-left: 1rem;
+  padding-right: 0.75rem;
+  font-size: 13px;
+  box-shadow: none;
+}
+[data-theme="sharpen"] .ss-select [data-glass-host] > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

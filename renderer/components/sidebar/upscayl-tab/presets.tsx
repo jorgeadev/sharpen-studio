@@ -1,7 +1,11 @@
 import { useMemo, useState } from "react";
 import { useAtom, useAtomValue } from "jotai";
 import { toast } from "sonner";
-import { PRESET_NAME_MAX, presetsAtom, type Preset } from "@/atoms/presets-atom";
+import {
+  PRESET_NAME_MAX,
+  presetsAtom,
+  type Preset,
+} from "@/atoms/presets-atom";
 import {
   compressionAtom,
   rememberOutputFolderAtom,
@@ -13,15 +17,7 @@ import {
 import { customModelIdsAtom } from "@/atoms/models-list-atom";
 import { MODELS } from "@common/models-list";
 import useTranslation from "@/components/hooks/use-translation";
-import { Button } from "@/components/sharpen/controls";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Button, Select } from "@/components/sharpen/controls";
 
 const NONE = "__none__";
 
@@ -84,10 +80,20 @@ export function Presets() {
   const save = () => {
     const trimmed = name.trim().slice(0, PRESET_NAME_MAX);
     if (!trimmed) return;
-    const existing = presets.find((p) => p.name.toLowerCase() === trimmed.toLowerCase());
-    const preset: Preset = { id: existing?.id ?? crypto.randomUUID(), name: trimmed, ...current };
+    const existing = presets.find(
+      (p) => p.name.toLowerCase() === trimmed.toLowerCase(),
+    );
+    const preset: Preset = {
+      id: existing?.id ?? crypto.randomUUID(),
+      name: trimmed,
+      ...current,
+    };
     // Saving under an existing name replaces that preset.
-    setPresets(existing ? presets.map((p) => (p.id === existing.id ? preset : p)) : [...presets, preset]);
+    setPresets(
+      existing
+        ? presets.map((p) => (p.id === existing.id ? preset : p))
+        : [...presets, preset],
+    );
     setNaming(false);
     setName("");
     toast(t("APP.PRESETS.SAVED", { name: trimmed }));
@@ -100,63 +106,72 @@ export function Presets() {
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="step-heading" id="presets-label">
-        {t("APP.PRESETS.TITLE")}
-      </p>
-
       {naming ? (
         <form
-          className="flex items-center gap-2"
+          aria-labelledby="presets-label"
+          className="flex flex-col gap-0"
           onSubmit={(e) => {
             e.preventDefault();
             save();
           }}
         >
-          <input
-            autoFocus
-            className="ss-input min-w-0 flex-1"
-            aria-label={t("APP.PRESETS.NAME_LABEL")}
-            placeholder={t("APP.PRESETS.NAME_PLACEHOLDER")}
-            maxLength={PRESET_NAME_MAX}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            onKeyDown={(e) => e.key === "Escape" && setNaming(false)}
-          />
-          <Button type="submit" size="sm" variant="primary" disabled={!name.trim()}>
-            {t("APP.PRESETS.SAVE")}
-          </Button>
-          <Button size="sm" variant="ghost" onClick={() => setNaming(false)}>
-            {t("APP.PRESETS.CANCEL")}
-          </Button>
+          <p className="step-heading" id="presets-label">
+            {t("APP.PRESETS.TITLE")}
+          </p>
+          <div className="flex items-center gap-2">
+            <input
+              autoFocus
+              className="ss-input min-w-0 flex-1"
+              aria-label={t("APP.PRESETS.NAME_LABEL")}
+              placeholder={t("APP.PRESETS.NAME_PLACEHOLDER")}
+              maxLength={PRESET_NAME_MAX}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              onKeyDown={(e) => e.key === "Escape" && setNaming(false)}
+            />
+            <Button
+              type="submit"
+              size="sm"
+              variant="primary"
+              disabled={!name.trim()}
+            >
+              {t("APP.PRESETS.SAVE")}
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => setNaming(false)}>
+              {t("APP.PRESETS.CANCEL")}
+            </Button>
+          </div>
         </form>
       ) : (
-        <div className="flex items-center gap-2">
+        <div className="flex items-end gap-2">
           <Select
+            label={t("APP.PRESETS.TITLE")}
+            className="flex-1"
             value={active?.id ?? NONE}
-            onValueChange={(id) => {
+            onChange={(id) => {
               const preset = presets.find((p) => p.id === id);
               if (preset) apply(preset);
             }}
             disabled={presets.length === 0}
-          >
-            <SelectTrigger aria-labelledby="presets-label" className="bg-base-100 min-w-0 flex-1 border-none">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="bg-background">
-              <SelectGroup>
-                <SelectItem value={NONE} disabled>
-                  {presets.length === 0 ? t("APP.PRESETS.EMPTY") : t("APP.PRESETS.CUSTOM")}
-                </SelectItem>
-                {presets.map((p) => (
-                  <SelectItem key={p.id} value={p.id}>
-                    {p.name}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
+            options={[
+              {
+                value: NONE,
+                label:
+                  presets.length === 0
+                    ? t("APP.PRESETS.EMPTY")
+                    : t("APP.PRESETS.CUSTOM"),
+                disabled: true,
+              },
+              ...presets.map((p) => ({ value: p.id, label: p.name })),
+            ]}
+          />
           {active ? (
-            <Button size="sm" variant="ghost" onClick={() => remove(active)} aria-label={t("APP.PRESETS.DELETE_LABEL", { name: active.name })}>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => remove(active)}
+              aria-label={t("APP.PRESETS.DELETE_LABEL", { name: active.name })}
+            >
               {t("APP.PRESETS.DELETE")}
             </Button>
           ) : (

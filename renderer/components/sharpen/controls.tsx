@@ -7,6 +7,7 @@ import { GlassButton, type GlassButtonProps } from "@/components/liquid-glass";
 import Checkbox from "@/components/liquid-glass/controls/Checkbox";
 import RangeSlider from "@/components/liquid-glass/controls/RangeSlider";
 import Switch from "@/components/liquid-glass/controls/Switch";
+import { GlassSelect, type GlassSelectOption } from "@/components/liquid-glass/glass-select";
 import { useLayoutEffect, useRef, useState } from "react";
 
 /**
@@ -144,5 +145,40 @@ export function Range({ value, onChange, min, max, step = 1, className = "", dis
         showValue={false}
       />
     </div>
+  );
+}
+
+export type SelectOption = GlassSelectOption;
+
+type SelectProps = {
+  /** Shown as a step caption above the select, and its accessible name. */
+  label: string;
+  /** Keep the name for screen readers but show no caption (a caption is already nearby). */
+  hideLabel?: boolean;
+  options: SelectOption[];
+  value: string | null;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  disabled?: boolean;
+  className?: string;
+};
+
+/**
+ * The kit's GlassSelect: its list grows out of the button as one body of
+ * glass. Fills its row; caption and size match the sidebar (globals.css,
+ * `.ss-select`).
+ */
+export function Select({ label, hideLabel = false, options, value, onChange, placeholder, disabled, className = "" }: SelectProps) {
+  return (
+    <GlassSelect
+      label={label}
+      options={options}
+      value={value}
+      onValueChange={(next) => next !== null && onChange(next)}
+      placeholder={placeholder}
+      disabled={disabled}
+      tempo="quick"
+      className={`ss-select w-full min-w-0 ${hideLabel ? "ss-select-label-hidden" : ""} ${className}`.trim()}
+    />
   );
 }

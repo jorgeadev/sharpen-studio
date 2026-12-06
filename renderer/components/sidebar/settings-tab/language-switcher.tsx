@@ -1,51 +1,29 @@
 import { localeAtom, translationAtom } from "@/atoms/translations-atom";
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-} from "@/components/ui/select";
-import { useAtom, useAtomValue, useSetAtom } from "jotai";
+import { Select } from "@/components/sharpen/controls";
+import { useAtom, useAtomValue } from "jotai";
 
 const locales = {
   en: "English",
   es: "Español",
 };
 
+const options = Object.entries(locales)
+  .sort(([, a], [, b]) => a.localeCompare(b))
+  .map(([value, label]) => ({ value, label }));
+
 const LanguageSwitcher = ({ hideLabel = false }: { hideLabel?: boolean }) => {
   const [locale, setLocale] = useAtom(localeAtom);
   const t = useAtomValue(translationAtom);
 
   return (
-    <div className="flex flex-col gap-2">
-      {!hideLabel && (
-        <p className="text-sm font-medium">{t("SETTINGS.LANGUAGE.TITLE")}</p>
-      )}
-      <Select
-        value={locale}
-        onValueChange={(value) => setLocale(value as keyof typeof locales)}
-      >
-        <SelectTrigger aria-label={t("SETTINGS.LANGUAGE.TITLE")} className="bg-base-100 dark:bg-base-100 min-w-28 border-none">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent className="bg-background">
-          <SelectGroup>
-            {Object.entries(locales)
-              .sort(([, a], [, b]) => a.localeCompare(b))
-              .map((entry) => {
-                const [locale, label] = entry;
-                return (
-                  <SelectItem value={locale} key={locale}>
-                    {label.toLocaleUpperCase()}
-                  </SelectItem>
-                );
-              })}
-          </SelectGroup>
-        </SelectContent>
-      </Select>
-    </div>
+    <Select
+      label={t("SETTINGS.LANGUAGE.TITLE")}
+      hideLabel={hideLabel}
+      options={options}
+      value={locale}
+      onChange={(value) => setLocale(value as keyof typeof locales)}
+      className="max-w-56"
+    />
   );
 };
 

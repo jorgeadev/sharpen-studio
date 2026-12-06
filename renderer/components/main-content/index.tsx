@@ -15,6 +15,7 @@ import { FEATURE_FLAGS } from "@common/feature-flags";
 import { ImageFormat, VALID_IMAGE_FORMATS } from "@/lib/valid-formats";
 import ProgressBar from "./progress-bar";
 import { BatchQueue } from "./batch-queue";
+import { GpuNotice } from "./gpu-notice";
 import InstructionsCard from "./instructions-card";
 import MoreOptionsDrawer from "./more-options-drawer";
 import useUpscaylVersion from "../hooks/use-upscayl-version";
@@ -237,6 +238,8 @@ const MainContent = ({
       onDoubleClick={batchMode ? selectFolderHandler : selectImageHandler}
     >
       <MacTitlebarDragRegion />
+
+      <GpuNotice />
 
       {progress.length > 0 &&
         !queueActive &&

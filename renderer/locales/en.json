@@ -35,7 +35,8 @@
       "TITLE": "GPU ID",
       "DESCRIPTION": "Please read the Sharpen Studio documentation for more information.",
       "ADDITIONAL_DESCRIPTION": "Enable performance mode on Windows for better results.",
-      "PLACEHOLDER": "Default (0)"
+      "PLACEHOLDER": "Default (0)",
+      "DEVICES": "Graphics cards found"
     },
     "IMAGE_FORMAT": {
       "TITLE": "SAVE IMAGE AS",
@@ -358,5 +359,16 @@
       "NON_COMMERCIAL": "Models marked Non-Commercial may not be used for paid work.",
       "COMPARE": "You can compare every model with before-and-after samples when you pick one in step 2."
     }
+  },
+  "GPU_CHECK": {
+    "CAPTION": "Graphics check",
+    "NO_VULKAN_TITLE": "Your graphics driver needs an update",
+    "NO_VULKAN": "Sharpen Studio upscales on your graphics card through Vulkan, and Vulkan is not installed on this computer. It comes with the graphics driver: install the latest one from your card's maker, then check again.",
+    "FAILED_TITLE": "Your graphics card could not run a test upscale",
+    "FAILED": "Sharpen Studio tried a tiny upscale on your graphics card and it did not work. Updating the graphics driver fixes this in most cases. If it keeps failing, copy the diagnostics and report the problem.",
+    "DRIVERS": "Latest drivers:",
+    "CHECK_AGAIN": "Check again",
+    "CHECKING": "Checking…",
+    "DISMISS": "Dismiss"
   }
 }

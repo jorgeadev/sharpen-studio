@@ -217,7 +217,8 @@
       "PASS": "Doble escalado · pasada {pass} de 2",
       "BATCH_POSITION": "Imagen {index} de {total}",
       "BATCH_DONE": "{done} imágenes listas",
-      "ELAPSED": "Tiempo transcurrido"
+      "ELAPSED": "Tiempo transcurrido",
+      "LOADING_MODEL": "Cargando el modelo de IA…"
     },
     "RESET_BUTTON_TITLE": "Restablecer",
     "RIGHT_PANE_INFO": {

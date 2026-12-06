@@ -217,7 +217,8 @@
       "PASS": "Double upscale · pass {pass} of 2",
       "BATCH_POSITION": "Image {index} of {total}",
       "BATCH_DONE": "{done} images done",
-      "ELAPSED": "Elapsed time"
+      "ELAPSED": "Elapsed time",
+      "LOADING_MODEL": "Loading the AI model…"
     },
     "RESET_BUTTON_TITLE": "Reset",
     "RIGHT_PANE_INFO": {

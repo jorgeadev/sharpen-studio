@@ -59,6 +59,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # The Rust build embeds the UI and needs the engine sidecar in place.
+      - run: pnpm run tauri:prepare
+      - run: pnpm run ui:build
       - run: cargo test --locked
         working-directory: src-tauri
 

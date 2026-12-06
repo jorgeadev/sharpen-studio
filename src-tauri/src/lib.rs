@@ -10,6 +10,7 @@
 //! allowed.
 
 mod engine;
+mod gpu;
 mod jobs;
 mod system;
 
@@ -55,6 +56,10 @@ pub enum JobEvent {
 /// batch queue, so the page cannot read the names in any other folder.
 #[derive(Default)]
 struct PickedFolders(Mutex<std::collections::HashSet<PathBuf>>);
+
+/// The GPU check's answer, kept for the session (it costs about 1.5 s).
+#[derive(Default)]
+struct GpuState(tauri::async_runtime::Mutex<Option<gpu::GpuCheck>>);
 
 /// The custom models folder the UI last chose (it sends it at startup).
 #[derive(Default)]
@@ -137,6 +142,19 @@ async fn select_folder(app: AppHandle) -> Option<String> {
     }
     let folder = app.dialog().file().set_title("Select a folder").blocking_pick_folder();
     picked(&app, folder)
+}
+
+/// Can this machine upscale? Runs the engine once on a tiny image; `again`
+/// runs it anew (after the user updated the driver).
+#[tauri::command]
+async fn gpu_check(app: AppHandle, state: State<'_, GpuState>, again: Option<bool>) -> Result<gpu::GpuCheck, String> {
+    let mut cached = state.0.lock().await;
+    if let (Some(check), false) = (cached.as_ref(), again.unwrap_or(false)) {
+        return Ok(check.clone());
+    }
+    let check = gpu::probe(&app, &bundled_models(&app)?).await;
+    *cached = Some(check.clone());
+    Ok(check)
 }
 
 /// The images a batch of `folder` would upscale, in order (file names only).
@@ -418,12 +436,14 @@ pub fn run() {
         .manage(Runner::default())
         .manage(CustomModels::default())
         .manage(PickedFolders::default())
+        .manage(GpuState::default())
         .invoke_handler(tauri::generate_handler![
             select_image,
             select_folder,
             select_custom_models_folder,
             list_custom_models,
             list_batch_inputs,
+            gpu_check,
             open_folder,
             open_url,
             system_info,

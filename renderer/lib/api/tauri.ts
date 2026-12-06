@@ -1,7 +1,7 @@
 import { Channel, convertFileSrc, invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { getVersion } from "@tauri-apps/api/app";
-import type { Backend, BackendEvents, SystemInfo, UpscaleMode } from "./types";
+import type { Backend, BackendEvents, GpuCheck, SystemInfo, UpscaleMode } from "./types";
 
 /** What src-tauri/src/lib.rs sends while a job runs (JobEvent). */
 type JobEvent =
@@ -122,6 +122,7 @@ export function createTauriBackend(): Backend {
     getAppVersion: () => getVersion(),
     getSystemInfo: () => invoke<SystemInfo>("system_info"),
     listBatchInputs: (folder) => invoke<string[]>("list_batch_inputs", { folder }),
+    checkGpu: (again) => invoke<GpuCheck>("gpu_check", { again: again ?? false }),
 
     onFileDrop: (handler) => {
       // Rust handles the drop (so it can allow the file for the image viewer)

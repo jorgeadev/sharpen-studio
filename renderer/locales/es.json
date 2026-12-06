@@ -35,7 +35,8 @@
       "TITLE": "ID de GPU",
       "DESCRIPTION": "Consulta la documentación de Sharpen Studio para más información.",
       "ADDITIONAL_DESCRIPTION": "Habilita el modo de rendimiento en Windows para obtener mejores resultados.",
-      "PLACEHOLDER": "Predeterminada (0)"
+      "PLACEHOLDER": "Predeterminada (0)",
+      "DEVICES": "Tarjetas gráficas encontradas"
     },
     "IMAGE_FORMAT": {
       "TITLE": "GUARDAR IMAGEN COMO",
@@ -358,5 +359,16 @@
       "NON_COMMERCIAL": "Los modelos marcados como No Comercial no se pueden usar para trabajos pagados.",
       "COMPARE": "Puedes comparar cada modelo con ejemplos de antes y después al elegirlo en el paso 2."
     }
+  },
+  "GPU_CHECK": {
+    "CAPTION": "Comprobación gráfica",
+    "NO_VULKAN_TITLE": "Tu controlador gráfico necesita una actualización",
+    "NO_VULKAN": "Sharpen Studio aumenta las imágenes en tu tarjeta gráfica mediante Vulkan, y Vulkan no está instalado en esta computadora. Viene con el controlador gráfico: instala el más reciente del fabricante de tu tarjeta y vuelve a comprobar.",
+    "FAILED_TITLE": "Tu tarjeta gráfica no pudo hacer un aumento de prueba",
+    "FAILED": "Sharpen Studio probó un aumento muy pequeño en tu tarjeta gráfica y no funcionó. Actualizar el controlador gráfico lo resuelve en la mayoría de los casos. Si sigue fallando, copia el diagnóstico y reporta el problema.",
+    "DRIVERS": "Controladores más recientes:",
+    "CHECK_AGAIN": "Comprobar de nuevo",
+    "CHECKING": "Comprobando…",
+    "DISMISS": "Cerrar"
   }
 }

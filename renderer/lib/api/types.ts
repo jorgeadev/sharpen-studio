@@ -65,6 +65,11 @@ export interface Backend {
    * null when this backend has no queue panel (Electron, browser preview).
    */
   listBatchInputs(folder: string): Promise<string[] | null>;
+  /**
+   * Can this machine upscale? null where the backend does not check
+   * (Electron, browser preview). `again` re-runs the check.
+   */
+  checkGpu(again?: boolean): Promise<GpuCheck | null>;
 
   upscaleImage(payload: ImageUpscaylPayload): void;
   upscaleDouble(payload: DoubleUpscaylPayload): void;
@@ -89,3 +94,9 @@ export interface Backend {
   onFileDrop(handler: (path: string) => void): Unsubscribe;
   on<E extends keyof BackendEvents>(event: E, handler: (payload: BackendEvents[E]) => void): Unsubscribe;
 }
+
+/** The startup GPU check (src-tauri/src/gpu.rs). */
+export type GpuCheck =
+  | { status: "ok"; devices: string[] }
+  | { status: "noVulkan" }
+  | { status: "failed"; message: string; devices: string[] };

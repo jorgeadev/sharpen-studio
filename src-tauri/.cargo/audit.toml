@@ -1,0 +1,13 @@
+# cargo audit settings (run weekly in CI, see .github/workflows/audit.yml).
+# Every ignored advisory has a reason and a date to look again.
+
+[advisories]
+ignore = [
+  # quick-xml 0.37 through little_exif (EXIF copy). Two denial-of-service
+  # bugs in XML parsing: a crafted image can make the metadata copy slow or
+  # memory-hungry. Copying metadata is off by default and runs only on images
+  # the user picked. little_exif 0.6.23 is the latest and still pins 0.37.
+  # Look again: 2027-03-01, or when little_exif moves to quick-xml >= 0.41.
+  "RUSTSEC-2026-0194",
+  "RUSTSEC-2026-0195",
+]

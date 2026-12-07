@@ -54,6 +54,10 @@ const faq = [
 		a: "The installer isn't code-signed yet. Choose “More info” then “Run anyway”. You can check the download against the SHA-256 on the release page.",
 	},
 	{
+		q: "My antivirus or VirusTotal flags the installer.",
+		a: "A few engines use machine-learning guesses that flag new, unsigned installers which unpack and run programs. These are false positives: the major engines (Microsoft Defender, Kaspersky, ESET, Bitdefender) report it clean. Check the SHA-256 shown next to the file on the release page, and see the code signing policy.",
+	},
+	{
 		q: "Can I use the results commercially?",
 		a: "The app, yes. Three bundled models (Remacri, Ultramix and Ultrasharp) have non-commercial licences; the app marks them, so pick another model for paid work.",
 	},
@@ -278,7 +282,7 @@ const faq = [
           <a href={releases} class="btn">All releases</a>
         </div>
         <p class="relative mt-5 text-[13px] text-faint">
-          Updates install from inside the app. Needs a Vulkan graphics card.
+          Updates install from inside the app. Needs a Vulkan graphics card.{" · "}<a class="link" href={`${repo}/blob/main/docs/CODE_SIGNING.md`}>Code signing policy</a>
         </p>
       </div>
     </section>
@@ -311,7 +315,7 @@ const faq = [
         © 2026 Sharpen Studio{" · "}<a class="link" href={repo}>Source code</a>{" · "}<a class="link" href={`${repo}/blob/main/LICENSE`}>AGPL-3.0</a>
       </p>
       <p>
-        Based on <a class="link" href="https://github.com/upscayl/upscayl">Upscayl</a> by Nayam Amarshe and TGS963{" · "}<a class="link" href={`${repo}/blob/main/MODEL_LICENSES.md`}>Model licences</a>
+        Based on <a class="link" href="https://github.com/upscayl/upscayl">Upscayl</a> by Nayam Amarshe and TGS963{" · "}<a class="link" href={`${repo}/blob/main/MODEL_LICENSES.md`}>Model licences</a>{" · "}<a class="link" href={`${repo}/blob/main/docs/CODE_SIGNING.md`}>Code signing policy</a>
       </p>
     </div>
   </footer>

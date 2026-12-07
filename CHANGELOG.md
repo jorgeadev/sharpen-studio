@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+### Fixed
+
+- The installer and uninstaller show Sharpen Studio's icon instead of the default installer icon.
+- The installer's welcome and finish pages have a Sharpen Studio side image.
+
 ## 0.1.0 — first release
 
 Sharpen Studio is a Windows AI image upscaler, forked from [Upscayl](https://github.com/upscayl/upscayl) v2.15.1 and rebuilt on Tauri.

@@ -16,7 +16,9 @@
       "!resources",
       "!renderer/components/liquid-glass",
       "!**/*.plist",
-      "!pnpm-lock.yaml"
+      "!pnpm-lock.yaml",
+      "!website/dist",
+      "!website/.astro"
     ]
   },
   "formatter": {
@@ -55,5 +57,6 @@
         "useIterableCallbackReturn": "warn"
       }
     }
-  }
+  },
+  "overrides": []
 }

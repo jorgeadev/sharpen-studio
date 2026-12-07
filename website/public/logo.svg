@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Sharpen Studio">
+  <defs>
+    <radialGradient id="glow" cx="0.22" cy="0.12" r="0.9">
+      <stop offset="0" stop-color="#e2b269" stop-opacity="0.16"/>
+      <stop offset="0.6" stop-color="#e2b269" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- tile -->
+  <rect x="32" y="32" width="448" height="448" rx="104" fill="#0d0d10"/>
+  <rect x="32" y="32" width="448" height="448" rx="104" fill="url(#glow)"/>
+  <rect x="33" y="33" width="446" height="446" rx="103" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+  <!-- low-resolution half: pixel steps -->
+  <path fill="#e2b269" d="M130 242V242H151V214H172V186H193V158H214V130H235V102H251V410H235V382H214V354H193V326H172V298H151V270H130Z"/>
+  <!-- sharpened half: clean edge -->
+  <path fill="#e2b269" d="M261 95L382 256L261 417Z"/>
+  <!-- compare line -->
+  <rect x="255" y="60" width="2" height="392" fill="#e2b269" fill-opacity="0.6"/>
+</svg>

@@ -69,6 +69,10 @@ Model authors and licenses are listed in [NOTICE.md](NOTICE.md) and
 [MODEL_LICENSES.md](MODEL_LICENSES.md). The exact upstream base is recorded
 in [UPSTREAM.md](UPSTREAM.md).
 
+## Code signing policy
+
+See [docs/CODE_SIGNING.md](docs/CODE_SIGNING.md): what is signed, who can approve a release, and the privacy policy.
+
 ## License
 
 [AGPL-3.0](LICENSE). The complete source of every build is available in this

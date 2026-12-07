@@ -8,6 +8,10 @@ name: Release
 # - Pull request that changes the packaging: builds only, as a dry run.
 #   Dependabot PRs get no repository secrets, so there the build skips the
 #   signed update files (tauri.unsigned.conf.json) instead of failing.
+#
+# Code signing (Authenticode) through SignPath runs on tag builds once the
+# repository variable SIGNPATH_ORGANIZATION_ID is set; see docs/CODE_SIGNING.md.
+# Each signing request waits for a manual approval in SignPath.
 on:
     push:
         tags:
@@ -33,6 +37,7 @@ jobs:
         runs-on: windows-latest
         permissions:
             contents: write # create the draft release
+            actions: read # SignPath reads the unsigned installer artifact
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -78,7 +83,7 @@ jobs:
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
                   # Signs the update (installer .sig + latest.json) for the in-app
-                  # updater. Code signing of the .exe is not set up yet.
+                  # updater. Authenticode signing of the .exe follows below (SignPath).
                   TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
                   TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
               with:
@@ -90,7 +95,9 @@ jobs:
                   releaseBody: |
                       Free AI image upscaler for Windows 10 and 11 (64-bit), running offline on your graphics card.
 
-                      **Download:** `Sharpen.Studio_*_x64-setup.exe` below. The installer isn't code-signed yet, so Windows SmartScreen may say "Windows protected your PC": choose **More info**, then **Run anyway**.
+                      **Download:** `Sharpen.Studio_*_x64-setup.exe` below. ${{ vars.SIGNPATH_ORGANIZATION_ID != '' && 'The installer is code-signed; see the [code signing policy](https://github.com/jorgeadev/sharpen-studio/blob/main/docs/CODE_SIGNING.md).' || 'The installer isn''t code-signed yet, so Windows SmartScreen may say "Windows protected your PC": choose **More info**, then **Run anyway**. A few antivirus tools may also flag it; that is a false positive (see the [code signing policy](https://github.com/jorgeadev/sharpen-studio/blob/main/docs/CODE_SIGNING.md)).' }}
+
+                      **Check the download:** GitHub shows each file's SHA-256 next to it below.
 
                       **What's new:** see [CHANGELOG.md](https://github.com/jorgeadev/sharpen-studio/blob/main/CHANGELOG.md). Model licences: [MODEL_LICENSES.md](https://github.com/jorgeadev/sharpen-studio/blob/main/MODEL_LICENSES.md).
 
@@ -99,3 +106,59 @@ jobs:
                   prerelease: false
                   uploadWorkflowArtifacts: true
                   uploadUpdaterJson: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}
+
+            # ---- Code signing (SignPath), tag builds only, once configured ----
+
+            - name: Find the installer
+              id: installer
+              if: startsWith(github.ref, 'refs/tags/') && vars.SIGNPATH_ORGANIZATION_ID != ''
+              shell: bash
+              run: |
+                  path=$(ls src-tauri/target/release/bundle/nsis/*-setup.exe)
+                  echo "path=${path}" >> "$GITHUB_OUTPUT"
+                  echo "name=$(basename "${path}")" >> "$GITHUB_OUTPUT"
+
+            - name: Upload the unsigned installer for SignPath
+              id: upload-unsigned
+              if: steps.installer.outputs.path != ''
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: unsigned-installer
+                  path: ${{ steps.installer.outputs.path }}
+                  if-no-files-found: error
+
+            - name: Sign the installer (SignPath, waits for approval)
+              if: steps.installer.outputs.path != ''
+              uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
+              with:
+                  api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+                  organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+                  project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'sharpen-studio' }}
+                  signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG || 'release-signing' }}
+                  github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
+                  wait-for-completion: true
+                  wait-for-completion-timeout-in-seconds: 7200
+                  output-artifact-directory: signed
+
+            - name: Check the Authenticode signature
+              if: steps.installer.outputs.path != ''
+              shell: pwsh
+              run: |
+                  $file = Join-Path signed "${{ steps.installer.outputs.name }}"
+                  $sig = Get-AuthenticodeSignature $file
+                  "$($sig.Status): $($sig.SignerCertificate.Subject)"
+                  if ($sig.Status -ne 'Valid') { throw "The signed installer's signature is $($sig.Status)" }
+
+            # Authenticode changed the file, so re-sign it for the updater and
+            # replace the unsigned installer, its .sig and latest.json on the draft.
+            - name: Replace the release files with the signed installer
+              if: steps.installer.outputs.path != ''
+              shell: bash
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+                  TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+              run: |
+                  gh release download "${GITHUB_REF_NAME}" --pattern latest.json --dir updater
+                  node scripts/finalize-signed-installer.mjs                     --exe "signed/${{ steps.installer.outputs.name }}"                     --latest updater/latest.json                     --repo "${GITHUB_REPOSITORY}" --tag "${GITHUB_REF_NAME}" --out final
+                  gh release upload "${GITHUB_REF_NAME}" final/* --clobber

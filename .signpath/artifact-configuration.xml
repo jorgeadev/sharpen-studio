@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SignPath artifact configuration for Sharpen Studio (paste into the SignPath project).
+     The release workflow uploads the NSIS installer with actions/upload-artifact, which
+     zips it, so the root is a zip file holding one setup.exe. The metadata restrictions
+     make SignPath refuse anything that isn't this product's installer. -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <zip-file>
+    <pe-file path="Sharpen Studio_*_x64-setup.exe" product-name="Sharpen Studio" max-matches="1">
+      <authenticode-sign />
+    </pe-file>
+  </zip-file>
+</artifact-configuration>

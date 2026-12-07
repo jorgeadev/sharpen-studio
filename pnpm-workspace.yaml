@@ -1,2 +1,6 @@
+# The desktop app is the root package; the website is a second package.
+packages:
+  - website
+
 allowBuilds:
   esbuild: true

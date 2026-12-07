@@ -42,6 +42,7 @@ cd sharpen-studio
 pnpm install
 pnpm dev          # run the app with hot reload
 pnpm typecheck    # type-check the interface
+pnpm check        # format and lint with Biome (CI runs `biome ci`)
 pnpm build        # build the Windows installer into src-tauri/target/release/bundle/
 cd src-tauri && cargo test
 ```
@@ -51,6 +52,9 @@ needs the updater key in `TAURI_SIGNING_PRIVATE_KEY` (the key or its path) and
 its password in `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. Releases are built by
 CI from a `v*` tag, which has both as secrets; `pnpm tauri build --no-bundle`
 builds the app without them.
+
+The repo is a pnpm workspace: the app is the root package and the download
+website is `website/` (`pnpm site:dev`, see [website/README.md](website/README.md)).
 
 Branching: feature branches merge into `develop` by pull request, and only
 `develop` merges into `main`. See [CONTRIBUTING-BRANCHES.md](CONTRIBUTING-BRANCHES.md).

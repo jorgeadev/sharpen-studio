@@ -37,6 +37,8 @@
     "lint": "biome lint .",
     "format": "biome format --write .",
     "check": "biome check --write .",
+    "site:dev": "pnpm --filter sharpen-studio-website dev",
+    "site:build": "pnpm --filter sharpen-studio-website build",
     "validate-schema": "node scripts/validate-schema.js",
     "ui:dev": "vite --config renderer.vite.config.ts",
     "ui:build": "vite build --config renderer.vite.config.ts",

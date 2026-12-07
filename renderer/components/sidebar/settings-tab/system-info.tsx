@@ -1,6 +1,7 @@
 import useSystemInfo from "@/components/hooks/use-system-info";
 import useTranslation from "@/components/hooks/use-translation";
 import React from "react";
+import { SettingRow } from "./setting-row";
 
 /** Known keys get a readable, translated label; anything else shows its key. */
 const LABELS: Record<string, string> = {
@@ -29,17 +30,16 @@ const SystemInfo = () => {
   );
 
   return (
-    <div className="flex w-full flex-col gap-2">
-      <p className="ss-setting-title">{t("SETTINGS.SYSTEM_INFO.TITLE")}</p>
-      <dl className="ss-panel flex flex-col divide-y divide-white/[0.06] px-4 py-1 text-xs">
+    <SettingRow title={t("SETTINGS.SYSTEM_INFO.TITLE")}>
+      <dl className="grid grid-cols-1 gap-x-6 gap-y-3 text-xs sm:grid-cols-2">
         {rows.map(([name, value]) => (
-          <div key={name} className="flex flex-col gap-0.5 py-2.5">
+          <div key={name} className="flex min-w-0 flex-col gap-0.5">
             <dt className="text-base-content/55 text-[11px]">{name}</dt>
             <dd className="ss-mono text-[11.5px] break-words text-[#ecebe7]">{value}</dd>
           </div>
         ))}
       </dl>
-    </div>
+    </SettingRow>
   );
 };
 

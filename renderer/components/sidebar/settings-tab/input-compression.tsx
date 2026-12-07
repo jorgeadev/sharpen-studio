@@ -1,6 +1,7 @@
 import { translationAtom } from "@/atoms/translations-atom";
 import { useAtomValue } from "jotai";
 import { CheckBox, Range, Toggle } from "@/components/sharpen/controls";
+import { SettingRow } from "./setting-row";
 
 type CompressionInputProps = {
   compression: number;
@@ -14,17 +15,19 @@ export function InputCompression({
   const t = useAtomValue(translationAtom);
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-baseline justify-between gap-2">
-        <p className="ss-setting-title">{t("SETTINGS.IMAGE_COMPRESSION.TITLE")}</p>
-        <span className="ss-field-value">{compression}%</span>
-      </div>
-      {compression > 0 && (
-        <p className="text-xs text-base-content/80">
-          {t("SETTINGS.IMAGE_COMPRESSION.DESCRIPTION")}
-        </p>
-      )}
-      <Range label={t("SETTINGS.IMAGE_COMPRESSION.TITLE", { compression: String(compression) })} value={Number(compression)} onChange={handleCompressionChange} min={0} max={100} className="w-full" />
-    </div>
+    <SettingRow
+      title={t("SETTINGS.IMAGE_COMPRESSION.TITLE")}
+      value={`${compression}%`}
+      description={compression > 0 ? t("SETTINGS.IMAGE_COMPRESSION.DESCRIPTION") : undefined}
+    >
+      <Range
+        label={t("SETTINGS.IMAGE_COMPRESSION.TITLE", { compression: String(compression) })}
+        value={Number(compression)}
+        onChange={handleCompressionChange}
+        min={0}
+        max={100}
+        className="w-full"
+      />
+    </SettingRow>
   );
 }

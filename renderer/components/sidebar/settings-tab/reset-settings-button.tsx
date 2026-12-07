@@ -3,6 +3,7 @@ import { useAtomValue } from "jotai";
 import React from "react";
 import { Button } from "@/components/sharpen/controls";
 import { toast } from "@/components/sharpen/glass";
+import { SettingRow } from "./setting-row";
 
 export function ResetSettingsButton({
   hideLabel = false,
@@ -10,21 +11,24 @@ export function ResetSettingsButton({
   hideLabel?: boolean;
 }) {
   const t = useAtomValue(translationAtom);
+  const button = (
+    <Button
+      size={hideLabel ? "md" : "sm"}
+      onClick={async () => {
+        localStorage.clear();
+        toast(t("SETTINGS.RESET_SETTINGS.ALERT"));
+      }}
+    >
+      {t("SETTINGS.RESET_SETTINGS.BUTTON_TITLE")}
+    </Button>
+  );
+  // The error screen shows the button alone.
+  if (hideLabel) return button;
   return (
-    <div className="flex flex-col items-start gap-2">
-      {!hideLabel && (
-        <p className="ss-setting-title">
-          {t("SETTINGS.RESET_SETTINGS.BUTTON_TITLE")}
-        </p>
-      )}
-      <Button
-        
-        onClick={async () => {
-          localStorage.clear();
-          toast(t("SETTINGS.RESET_SETTINGS.ALERT"));
-        }}>
-        {t("SETTINGS.RESET_SETTINGS.BUTTON_TITLE")}
-      </Button>
-    </div>
+    <SettingRow
+      title={t("SETTINGS.RESET_SETTINGS.BUTTON_TITLE")}
+      description={t("SETTINGS.RESET_SETTINGS.DESCRIPTION")}
+      control={button}
+    />
   );
 }

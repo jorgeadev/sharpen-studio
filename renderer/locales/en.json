@@ -19,7 +19,7 @@
       "DESCRIPTION": "PNG compression is lossless, so it might not reduce the file size significantly and higher compression values might affect the performance. JPG and WebP compression is lossy."
     },
     "CUSTOM_MODELS": {
-      "TITLE": "ADD CUSTOM MODELS",
+      "TITLE": "Add custom models",
       "BUTTON_FOLDER": "Select Folder",
       "DESCRIPTION": "You can add your own models easily. For more details:",
       "LINK_TITLE": "Custom Models Repository",
@@ -27,7 +27,7 @@
       "LICENSE_WARNING": "Custom models come with their own licences. Many allow personal use only. Check each model's licence before using its results commercially."
     },
     "CUSTOM_INPUT_RESOLUTION": {
-      "TITLE": "CUSTOM OUTPUT WIDTH",
+      "TITLE": "Custom output width",
       "RESTART": "Takes effect after a restart.",
       "DESCRIPTION": "Use a custom width for the output images. The height will be adjusted automatically. Enabling this will override the scale setting."
     },
@@ -39,13 +39,13 @@
       "DEVICES": "Graphics cards found"
     },
     "IMAGE_FORMAT": {
-      "TITLE": "SAVE IMAGE AS",
+      "TITLE": "Save image as",
       "PNG": "PNG",
       "JPG": "JPG",
       "WEBP": "WEBP"
     },
     "COPY_METADATA": {
-      "TITLE": "COPY IMAGE METADATA",
+      "TITLE": "Copy image metadata",
       "DESCRIPTION": "Keep original image metadata (EXIF) in the upscaled image.",
       "SUGGEST_JPG_TITLE": "Recommended format change",
       "SUGGEST_JPG_DESCRIPTION": "For better metadata compatibility across different systems, we recommend using JPG format. Would you like to change?",
@@ -62,33 +62,35 @@
       "ON_COPY": "Copied",
       "BUTTON_TITLE": "Copy log",
       "NO_LOGS": "Nothing logged yet",
-      "TITLE": "LOG"
+      "TITLE": "Log"
     },
     "OVERWRITE_TOGGLE": {
-      "TITLE": "OVERWRITE PREVIOUS UPSCALE",
+      "TITLE": "Overwrite previous upscale",
       "DESCRIPTION": "If enabled, Sharpen Studio will process the image again instead of loading it directly."
     },
     "RESET_SETTINGS": {
       "BUTTON_TITLE": "Reset settings",
-      "ALERT": "Settings reset. Restart Sharpen Studio to finish."
+      "ALERT": "Settings reset. Restart Sharpen Studio to finish.",
+      "DESCRIPTION": "Restore every setting to its default. Your images are not touched."
     },
     "SAVE_OUTPUT_FOLDER": {
-      "TITLE": "SAVE OUTPUT FOLDER",
+      "TITLE": "Remember output folder",
       "DESCRIPTION": "If enabled, the output folder will be remembered between sessions."
     },
     "AUTO_UPDATE": {
-      "TITLE": "AUTO UPDATE",
+      "TITLE": "Check for updates automatically",
       "DESCRIPTION": "Check for a new version when the app starts. Nothing installs until you choose to."
     },
     "LANGUAGE": {
-      "TITLE": "LANGUAGE"
+      "TITLE": "Language",
+      "DESCRIPTION": "The language of the whole app."
     },
     "CUSTOM_TILE_SIZE": {
-      "TITLE": "TILE SIZE",
+      "TITLE": "Tile size",
       "DESCRIPTION": "The image is upscaled in square tiles of this size. 256 works on most graphics cards. Use a smaller number if you run out of GPU memory, or 0 to let the engine choose (it sometimes damages part of large images)."
     },
     "TURN_OFF_NOTIFICATIONS": {
-      "TITLE": "TURN OFF NOTIFICATIONS",
+      "TITLE": "Turn off notifications",
       "DESCRIPTION": "If enabled, Sharpen Studio will not send any system notifications on success or failure."
     },
     "SUPPORT": {
@@ -112,7 +114,7 @@
       "SHELL": "App shell"
     },
     "ABOUT": {
-      "TITLE": "ABOUT",
+      "TITLE": "About",
       "DESCRIPTION": "An AI image upscaler that runs entirely on your computer. Your images never leave it. Free software under the GNU AGPL-3.0.",
       "NOTICES": "Notices",
       "CREDITS": "Credits",
@@ -122,6 +124,40 @@
       "ENGINE_BASED_ON": "based on",
       "MODELS": "Models:",
       "MODEL_LICENSES": "Model licences"
+    },
+    "PAGE": {
+      "DESCRIPTION": "Preferences for every upscale. Changes are saved as you make them."
+    },
+    "SECTIONS": {
+      "GENERAL": {
+        "TITLE": "General",
+        "DESCRIPTION": "Language and notifications."
+      },
+      "OUTPUT": {
+        "TITLE": "Output",
+        "DESCRIPTION": "Format, size and where upscaled images are saved."
+      },
+      "PERFORMANCE": {
+        "TITLE": "Performance",
+        "DESCRIPTION": "Graphics card, tile size and quality modes."
+      },
+      "MODELS": {
+        "TITLE": "Models",
+        "DESCRIPTION": "Add your own AI models."
+      },
+      "UPDATES": {
+        "TITLE": "Updates",
+        "DESCRIPTION": "How Sharpen Studio stays up to date."
+      },
+      "HELP": {
+        "TITLE": "Help & diagnostics",
+        "DESCRIPTION": "Report a problem, logs and system details."
+      },
+      "ABOUT": {
+        "TITLE": "About",
+        "DESCRIPTION": "Version, licence and credits."
+      },
+      "NAV": "Settings sections"
     }
   },
   "APP": {

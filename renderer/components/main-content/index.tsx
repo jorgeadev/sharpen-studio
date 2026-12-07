@@ -27,6 +27,8 @@ import useTranslation from "../hooks/use-translation";
 import SliderView from "./slider-view";
 import { toast } from "@/components/sharpen/glass";
 import { Button } from "@/components/sharpen/controls";
+import { SettingsPage } from "@/components/sidebar/settings-tab";
+import { sidebarTabAtom } from "@/atoms/ui-atom";
 
 type MainContentProps = {
   imagePath: string;
@@ -61,6 +63,7 @@ const MainContent = ({
   setDimensions,
 }: MainContentProps) => {
   const t = useTranslation();
+  const settingsOpen = useAtomValue(sidebarTabAtom) === 1;
   const logit = useLogger();
   const version = useUpscaylVersion();
 
@@ -226,7 +229,7 @@ const MainContent = ({
 
   return (
     <div
-      className="relative flex h-screen w-full flex-col items-center justify-center"
+      className="relative flex h-screen w-full min-w-0 flex-col items-center justify-center"
       onDrop={handleDrop}
       onDragOver={handleDragOver}
       onDragEnter={handleDragEnter}
@@ -314,6 +317,9 @@ const MainContent = ({
             sanitizedUpscaledImagePath={sanitizedUpscaledImagePath}
           />
         )}
+
+      {/* SETTINGS: the sidebar's Settings tab fills the main area. */}
+      {settingsOpen && <SettingsPage />}
     </div>
   );
 };

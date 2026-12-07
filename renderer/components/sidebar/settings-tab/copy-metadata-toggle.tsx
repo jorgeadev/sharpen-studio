@@ -3,6 +3,8 @@ import { translationAtom } from "@/atoms/translations-atom";
 import { copyMetadataAtom } from "@/atoms/user-settings-atom";
 import { useAtom, useAtomValue } from "jotai";
 import { Button, CheckBox, Range, Toggle } from "@/components/sharpen/controls";
+import { SettingRow } from "./setting-row";
+import { Dialog } from "@/components/sharpen/glass";
 
 type CopyMetadataToggleProps = {
   saveImageAs: string;
@@ -37,61 +39,33 @@ const CopyMetadataToggle = ({ saveImageAs, setExportType }: CopyMetadataTogglePr
   }, [setCopyMetadata]);
 
   return (
-    <div className="flex flex-col gap-2">
-      <p className="ss-setting-title" id="copy-metadata-title">
-        {t("SETTINGS.COPY_METADATA.TITLE")}
-      </p>
-      <p className="text-xs text-base-content/80" id="copy-metadata-description">
-        {t("SETTINGS.COPY_METADATA.DESCRIPTION")}
-      </p>
-      <Toggle label={t("SETTINGS.COPY_METADATA.TITLE")} checked={copyMetadata} onChange={handleToggle} />
-      {copyMetadata && !["jpg", "jpeg"].includes(saveImageAs.toLowerCase()) && (
-        <p className="text-xs text-warning">
-          {t("WARNING.METADATA_FORMAT.DESCRIPTION")}
-        </p>
-      )}
-      
-      {showSuggestModal && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
-          onClick={() => setShowSuggestModal(false)}
-          onKeyDown={(e) => e.key === "Escape" && setShowSuggestModal(false)}
-          tabIndex={0}
-        >
-          <div 
-            className="w-96 rounded-lg bg-base-100 p-6 shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex justify-between items-center mb-2">
-              <h3 className="text-lg font-semibold">
-                {t("SETTINGS.COPY_METADATA.SUGGEST_JPG_TITLE")}
-              </h3>
-              <Button variant="ghost" size="sm" 
-                 
-                onClick={() => setShowSuggestModal(false)}
-                aria-label={t("APP.DIALOG_BOX.CLOSE")}>
-                ×
-              </Button>
-            </div>
-            <p className="mb-4 text-sm text-base-content/80">
-              {t("SETTINGS.COPY_METADATA.SUGGEST_JPG_DESCRIPTION")}
-            </p>
-            <div className="flex justify-end gap-2">
-              <Button
-                
-                onClick={handleChangeToJpg}>
-                {t("SETTINGS.COPY_METADATA.CHANGE_TO_JPG")}
-              </Button>
-              <Button
-                
-                onClick={handleKeepFormat}>
-                {t("SETTINGS.COPY_METADATA.KEEP_CURRENT_FORMAT").replace("{format}", saveImageAs.toUpperCase())}
-              </Button>
-            </div>
-          </div>
+    <>
+      <SettingRow
+        title={t("SETTINGS.COPY_METADATA.TITLE")}
+        description={t("SETTINGS.COPY_METADATA.DESCRIPTION")}
+        control={<Toggle label={t("SETTINGS.COPY_METADATA.TITLE")} checked={copyMetadata} onChange={handleToggle} />}
+      >
+        {copyMetadata && !["jpg", "jpeg"].includes(saveImageAs.toLowerCase()) && (
+          <p className="ss-row-note">{t("WARNING.METADATA_FORMAT.DESCRIPTION")}</p>
+        )}
+      </SettingRow>
+      <Dialog
+        open={showSuggestModal}
+        onOpenChange={setShowSuggestModal}
+        title={t("SETTINGS.COPY_METADATA.SUGGEST_JPG_TITLE")}
+        description={t("SETTINGS.COPY_METADATA.SUGGEST_JPG_DESCRIPTION")}
+        closeLabel={t("APP.DIALOG_BOX.CLOSE")}
+      >
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button onClick={handleKeepFormat}>
+            {t("SETTINGS.COPY_METADATA.KEEP_CURRENT_FORMAT").replace("{format}", saveImageAs.toUpperCase())}
+          </Button>
+          <Button variant="primary" onClick={handleChangeToJpg}>
+            {t("SETTINGS.COPY_METADATA.CHANGE_TO_JPG")}
+          </Button>
         </div>
-      )}
-    </div>
+      </Dialog>
+    </>
   );
 };
 

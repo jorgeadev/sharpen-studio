@@ -19,7 +19,7 @@
       "DESCRIPTION": "La compresión PNG es sin pérdida, por lo que puede que no reduzca el tamaño del archivo significativamente y los valores de compresión más altos podrían afectar el rendimiento. La compresión JPG y WebP es con pérdida."
     },
     "CUSTOM_MODELS": {
-      "TITLE": "AÑADIR MODELOS PERSONALIZADOS",
+      "TITLE": "Añadir modelos personalizados",
       "BUTTON_FOLDER": "Seleccionar carpeta",
       "DESCRIPTION": "Puedes añadir tus propios modelos fácilmente. Para más detalles:",
       "LINK_TITLE": "Repositorio de Modelos Personalizados",
@@ -27,7 +27,7 @@
       "LICENSE_WARNING": "Los modelos personalizados tienen sus propias licencias. Muchos solo permiten uso personal. Revisa la licencia de cada modelo antes de usar sus resultados con fines comerciales."
     },
     "CUSTOM_INPUT_RESOLUTION": {
-      "TITLE": "ANCHO DE SALIDA PERSONALIZADO",
+      "TITLE": "Ancho de salida personalizado",
       "RESTART": "Se aplica después de reiniciar.",
       "DESCRIPTION": "Usa un ancho personalizado para las imágenes de salida. La altura se ajustará automáticamente. Al habilitar esto, se anulará la configuración de escala."
     },
@@ -39,13 +39,13 @@
       "DEVICES": "Tarjetas gráficas encontradas"
     },
     "IMAGE_FORMAT": {
-      "TITLE": "GUARDAR IMAGEN COMO",
+      "TITLE": "Guardar imagen como",
       "PNG": "PNG",
       "JPG": "JPG",
       "WEBP": "WEBP"
     },
     "COPY_METADATA": {
-      "TITLE": "COPIAR METADATOS DE IMAGEN",
+      "TITLE": "Copiar metadatos de imagen",
       "DESCRIPTION": "Mantener los metadatos originales de la imagen (EXIF) en la imagen escalada.",
       "SUGGEST_JPG_TITLE": "Cambio de formato recomendado",
       "SUGGEST_JPG_DESCRIPTION": "Para una mejor compatibilidad de metadatos entre diferentes sistemas, recomendamos usar el formato JPG. ¿Desea cambiar?",
@@ -62,33 +62,35 @@
       "ON_COPY": "Copiado",
       "BUTTON_TITLE": "Copiar registro",
       "NO_LOGS": "Aún no hay registros",
-      "TITLE": "REGISTRO"
+      "TITLE": "Registro"
     },
     "OVERWRITE_TOGGLE": {
-      "TITLE": "SOBREESCRIBIR ESCALADO ANTERIOR",
+      "TITLE": "Sobrescribir escalado anterior",
       "DESCRIPTION": "Si está activado, Sharpen Studio procesará la imagen de nuevo en lugar de cargarla directamente."
     },
     "RESET_SETTINGS": {
       "BUTTON_TITLE": "Restablecer ajustes",
-      "ALERT": "Ajustes restablecidos. Reinicia Sharpen Studio para terminar."
+      "ALERT": "Ajustes restablecidos. Reinicia Sharpen Studio para terminar.",
+      "DESCRIPTION": "Devuelve todos los ajustes a sus valores por defecto. Tus imágenes no se tocan."
     },
     "SAVE_OUTPUT_FOLDER": {
-      "TITLE": "GUARDAR CARPETA DE SALIDA",
+      "TITLE": "Recordar carpeta de salida",
       "DESCRIPTION": "Si está habilitado, la carpeta de salida se recordará entre sesiones."
     },
     "AUTO_UPDATE": {
-      "TITLE": "ACTUALIZACIÓN AUTOMÁTICA",
+      "TITLE": "Buscar actualizaciones automáticamente",
       "DESCRIPTION": "Buscar una versión nueva al abrir la aplicación. No se instala nada hasta que lo elijas."
     },
     "LANGUAGE": {
-      "TITLE": "IDIOMA"
+      "TITLE": "Idioma",
+      "DESCRIPTION": "El idioma de toda la aplicación."
     },
     "CUSTOM_TILE_SIZE": {
-      "TITLE": "TAMAÑO DE MOSAICO",
+      "TITLE": "Tamaño de mosaico",
       "DESCRIPTION": "La imagen se amplía en mosaicos cuadrados de este tamaño. 256 funciona en la mayoría de las tarjetas gráficas. Usa un número menor si se agota la memoria de la GPU, o 0 para que el motor elija (a veces daña parte de las imágenes grandes)."
     },
     "TURN_OFF_NOTIFICATIONS": {
-      "TITLE": "APAGAR NOTIFICACIONES",
+      "TITLE": "Desactivar notificaciones",
       "DESCRIPTION": "Si está activado, Sharpen Studio no enviará notificaciones del sistema al terminar o fallar."
     },
     "SUPPORT": {
@@ -112,7 +114,7 @@
       "SHELL": "Entorno de la app"
     },
     "ABOUT": {
-      "TITLE": "ACERCA DE",
+      "TITLE": "Acerca de",
       "DESCRIPTION": "Un ampliador de imágenes con IA que funciona por completo en tu computadora. Tus imágenes nunca salen de ella. Software libre bajo la GNU AGPL-3.0.",
       "NOTICES": "Avisos",
       "CREDITS": "Créditos",
@@ -122,6 +124,40 @@
       "ENGINE_BASED_ON": "basado en",
       "MODELS": "Modelos:",
       "MODEL_LICENSES": "Licencias de los modelos"
+    },
+    "PAGE": {
+      "DESCRIPTION": "Preferencias para cada escalado. Los cambios se guardan al hacerlos."
+    },
+    "SECTIONS": {
+      "GENERAL": {
+        "TITLE": "General",
+        "DESCRIPTION": "Idioma y notificaciones."
+      },
+      "OUTPUT": {
+        "TITLE": "Salida",
+        "DESCRIPTION": "Formato, tamaño y dónde se guardan las imágenes escaladas."
+      },
+      "PERFORMANCE": {
+        "TITLE": "Rendimiento",
+        "DESCRIPTION": "Tarjeta gráfica, tamaño de mosaico y modos de calidad."
+      },
+      "MODELS": {
+        "TITLE": "Modelos",
+        "DESCRIPTION": "Añade tus propios modelos de IA."
+      },
+      "UPDATES": {
+        "TITLE": "Actualizaciones",
+        "DESCRIPTION": "Cómo se mantiene al día Sharpen Studio."
+      },
+      "HELP": {
+        "TITLE": "Ayuda y diagnóstico",
+        "DESCRIPTION": "Informar de un problema, registros y datos del sistema."
+      },
+      "ABOUT": {
+        "TITLE": "Acerca de",
+        "DESCRIPTION": "Versión, licencia y créditos."
+      },
+      "NAV": "Secciones de ajustes"
     }
   },
   "APP": {

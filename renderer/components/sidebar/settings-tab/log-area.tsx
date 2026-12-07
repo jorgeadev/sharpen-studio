@@ -2,6 +2,7 @@ import { translationAtom } from "@/atoms/translations-atom";
 import { useAtomValue } from "jotai";
 import React, { useEffect } from "react";
 import { Button } from "@/components/sharpen/controls";
+import { SettingRow } from "./setting-row";
 
 type LogAreaProps = {
   copyOnClickHandler: () => void;
@@ -24,31 +25,24 @@ export function LogArea({
   }, [logData]);
 
   return (
-    <div className="relative flex flex-col gap-2">
-      <div className="flex items-center gap-2">
-        <p className="ss-setting-title">{t("SETTINGS.LOG_AREA.TITLE")}</p>
-        <Button size="xs"  onClick={copyOnClickHandler}>
-          {isCopied ? (
-            <span>{t("SETTINGS.LOG_AREA.ON_COPY")}</span>
-          ) : (
-            <span>{t("SETTINGS.LOG_AREA.BUTTON_TITLE")}</span>
-          )}
+    <SettingRow
+      title={t("SETTINGS.LOG_AREA.TITLE")}
+      control={
+        <Button size="sm" onClick={copyOnClickHandler}>
+          {isCopied ? t("SETTINGS.LOG_AREA.ON_COPY") : t("SETTINGS.LOG_AREA.BUTTON_TITLE")}
         </Button>
-      </div>
+      }
+    >
       <code
-        className="ss-panel ss-mono relative flex h-52 max-h-52 flex-col gap-2 overflow-y-auto p-4 text-[11px] leading-relaxed break-all"
+        className="ss-panel ss-mono relative flex h-56 max-h-56 flex-col gap-1.5 overflow-y-auto p-4 text-[11px] leading-relaxed break-all"
         ref={ref}
       >
-        {logData.length === 0 && (
-          <p className="text-base-content/70">
-            {t("SETTINGS.LOG_AREA.NO_LOGS")}
-          </p>
-        )}
+        {logData.length === 0 && <p className="text-base-content/70">{t("SETTINGS.LOG_AREA.NO_LOGS")}</p>}
 
         {logData.map((logLine: string, i: number) => (
           <p key={i}>{logLine}</p>
         ))}
       </code>
-    </div>
+    </SettingRow>
   );
 }

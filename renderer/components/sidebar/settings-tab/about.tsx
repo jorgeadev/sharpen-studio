@@ -13,17 +13,14 @@ function Link({ href, children }: { href: string; children: React.ReactNode }) {
   );
 }
 
-/** Settings → About: version, licence and credits (see NOTICE.md). */
+/** Settings → About: version, licence and credits (see NOTICE.md), as one row of its card. */
 export function About() {
   const t = useAtomValue(translationAtom);
   const version = useUpscaylVersion();
 
   return (
-    <section className="flex flex-col gap-3" aria-labelledby="about-title">
-      <p id="about-title" className="ss-setting-title">
-        {t("SETTINGS.ABOUT.TITLE")}
-      </p>
-      <div className="rounded-box border-base-content/10 flex flex-col gap-3 border p-4 text-xs leading-relaxed">
+    <section aria-label={t("SETTINGS.ABOUT.TITLE")}>
+      <div className="ss-setting-row flex flex-col gap-3 text-xs leading-relaxed">
         <p>
           <span className="text-sm font-semibold">{t("TITLE")}</span>{" "}
           <span className="ss-mono text-base-content/60">

@@ -4,6 +4,7 @@ import { useAtom, useAtomValue } from "jotai";
 import { Button, Toggle } from "@/components/sharpen/controls";
 import useUpdates from "@/components/hooks/use-updates";
 import { AlertCircle, ArrowUpCircle, CheckCircle2, Loader2 } from "lucide-react";
+import { SettingRow } from "./setting-row";
 
 const AutoUpdateToggle = () => {
   const [autoUpdate, setAutoUpdate] = useAtom(autoUpdateAtom);
@@ -22,21 +23,18 @@ const AutoUpdateToggle = () => {
             : null;
 
   return (
-    <div className="flex flex-col gap-2">
-      <p className="ss-setting-title">{t("SETTINGS.AUTO_UPDATE.TITLE")}</p>
-      <p className="text-xs text-base-content/80">
-        {t("SETTINGS.AUTO_UPDATE.DESCRIPTION")}
-      </p>
-      <Toggle label={t("SETTINGS.AUTO_UPDATE.TITLE")} checked={autoUpdate} onChange={() => {
-          setAutoUpdate((prev) => !prev);
-        }} />
+    <SettingRow
+      title={t("SETTINGS.AUTO_UPDATE.TITLE")}
+      description={t("SETTINGS.AUTO_UPDATE.DESCRIPTION")}
+      control={<Toggle label={t("SETTINGS.AUTO_UPDATE.TITLE")} checked={autoUpdate} onChange={() => setAutoUpdate((prev) => !prev)} />}
+    >
       {supported && (
-        <div className="flex flex-col items-start gap-2">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <Button size="sm" disabled={state.phase === "checking" || state.phase === "installing"} onClick={() => void check()}>
             {t("UPDATES.CHECK_NOW")}
           </Button>
           {/* Always in the page, so screen readers hear each change. */}
-          <div role="status" className="w-full">
+          <div role="status">
             {status && (
               <p className={`ss-status ${status.tone}`}>
                 {status.icon}
@@ -46,7 +44,7 @@ const AutoUpdateToggle = () => {
           </div>
         </div>
       )}
-    </div>
+    </SettingRow>
   );
 };
 

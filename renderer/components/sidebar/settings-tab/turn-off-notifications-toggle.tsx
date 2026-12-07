@@ -2,6 +2,7 @@ import { translationAtom } from "@/atoms/translations-atom";
 import { turnOffNotificationsAtom } from "@/atoms/user-settings-atom";
 import { useAtom, useAtomValue } from "jotai";
 import { CheckBox, Range, Toggle } from "@/components/sharpen/controls";
+import { SettingRow } from "./setting-row";
 
 const TurnOffNotificationsToggle = () => {
   const [turnOffNotifications, setTurnOffNotifications] = useAtom(
@@ -10,17 +11,11 @@ const TurnOffNotificationsToggle = () => {
   const t = useAtomValue(translationAtom);
 
   return (
-    <div className="flex flex-col gap-2">
-      <p className="ss-setting-title">
-        {t("SETTINGS.TURN_OFF_NOTIFICATIONS.TITLE")}
-      </p>
-      <p className="text-xs text-base-content/80">
-        {t("SETTINGS.TURN_OFF_NOTIFICATIONS.DESCRIPTION")}
-      </p>
-      <Toggle label={t("SETTINGS.TURN_OFF_NOTIFICATIONS.TITLE")} checked={turnOffNotifications} onChange={() => {
-          setTurnOffNotifications(!turnOffNotifications);
-        }} />
-    </div>
+    <SettingRow
+      title={t("SETTINGS.TURN_OFF_NOTIFICATIONS.TITLE")}
+      description={t("SETTINGS.TURN_OFF_NOTIFICATIONS.DESCRIPTION")}
+      control={<Toggle label={t("SETTINGS.TURN_OFF_NOTIFICATIONS.TITLE")} checked={turnOffNotifications} onChange={() => setTurnOffNotifications(!turnOffNotifications)} />}
+    />
   );
 };
 

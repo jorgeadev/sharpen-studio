@@ -3,6 +3,7 @@
 ## 0.1.1
 
 ### Fixed
+
 - The installer and uninstaller show Sharpen Studio's icon instead of the default installer icon.
 - The installer's welcome and finish pages have a Sharpen Studio side image.
 

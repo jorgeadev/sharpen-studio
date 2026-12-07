@@ -141,35 +141,49 @@
       "IMPORTED_CUSTOM_MODELS": "Modelos personalizados importados",
       "BEFORE": "Antes",
       "AFTER": "Después",
-      "ZOOM": "Zoom",
+      "SUBTITLE": "Elige un modelo para verlo en una imagen de ejemplo y arrastra el divisor para comparar.",
+      "USE": "Usar este modelo",
+      "IN_USE": "En uso",
+      "NON_COMMERCIAL": "No comercial",
+      "NON_COMMERCIAL_HINT": "La licencia de este modelo no permite trabajos de pago.",
+      "NO_PREVIEW": "Los modelos personalizados no tienen vista previa.",
+      "DIVIDER": "Divisor de antes y después",
+      "LIST": "Modelos de IA",
       "MODELS": {
         "upscayl-standard-4x": {
           "NAME": "Upscayl Estándar",
-          "DESCRIPTION": "Adecuado para la mayoría de las imágenes."
+          "DESCRIPTION": "Adecuado para la mayoría de las imágenes.",
+          "TAG": "Versátil"
         },
         "upscayl-lite-4x": {
           "NAME": "Upscayl Lite",
-          "DESCRIPTION": "Adecuado para la mayoría de las imágenes. Escalado de alta velocidad con mínima pérdida de calidad."
+          "DESCRIPTION": "Adecuado para la mayoría de las imágenes. Escalado de alta velocidad con mínima pérdida de calidad.",
+          "TAG": "El más rápido"
         },
         "remacri-4x": {
-          "NAME": "Remacri (No Comercial)",
-          "DESCRIPTION": "Para imágenes naturales. Añade nitidez y detalle. No uso comercial."
+          "NAME": "Remacri",
+          "DESCRIPTION": "Para imágenes naturales. Añade nitidez y detalle.",
+          "TAG": "Fotos"
         },
         "ultramix-balanced-4x": {
-          "NAME": "Ultramix (No Comercial)",
-          "DESCRIPTION": "Para imágenes naturales con un equilibrio de nitidez y detalle."
+          "NAME": "Ultramix",
+          "DESCRIPTION": "Para imágenes naturales con un equilibrio de nitidez y detalle.",
+          "TAG": "Fotos"
         },
         "ultrasharp-4x": {
-          "NAME": "Ultranítido (No Comercial)",
-          "DESCRIPTION": "Para imágenes naturales con un enfoque en la nitidez."
+          "NAME": "Ultranítido",
+          "DESCRIPTION": "Para imágenes naturales con un enfoque en la nitidez.",
+          "TAG": "Fotos"
         },
         "digital-art-4x": {
           "NAME": "Arte Digital",
-          "DESCRIPTION": "Para arte digital e ilustraciones."
+          "DESCRIPTION": "Para arte digital e ilustraciones.",
+          "TAG": "Ilustración"
         },
         "high-fidelity-4x": {
           "NAME": "Alta Fidelidad",
-          "DESCRIPTION": "Para todo tipo de imágenes con un enfoque en detalles realistas y texturas suaves."
+          "DESCRIPTION": "Para todo tipo de imágenes con un enfoque en detalles realistas y texturas suaves.",
+          "TAG": "Realista"
         }
       }
     },

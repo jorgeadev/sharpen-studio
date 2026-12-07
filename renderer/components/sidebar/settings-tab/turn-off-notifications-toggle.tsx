@@ -12,13 +12,7 @@ const TurnOffNotificationsToggle = () => {
 		<SettingRow
 			title={t("SETTINGS.TURN_OFF_NOTIFICATIONS.TITLE")}
 			description={t("SETTINGS.TURN_OFF_NOTIFICATIONS.DESCRIPTION")}
-			control={
-				<Toggle
-					label={t("SETTINGS.TURN_OFF_NOTIFICATIONS.TITLE")}
-					checked={turnOffNotifications}
-					onChange={() => setTurnOffNotifications(!turnOffNotifications)}
-				/>
-			}
+			control={<Toggle label={t("SETTINGS.TURN_OFF_NOTIFICATIONS.TITLE")} checked={turnOffNotifications} onChange={() => setTurnOffNotifications(!turnOffNotifications)} />}
 		/>
 	);
 };

@@ -106,9 +106,7 @@ function ModelsStep() {
 					</div>
 				))}
 			</dl>
-			<p className="border-base-content/10 text-base-content/70 mt-5 border-t pt-4 text-xs">
-				{t("ONBOARDING_DIALOG.MODELS.NON_COMMERCIAL")}
-			</p>
+			<p className="border-base-content/10 text-base-content/70 mt-5 border-t pt-4 text-xs">{t("ONBOARDING_DIALOG.MODELS.NON_COMMERCIAL")}</p>
 			<p className="text-base-content/70 mt-2 text-xs">{t("ONBOARDING_DIALOG.MODELS.COMPARE")}</p>
 		</Panel>
 	);
@@ -172,9 +170,7 @@ export function OnboardingDialog() {
 					</Button>
 				)}
 				<Button variant="primary" className="min-w-40" onClick={() => (isLast ? finish() : setStep(step + 1))}>
-					{isLast
-						? t("ONBOARDING_DIALOG.GET_STARTED_BUTTON_TITLE")
-						: t("ONBOARDING_DIALOG.NEXT_BUTTON_TITLE")}
+					{isLast ? t("ONBOARDING_DIALOG.GET_STARTED_BUTTON_TITLE") : t("ONBOARDING_DIALOG.NEXT_BUTTON_TITLE")}
 				</Button>
 			</div>
 		</Dialog>

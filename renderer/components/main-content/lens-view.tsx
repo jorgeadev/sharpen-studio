@@ -13,13 +13,7 @@ const ZOOM = 4;
  * original and of the result, enlarged. Everything is drawn on canvases from image pyramids, and
  * pointer moves only update a ref and redraw once per frame.
  */
-const LensViewer = ({
-	sanitizedImagePath,
-	sanitizedUpscaledImagePath,
-}: {
-	sanitizedImagePath: string;
-	sanitizedUpscaledImagePath: string;
-}) => {
+const LensViewer = ({ sanitizedImagePath, sanitizedUpscaledImagePath }: { sanitizedImagePath: string; sanitizedUpscaledImagePath: string }) => {
 	const t = useTranslation();
 	const original = usePyramid(sanitizedImagePath);
 	const result = usePyramid(sanitizedUpscaledImagePath);
@@ -99,44 +93,22 @@ const LensViewer = ({
 	};
 
 	return (
-		<div
-			ref={boxRef}
-			onPointerMove={onPointerMove}
-			onPointerLeave={onPointerLeave}
-			className="relative h-full w-full cursor-crosshair overflow-hidden select-none"
-		>
-			<canvas
-				ref={canvasRef}
-				className="absolute inset-0 h-full w-full"
-				aria-label={t("APP.SLIDER.ORIGINAL_TITLE")}
-			/>
+		<div ref={boxRef} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave} className="relative h-full w-full cursor-crosshair overflow-hidden select-none">
+			<canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-label={t("APP.SLIDER.ORIGINAL_TITLE")} />
 			{!original.pyramid && (
-				<p
-					className="ss-viewer-notice absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2"
-					role="status"
-				>
+				<p className="ss-viewer-notice absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2" role="status">
 					{original.error ? t("APP.VIEWER.ERROR") : t("APP.VIEWER.LOADING")}
 				</p>
 			)}
-			<div
-				ref={markRef}
-				className="ss-lens-mark pointer-events-none absolute top-0 left-0"
-				style={{ display: "none" }}
-			/>
+			<div ref={markRef} className="ss-lens-mark pointer-events-none absolute top-0 left-0" style={{ display: "none" }} />
 			<div ref={popupRef} className="pointer-events-none absolute top-0 left-0 gap-2" style={{ display: "none" }}>
 				{[
 					[beforeRef, t("APP.SLIDER.ORIGINAL_TITLE")],
 					[afterRef, t("APP.SLIDER.UPSCAYLED_TITLE")],
 				].map(([ref, label]) => (
 					<figure key={label as string} className="ss-lens-box relative">
-						<canvas
-							ref={ref as React.RefObject<HTMLCanvasElement>}
-							style={{ width: BOX, height: BOX }}
-							className="block"
-						/>
-						<figcaption className="ss-compare-label absolute bottom-2 left-1/2 -translate-x-1/2">
-							{label as string}
-						</figcaption>
+						<canvas ref={ref as React.RefObject<HTMLCanvasElement>} style={{ width: BOX, height: BOX }} className="block" />
+						<figcaption className="ss-compare-label absolute bottom-2 left-1/2 -translate-x-1/2">{label as string}</figcaption>
 					</figure>
 				))}
 			</div>

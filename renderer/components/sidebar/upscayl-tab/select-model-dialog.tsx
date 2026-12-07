@@ -49,13 +49,7 @@ function BeforeAfter({ model }: { model: ModelId }) {
 			onPointerCancel={() => (dragging.current = false)}
 		>
 			<img src={src("after")} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover" />
-			<img
-				src={src("before")}
-				alt=""
-				draggable={false}
-				className="absolute inset-0 h-full w-full object-cover"
-				style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
-			/>
+			<img src={src("before")} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
 			<div
 				role="slider"
 				tabIndex={0}
@@ -69,12 +63,8 @@ function BeforeAfter({ model }: { model: ModelId }) {
 			>
 				<CompareHandle />
 			</div>
-			<span className="ss-compare-label pointer-events-none absolute bottom-3 left-3">
-				{t("APP.MODEL_SELECTION.BEFORE")}
-			</span>
-			<span className="ss-compare-label pointer-events-none absolute right-3 bottom-3">
-				{t("APP.MODEL_SELECTION.AFTER")}
-			</span>
+			<span className="ss-compare-label pointer-events-none absolute bottom-3 left-3">{t("APP.MODEL_SELECTION.BEFORE")}</span>
+			<span className="ss-compare-label pointer-events-none absolute right-3 bottom-3">{t("APP.MODEL_SELECTION.AFTER")}</span>
 		</div>
 	);
 }
@@ -104,8 +94,7 @@ const SelectModelDialog = () => {
 	const builtIn = Object.keys(MODELS) as ModelId[];
 	const ids: string[] = [...builtIn, ...customModelIds];
 	const name = (id: string) => (isBuiltInModel(id) ? t(`APP.MODEL_SELECTION.MODELS.${id}.NAME`) : id);
-	const optionEl = (id: string) =>
-		listRef.current?.querySelector<HTMLElement>(`[data-model="${CSS.escape(id)}"]`) ?? null;
+	const optionEl = (id: string) => listRef.current?.querySelector<HTMLElement>(`[data-model="${CSS.escape(id)}"]`) ?? null;
 
 	// Opening shows the model in use, with its row in view and focused.
 	// biome-ignore lint/correctness/useExhaustiveDependencies: runs only when the listed values change, on purpose
@@ -168,9 +157,7 @@ const SelectModelDialog = () => {
 				</div>
 				{known && (
 					<>
-						<p className="text-base-content/65 line-clamp-2 text-xs leading-snug">
-							{t(`APP.MODEL_SELECTION.MODELS.${id}.DESCRIPTION`)}
-						</p>
+						<p className="text-base-content/65 line-clamp-2 text-xs leading-snug">{t(`APP.MODEL_SELECTION.MODELS.${id}.DESCRIPTION`)}</p>
 						<div className="mt-1 flex flex-wrap gap-1.5">
 							<span className="ss-badge">{t(`APP.MODEL_SELECTION.MODELS.${id}.TAG`)}</span>
 							{MODELS[id].nonCommercial && <NonCommercial />}
@@ -189,9 +176,7 @@ const SelectModelDialog = () => {
 				<SwatchBookIcon className="mr-1 h-5 w-5 shrink-0" aria-hidden />
 				<span className="min-w-0 truncate">{name(selectedModelId)}</span>
 				{isBuiltInModel(selectedModelId) && MODELS[selectedModelId].nonCommercial && (
-					<span className="ss-badge ss-badge-nc ml-auto shrink-0">
-						{t("APP.MODEL_SELECTION.NON_COMMERCIAL")}
-					</span>
+					<span className="ss-badge ss-badge-nc ml-auto shrink-0">{t("APP.MODEL_SELECTION.NON_COMMERCIAL")}</span>
 				)}
 			</Button>
 
@@ -218,11 +203,7 @@ const SelectModelDialog = () => {
 							{builtIn.map(option)}
 							{customModelIds.length > 0 && (
 								// biome-ignore lint/a11y/useSemanticElements: a group of listbox options; a fieldset would break the listbox
-								<div
-									role="group"
-									aria-labelledby="ss-custom-models"
-									className="mt-3 flex flex-col gap-1.5"
-								>
+								<div role="group" aria-labelledby="ss-custom-models" className="mt-3 flex flex-col gap-1.5">
 									<p id="ss-custom-models" className="step-heading px-1">
 										{t("APP.MODEL_SELECTION.IMPORTED_CUSTOM_MODELS")}
 									</p>
@@ -246,19 +227,13 @@ const SelectModelDialog = () => {
 								<div className="min-w-0 flex-1">
 									<div className="flex flex-wrap items-center gap-2">
 										<h3 className="text-lg font-semibold">{name(preview)}</h3>
-										{previewKnown && (
-											<span className="ss-badge">
-												{t(`APP.MODEL_SELECTION.MODELS.${preview}.TAG`)}
-											</span>
-										)}
+										{previewKnown && <span className="ss-badge">{t(`APP.MODEL_SELECTION.MODELS.${preview}.TAG`)}</span>}
 										{previewKnown && MODELS[preview].nonCommercial && <NonCommercial />}
 									</div>
 									{previewKnown && (
 										<p className="text-base-content/70 mt-1 text-sm">
 											{t(`APP.MODEL_SELECTION.MODELS.${preview}.DESCRIPTION`)}
-											{MODELS[preview].nonCommercial && (
-												<> {t("APP.MODEL_SELECTION.NON_COMMERCIAL_HINT")}</>
-											)}
+											{MODELS[preview].nonCommercial && <> {t("APP.MODEL_SELECTION.NON_COMMERCIAL_HINT")}</>}
 										</p>
 									)}
 								</div>

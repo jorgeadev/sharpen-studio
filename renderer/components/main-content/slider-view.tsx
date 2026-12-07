@@ -25,13 +25,7 @@ const STEP = 1.25;
  * Input only updates refs and asks for one draw per frame; the images are drawn from a pyramid of
  * tiles (lib/image-pyramid), so the cost follows the size of the window, not of the image.
  */
-const SliderView = ({
-	sanitizedImagePath,
-	sanitizedUpscaledImagePath,
-}: {
-	sanitizedImagePath: string;
-	sanitizedUpscaledImagePath: string;
-}) => {
+const SliderView = ({ sanitizedImagePath, sanitizedUpscaledImagePath }: { sanitizedImagePath: string; sanitizedUpscaledImagePath: string }) => {
 	const t = useTranslation();
 	const original = usePyramid(sanitizedImagePath);
 	const result = usePyramid(sanitizedUpscaledImagePath);
@@ -79,12 +73,7 @@ const SliderView = ({
 			ctx.beginPath();
 			ctx.rect(from, 0, to - from, h);
 			ctx.clip();
-			p.draw(
-				ctx,
-				{ x: u0, y: t0, w: u1 - u0, h: t1 - t0 },
-				{ x: x0 + u0 * s, y: y0 + t0 * s, w: (u1 - u0) * s, h: (t1 - t0) * s },
-				s * dpr >= 2,
-			);
+			p.draw(ctx, { x: u0, y: t0, w: u1 - u0, h: t1 - t0 }, { x: x0 + u0 * s, y: y0 + t0 * s, w: (u1 - u0) * s, h: (t1 - t0) * s }, s * dpr >= 2);
 			ctx.restore();
 		};
 		paint(original.pyramid, 0, split);
@@ -159,11 +148,7 @@ const SliderView = ({
 		const onWheel = (e: WheelEvent) => {
 			e.preventDefault();
 			const r = el.getBoundingClientRect();
-			zoomAt(
-				view.current.zoom * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)),
-				e.clientX - r.left,
-				e.clientY - r.top,
-			);
+			zoomAt(view.current.zoom * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)), e.clientX - r.left, e.clientY - r.top);
 		};
 		el.addEventListener("wheel", onWheel, { passive: false });
 		return () => el.removeEventListener("wheel", onWheel);
@@ -186,16 +171,7 @@ const SliderView = ({
 	const onHandleKey = (e: React.KeyboardEvent) => {
 		const step = e.shiftKey ? 0.1 : 0.02;
 		const at = divider.current;
-		const next =
-			e.key === "ArrowLeft"
-				? at - step
-				: e.key === "ArrowRight"
-					? at + step
-					: e.key === "Home"
-						? 0
-						: e.key === "End"
-							? 1
-							: null;
+		const next = e.key === "ArrowLeft" ? at - step : e.key === "ArrowRight" ? at + step : e.key === "Home" ? 0 : e.key === "End" ? 1 : null;
 		if (next === null) return;
 		e.preventDefault();
 		divider.current = Math.min(1, Math.max(0, next));
@@ -258,10 +234,7 @@ const SliderView = ({
 		>
 			<canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden />
 			{!result.pyramid && (
-				<p
-					className="ss-viewer-notice absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2"
-					role="status"
-				>
+				<p className="ss-viewer-notice absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2" role="status">
 					{result.error ? t("APP.VIEWER.ERROR") : t("APP.VIEWER.LOADING")}
 				</p>
 			)}
@@ -312,13 +285,7 @@ const SliderView = ({
 					<Plus aria-hidden />
 				</button>
 				<span className="ss-viewer-sep" aria-hidden />
-				<button
-					type="button"
-					onClick={() => setView(FIT)}
-					aria-pressed={Math.abs(zoom - 1) < 0.005}
-					aria-label={t("APP.VIEWER.FIT")}
-					title={`${t("APP.VIEWER.FIT")} (0)`}
-				>
+				<button type="button" onClick={() => setView(FIT)} aria-pressed={Math.abs(zoom - 1) < 0.005} aria-label={t("APP.VIEWER.FIT")} title={`${t("APP.VIEWER.FIT")} (0)`}>
 					<Maximize2 aria-hidden />
 				</button>
 				<button

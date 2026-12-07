@@ -39,13 +39,9 @@ export function GpuNotice() {
 				<h2 id="gpu-notice-title" className="ss-title">
 					{noVulkan ? t("GPU_CHECK.NO_VULKAN_TITLE") : t("GPU_CHECK.FAILED_TITLE")}
 				</h2>
-				<p className="text-base-content/80 text-sm">
-					{noVulkan ? t("GPU_CHECK.NO_VULKAN") : t("GPU_CHECK.FAILED")}
-				</p>
+				<p className="text-base-content/80 text-sm">{noVulkan ? t("GPU_CHECK.NO_VULKAN") : t("GPU_CHECK.FAILED")}</p>
 				{check.status === "failed" && (
-					<p className="ss-mono text-base-content/60 border-base-content/10 rounded border px-3 py-2 text-[11px] break-words">
-						{check.message}
-					</p>
+					<p className="ss-mono text-base-content/60 border-base-content/10 rounded border px-3 py-2 text-[11px] break-words">{check.message}</p>
 				)}
 				<p className="text-base-content/80 text-sm">
 					{t("GPU_CHECK.DRIVERS")}{" "}
@@ -69,9 +65,7 @@ export function GpuNotice() {
 							setTimeout(() => setCopied(false), 2000);
 						}}
 					>
-						{copied
-							? t("SETTINGS.SUPPORT.DIAGNOSTICS_COPIED")
-							: t("SETTINGS.SUPPORT.DIAGNOSTICS_BUTTON_TITLE")}
+						{copied ? t("SETTINGS.SUPPORT.DIAGNOSTICS_COPIED") : t("SETTINGS.SUPPORT.DIAGNOSTICS_BUTTON_TITLE")}
 					</Button>
 					<Button variant="ghost" onClick={() => setDismissed(true)}>
 						{t("GPU_CHECK.DISMISS")}

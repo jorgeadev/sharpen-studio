@@ -28,16 +28,7 @@ const clock = (seconds: number) => {
  * The panel over the image while an upscale runs: what is happening, how far it is,
  * how long it has taken, and Stop. A batch in Tauri has its own queue panel instead.
  */
-function ProgressBar({
-	progress,
-	doubleUpscaylCounter,
-	batchMode,
-}: {
-	progress: string;
-	doubleUpscaylCounter: number;
-	batchMode: boolean;
-	resetImagePaths: () => void;
-}) {
+function ProgressBar({ progress, doubleUpscaylCounter, batchMode }: { progress: string; doubleUpscaylCounter: number; batchMode: boolean; resetImagePaths: () => void }) {
 	const t = useAtomValue(translationAtom);
 	const setProgress = useSetAtom(progressAtom);
 	const logit = useLogger();
@@ -126,11 +117,7 @@ function ProgressBar({
 
 	return (
 		<div className="ss-progress-backdrop absolute inset-0 z-50 flex items-center justify-center p-6">
-			<Card
-				className="ss-progress-card flex w-full max-w-[22rem] flex-col gap-5 p-6"
-				role="status"
-				aria-live="polite"
-			>
+			<Card className="ss-progress-card flex w-full max-w-[22rem] flex-col gap-5 p-6" role="status" aria-live="polite">
 				<div className="flex items-center gap-3">
 					<SharpenLogo variant="mark" className="ss-progress-mark h-7 w-7 shrink-0" aria-hidden />
 					<div className="flex min-w-0 flex-col">
@@ -159,10 +146,7 @@ function ProgressBar({
 						aria-valuemax={100}
 						aria-valuenow={overall === null ? undefined : Math.round(overall)}
 					>
-						<div
-							className="ss-progress-fill"
-							style={{ width: overall === null ? undefined : `${overall}%` }}
-						/>
+						<div className="ss-progress-fill" style={{ width: overall === null ? undefined : `${overall}%` }} />
 					</div>
 					{position && <span className="text-base-content/55 text-xs">{position}</span>}
 				</div>

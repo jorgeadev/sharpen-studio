@@ -16,15 +16,7 @@
 		"sample-upscayl-standard-4x.webp",
 		"ui-screenshot.png"
 	],
-	"models": [
-		"digital-art-4x",
-		"high-fidelity-4x",
-		"remacri-4x",
-		"ultramix-balanced-4x",
-		"ultrasharp-4x",
-		"upscayl-lite-4x",
-		"upscayl-standard-4x"
-	],
+	"models": ["digital-art-4x", "high-fidelity-4x", "remacri-4x", "ultramix-balanced-4x", "ultrasharp-4x", "upscayl-lite-4x", "upscayl-standard-4x"],
 	"runs": [
 		{
 			"exit_code": 0,

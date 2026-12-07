@@ -1,3 +1,4 @@
+import { version } from "../../../package.json";
 import type { Backend, BackendEvents } from "./types";
 
 type Handler = (payload: unknown) => void;
@@ -38,7 +39,7 @@ export function createMockBackend(): Backend & {
 		publicUrl: (relative) => `./${relative}`,
 		openExternal: (url) => window.open(url, "_blank", "noopener"),
 
-		getAppVersion: async () => "0.0.0-preview",
+		getAppVersion: async () => version,
 		getSystemInfo: async () => ({ platform: "browser" }),
 		listBatchInputs: async () => null,
 		checkGpu: async () => null,

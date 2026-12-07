@@ -69,8 +69,7 @@ export function BatchQueue({
 	}, [folder]);
 
 	useEffect(() => {
-		const set = (index: number, row: Partial<Row>) =>
-			setRows((rows) => rows?.map((r, i) => (i === index - 1 ? { ...r, ...row } : r)));
+		const set = (index: number, row: Partial<Row>) => setRows((rows) => rows?.map((r, i) => (i === index - 1 ? { ...r, ...row } : r)));
 		const offs = [
 			api.on("batchFile", ({ index }) => {
 				if (index === 1) {
@@ -88,11 +87,7 @@ export function BatchQueue({
 			}),
 			api.on("stopped", () => {
 				setStopped(true);
-				setRows((rows) =>
-					rows?.map((r) =>
-						r.status === "queued" || r.status === "running" ? { ...r, status: "notProcessed" } : r,
-					),
-				);
+				setRows((rows) => rows?.map((r) => (r.status === "queued" || r.status === "running" ? { ...r, status: "notProcessed" } : r)));
 			}),
 		];
 		return () => offs.forEach((off) => off());
@@ -130,11 +125,7 @@ export function BatchQueue({
 				: t("APP.BATCH_QUEUE.SUMMARY_READY", { total: String(total) });
 
 	return (
-		<section
-			aria-labelledby="batch-queue-title"
-			className="z-40 w-[min(42rem,90%)]"
-			onDoubleClick={(e) => e.stopPropagation()}
-		>
+		<section aria-labelledby="batch-queue-title" className="z-40 w-[min(42rem,90%)]" onDoubleClick={(e) => e.stopPropagation()}>
 			<Card className="flex max-h-[80vh] flex-col">
 				<header className="border-base-content/10 flex flex-col gap-3 border-b p-4">
 					<div className="flex items-start justify-between gap-4">
@@ -145,8 +136,7 @@ export function BatchQueue({
 							</h2>
 							<p className="text-base-content/70 text-xs" aria-live="polite">
 								{summary}
-								{counts.failed > 0 &&
-									` · ${t("APP.BATCH_QUEUE.FAILED_COUNT", { failed: String(counts.failed) })}`}
+								{counts.failed > 0 && ` · ${t("APP.BATCH_QUEUE.FAILED_COUNT", { failed: String(counts.failed) })}`}
 							</p>
 						</div>
 						{running && (
@@ -169,10 +159,7 @@ export function BatchQueue({
 							aria-valuenow={Math.round(finished ? 100 : percent)}
 							className="bg-base-content/10 h-px w-full"
 						>
-							<div
-								className="bg-secondary h-px transition-[width] duration-300"
-								style={{ width: `${finished ? 100 : percent}%` }}
-							/>
+							<div className="bg-secondary h-px transition-[width] duration-300" style={{ width: `${finished ? 100 : percent}%` }} />
 						</div>
 					)}
 					{finished && (
@@ -187,21 +174,14 @@ export function BatchQueue({
 						<li
 							key={row.name}
 							ref={row.status === "running" ? runningRef : undefined}
-							className={cn(
-								"border-base-content/5 flex items-baseline gap-3 border-b px-4 py-1.5 last:border-b-0",
-								row.status === "running" && "bg-secondary/5",
-							)}
+							className={cn("border-base-content/5 flex items-baseline gap-3 border-b px-4 py-1.5 last:border-b-0", row.status === "running" && "bg-secondary/5")}
 						>
-							<span className="text-base-content/40 w-10 shrink-0 text-right text-xs tabular-nums">
-								{i + 1}
-							</span>
+							<span className="text-base-content/40 w-10 shrink-0 text-right text-xs tabular-nums">{i + 1}</span>
 							<span className="min-w-0 flex-1">
 								<span className="block truncate" title={row.name}>
 									{row.name}
 								</span>
-								{row.message && (
-									<span className="text-error block text-xs break-words">{row.message}</span>
-								)}
+								{row.message && <span className="text-error block text-xs break-words">{row.message}</span>}
 							</span>
 							<span
 								className={cn(

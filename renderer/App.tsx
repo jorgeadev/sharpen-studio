@@ -4,13 +4,7 @@ import { useAtomValue, useSetAtom } from "jotai";
 import { useEffect, useState } from "react";
 import { customModelIdsAtom } from "@/atoms/models-list-atom";
 import { translationAtom } from "@/atoms/translations-atom";
-import {
-	batchModeAtom,
-	progressAtom,
-	rememberOutputFolderAtom,
-	savedOutputPathAtom,
-	userStatsAtom,
-} from "@/atoms/user-settings-atom";
+import { batchModeAtom, progressAtom, rememberOutputFolderAtom, savedOutputPathAtom, userStatsAtom } from "@/atoms/user-settings-atom";
 import { initCustomModels } from "@/components/hooks/use-custom-models";
 import useLogger from "@/components/hooks/use-logger";
 import useSystemInfo from "@/components/hooks/use-system-info";
@@ -142,9 +136,7 @@ const App = () => {
 			setUserStats((prev) => ({
 				...prev,
 				lastUpscaylDuration: Date.now() - prev.lastUsedAt,
-				averageUpscaylTime:
-					(prev.averageUpscaylTime * prev.totalUpscayls + (Date.now() - prev.lastUsedAt)) /
-					(prev.totalUpscayls + 1),
+				averageUpscaylTime: (prev.averageUpscaylTime * prev.totalUpscayls + (Date.now() - prev.lastUsedAt)) / (prev.totalUpscayls + 1),
 			}));
 
 		const offs = [
@@ -224,9 +216,7 @@ const App = () => {
 	};
 
 	if (isLoading) {
-		return (
-			<SharpenLogo className="absolute top-1/2 left-1/2 w-36 -translate-x-1/2 -translate-y-1/2 animate-pulse" />
-		);
+		return <SharpenLogo className="absolute top-1/2 left-1/2 w-36 -translate-x-1/2 -translate-y-1/2 animate-pulse" />;
 	}
 
 	return (

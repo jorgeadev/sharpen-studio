@@ -3,8 +3,7 @@
 /* The app's look: near-black, hairline borders, one amber accent, Segoe UI. */
 @theme {
 	--font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-	--font-display:
-		"Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+	--font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 	--font-mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
 	--color-ink: #0b0b0d;
 	--color-ink-2: #111114;
@@ -35,8 +34,8 @@ html {
 /* A faint grain and two corner glows, as in the app's theme. */
 body {
 	background:
-		radial-gradient(60rem 40rem at 85% -10%, rgb(226 178 105 / 0.08), transparent 60%),
-		radial-gradient(50rem 35rem at -10% 30%, rgb(120 130 255 / 0.05), transparent 60%), var(--color-ink);
+		radial-gradient(60rem 40rem at 85% -10%, rgb(226 178 105 / 0.08), transparent 60%), radial-gradient(50rem 35rem at -10% 30%, rgb(120 130 255 / 0.05), transparent 60%),
+		var(--color-ink);
 	min-height: 100vh;
 }
 

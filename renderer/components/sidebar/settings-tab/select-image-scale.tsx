@@ -48,12 +48,7 @@ export function SelectImageScale({ scale, setScale, hideInfo }: ImageScaleSelect
 		);
 
 	return (
-		<SettingRow
-			title={t("SETTINGS.IMAGE_SCALE.TITLE")}
-			value={`${scale}×`}
-			description={t("SETTINGS.IMAGE_SCALE.DESCRIPTION")}
-			disabled={useCustomWidth}
-		>
+		<SettingRow title={t("SETTINGS.IMAGE_SCALE.TITLE")} value={`${scale}×`} description={t("SETTINGS.IMAGE_SCALE.DESCRIPTION")} disabled={useCustomWidth}>
 			{slider}
 			{parseInt(scale, 10) >= 6 && <p className="ss-row-note">{t("SETTINGS.IMAGE_SCALE.ADDITIONAL_WARNING")}</p>}
 		</SettingRow>

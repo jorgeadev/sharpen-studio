@@ -29,10 +29,7 @@ export function LogArea({ copyOnClickHandler, isCopied, logData }: LogAreaProps)
 				</Button>
 			}
 		>
-			<code
-				className="ss-panel ss-mono relative flex h-56 max-h-56 flex-col gap-1.5 overflow-y-auto p-4 text-[11px] leading-relaxed break-all"
-				ref={ref}
-			>
+			<code className="ss-panel ss-mono relative flex h-56 max-h-56 flex-col gap-1.5 overflow-y-auto p-4 text-[11px] leading-relaxed break-all" ref={ref}>
 				{logData.length === 0 && <p className="text-base-content/70">{t("SETTINGS.LOG_AREA.NO_LOGS")}</p>}
 
 				{logData.map((logLine: string, i: number) => (

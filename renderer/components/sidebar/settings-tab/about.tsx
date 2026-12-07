@@ -37,19 +37,15 @@ export function About() {
 				<p className="ss-caption mt-1">{t("SETTINGS.ABOUT.CREDITS")}</p>
 				<ul className="text-base-content/80 flex flex-col gap-2">
 					<li>
-						{t("SETTINGS.ABOUT.BASED_ON")} <Link href="https://github.com/upscayl/upscayl">Upscayl</Link> ·
-						Nayam Amarshe, TGS963 {t("SETTINGS.ABOUT.AND_CONTRIBUTORS")} (AGPL-3.0)
+						{t("SETTINGS.ABOUT.BASED_ON")} <Link href="https://github.com/upscayl/upscayl">Upscayl</Link> · Nayam Amarshe, TGS963 {t("SETTINGS.ABOUT.AND_CONTRIBUTORS")}{" "}
+						(AGPL-3.0)
 					</li>
 					<li>
-						{t("SETTINGS.ABOUT.ENGINE")}{" "}
-						<Link href="https://github.com/upscayl/upscayl-ncnn">upscayl-ncnn</Link>,{" "}
-						{t("SETTINGS.ABOUT.ENGINE_BASED_ON")}{" "}
-						<Link href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN</Link> · Xintao Wang
-						(BSD-3-Clause)
+						{t("SETTINGS.ABOUT.ENGINE")} <Link href="https://github.com/upscayl/upscayl-ncnn">upscayl-ncnn</Link>, {t("SETTINGS.ABOUT.ENGINE_BASED_ON")}{" "}
+						<Link href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN</Link> · Xintao Wang (BSD-3-Clause)
 					</li>
 					<li>
-						{t("SETTINGS.ABOUT.MODELS")} HFA2k · Helaman; Remacri · FoolhardyVEVO; UltraSharp, UltraMix
-						Balanced · Kim2091; Standard, Lite, Digital Art · Upscayl.{" "}
+						{t("SETTINGS.ABOUT.MODELS")} HFA2k · Helaman; Remacri · FoolhardyVEVO; UltraSharp, UltraMix Balanced · Kim2091; Standard, Lite, Digital Art · Upscayl.{" "}
 						<Link href={`${REPO}/blob/main/MODEL_LICENSES.md`}>{t("SETTINGS.ABOUT.MODEL_LICENSES")}</Link>
 					</li>
 				</ul>

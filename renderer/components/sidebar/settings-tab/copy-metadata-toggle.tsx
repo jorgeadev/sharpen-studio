@@ -43,13 +43,9 @@ const CopyMetadataToggle = ({ saveImageAs, setExportType }: CopyMetadataTogglePr
 			<SettingRow
 				title={t("SETTINGS.COPY_METADATA.TITLE")}
 				description={t("SETTINGS.COPY_METADATA.DESCRIPTION")}
-				control={
-					<Toggle label={t("SETTINGS.COPY_METADATA.TITLE")} checked={copyMetadata} onChange={handleToggle} />
-				}
+				control={<Toggle label={t("SETTINGS.COPY_METADATA.TITLE")} checked={copyMetadata} onChange={handleToggle} />}
 			>
-				{copyMetadata && !["jpg", "jpeg"].includes(saveImageAs.toLowerCase()) && (
-					<p className="ss-row-note">{t("WARNING.METADATA_FORMAT.DESCRIPTION")}</p>
-				)}
+				{copyMetadata && !["jpg", "jpeg"].includes(saveImageAs.toLowerCase()) && <p className="ss-row-note">{t("WARNING.METADATA_FORMAT.DESCRIPTION")}</p>}
 			</SettingRow>
 			<Dialog
 				open={showSuggestModal}
@@ -59,9 +55,7 @@ const CopyMetadataToggle = ({ saveImageAs, setExportType }: CopyMetadataTogglePr
 				closeLabel={t("APP.DIALOG_BOX.CLOSE")}
 			>
 				<div className="flex flex-wrap justify-end gap-2">
-					<Button onClick={handleKeepFormat}>
-						{t("SETTINGS.COPY_METADATA.KEEP_CURRENT_FORMAT").replace("{format}", saveImageAs.toUpperCase())}
-					</Button>
+					<Button onClick={handleKeepFormat}>{t("SETTINGS.COPY_METADATA.KEEP_CURRENT_FORMAT").replace("{format}", saveImageAs.toUpperCase())}</Button>
 					<Button variant="primary" onClick={handleChangeToJpg}>
 						{t("SETTINGS.COPY_METADATA.CHANGE_TO_JPG")}
 					</Button>

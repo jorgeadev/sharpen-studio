@@ -19,11 +19,5 @@ export function ResetSettingsButton({ hideLabel = false }: { hideLabel?: boolean
 	);
 	// The error screen shows the button alone.
 	if (hideLabel) return button;
-	return (
-		<SettingRow
-			title={t("SETTINGS.RESET_SETTINGS.BUTTON_TITLE")}
-			description={t("SETTINGS.RESET_SETTINGS.DESCRIPTION")}
-			control={button}
-		/>
-	);
+	return <SettingRow title={t("SETTINGS.RESET_SETTINGS.BUTTON_TITLE")} description={t("SETTINGS.RESET_SETTINGS.DESCRIPTION")} control={button} />;
 }

@@ -182,17 +182,9 @@ const Sidebar = ({
 			{!showSidebar && <AppBadge />}
 
 			{/* Hidden sidebar: the tab hangs from the window's left edge. */}
-			{!showSidebar && (
-				<SidebarToggleButton
-					showSidebar={showSidebar}
-					setShowSidebar={setShowSidebar}
-					className="fixed left-0"
-				/>
-			)}
+			{!showSidebar && <SidebarToggleButton showSidebar={showSidebar} setShowSidebar={setShowSidebar} className="fixed left-0" />}
 
-			<div
-				className={`border-base-content/10 bg-base-100 relative flex border-r h-screen max-w-[350px] min-w-[350px] flex-col ${showSidebar ? "" : "hidden"}`}
-			>
+			<div className={`border-base-content/10 bg-base-100 relative flex border-r h-screen max-w-[350px] min-w-[350px] flex-col ${showSidebar ? "" : "hidden"}`}>
 				{/* Open sidebar: the tab hangs from its right edge. */}
 				<SidebarToggleButton showSidebar={showSidebar} setShowSidebar={setShowSidebar} className="left-full" />
 

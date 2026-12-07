@@ -19,12 +19,7 @@ export function CustomModelsFolderSelect({ customModelsPath, setCustomModelsPath
 			description={
 				<>
 					{t("SETTINGS.CUSTOM_MODELS.DESCRIPTION")}{" "}
-					<a
-						href="https://github.com/upscayl/custom-models/blob/main/README.md"
-						className="ss-link"
-						target="_blank"
-						rel="noopener"
-					>
+					<a href="https://github.com/upscayl/custom-models/blob/main/README.md" className="ss-link" target="_blank" rel="noopener">
 						{t("SETTINGS.CUSTOM_MODELS.LINK_TITLE")}
 					</a>
 				</>

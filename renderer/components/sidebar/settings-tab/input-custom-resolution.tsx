@@ -14,8 +14,7 @@ export function InputCustomResolution() {
 			title={t("SETTINGS.CUSTOM_INPUT_RESOLUTION.TITLE")}
 			description={
 				<>
-					{t("SETTINGS.CUSTOM_INPUT_RESOLUTION.DESCRIPTION")}{" "}
-					<span className="text-[var(--ss-amber)]">{t("SETTINGS.CUSTOM_INPUT_RESOLUTION.RESTART")}</span>
+					{t("SETTINGS.CUSTOM_INPUT_RESOLUTION.DESCRIPTION")} <span className="text-[var(--ss-amber)]">{t("SETTINGS.CUSTOM_INPUT_RESOLUTION.RESTART")}</span>
 				</>
 			}
 			control={

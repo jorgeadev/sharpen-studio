@@ -32,10 +32,7 @@ export function UpdateBanner() {
 							aria-valuenow={state.percent ?? undefined}
 							className="bg-base-content/10 h-px w-full overflow-hidden"
 						>
-							<div
-								className="bg-primary h-px transition-[width]"
-								style={{ width: state.percent === null ? "30%" : `${state.percent}%` }}
-							/>
+							<div className="bg-primary h-px transition-[width]" style={{ width: state.percent === null ? "30%" : `${state.percent}%` }} />
 						</div>
 					</>
 				) : failed ? (

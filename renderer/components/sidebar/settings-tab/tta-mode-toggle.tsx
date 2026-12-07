@@ -12,9 +12,7 @@ const TTAModeToggle = () => {
 		<SettingRow
 			title={t("SETTINGS.TTA_MODE.TITLE")}
 			description={t("SETTINGS.TTA_MODE.DESCRIPTION")}
-			control={
-				<Toggle label={t("SETTINGS.TTA_MODE.TITLE")} checked={ttaMode} onChange={() => setTTAMode(!ttaMode)} />
-			}
+			control={<Toggle label={t("SETTINGS.TTA_MODE.TITLE")} checked={ttaMode} onChange={() => setTTAMode(!ttaMode)} />}
 		/>
 	);
 };

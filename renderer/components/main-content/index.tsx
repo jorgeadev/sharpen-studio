@@ -8,14 +8,7 @@ import { toast } from "@/components/sharpen/glass";
 import { SettingsPage } from "@/components/sidebar/settings-tab";
 import { api } from "@/lib/api";
 import { type ImageFormat, VALID_IMAGE_FORMATS } from "@/lib/valid-formats";
-import {
-	batchModeAtom,
-	lensSizeAtom,
-	progressAtom,
-	rememberOutputFolderAtom,
-	savedOutputPathAtom,
-	viewTypeAtom,
-} from "../../atoms/user-settings-atom";
+import { batchModeAtom, lensSizeAtom, progressAtom, rememberOutputFolderAtom, savedOutputPathAtom, viewTypeAtom } from "../../atoms/user-settings-atom";
 import useLogger from "../hooks/use-logger";
 import useTranslation from "../hooks/use-translation";
 import useUpscaylVersion from "../hooks/use-upscayl-version";
@@ -223,17 +216,9 @@ const MainContent = ({
 			<GpuNotice />
 			<UpdateBanner />
 
-			{progress.length > 0 &&
-				!queueActive &&
-				upscaledImagePath.length === 0 &&
-				upscaledBatchFolderPath.length === 0 && (
-					<ProgressBar
-						batchMode={batchMode}
-						progress={progress}
-						doubleUpscaylCounter={doubleUpscaylCounter}
-						resetImagePaths={resetImagePaths}
-					/>
-				)}
+			{progress.length > 0 && !queueActive && upscaledImagePath.length === 0 && upscaledBatchFolderPath.length === 0 && (
+				<ProgressBar batchMode={batchMode} progress={progress} doubleUpscaylCounter={doubleUpscaylCounter} resetImagePaths={resetImagePaths} />
+			)}
 
 			{/* DEFAULT PANE INFO */}
 			{showInformationCard && <InstructionsCard version={version} batchMode={batchMode} />}
@@ -241,14 +226,10 @@ const MainContent = ({
 			<MoreOptionsDrawer resetImagePaths={resetImagePaths} />
 
 			{/* SHOW SELECTED IMAGE */}
-			{!batchMode && upscaledImagePath.length === 0 && imagePath.length > 0 && (
-				<ImageViewer imagePath={imagePath} setDimensions={setDimensions} />
-			)}
+			{!batchMode && upscaledImagePath.length === 0 && imagePath.length > 0 && <ImageViewer imagePath={imagePath} setDimensions={setDimensions} />}
 
 			{/* BATCH UPSCALE SHOW SELECTED FOLDER */}
-			{showQueue && (
-				<BatchQueue folder={batchFolderPath} resultsFolder={upscaledBatchFolderPath} onNames={setQueueShown} />
-			)}
+			{showQueue && <BatchQueue folder={batchFolderPath} resultsFolder={upscaledBatchFolderPath} onNames={setQueueShown} />}
 
 			{batchMode && !queueActive && upscaledBatchFolderPath.length === 0 && batchFolderPath.length > 0 && (
 				<p className="text-base-content select-none">
@@ -260,28 +241,19 @@ const MainContent = ({
 			{batchMode && !queueActive && upscaledBatchFolderPath.length > 0 && (
 				<div className="z-50 flex flex-col items-center">
 					<p className="text-base-content py-4 font-bold select-none">{t("APP.PROGRESS.BATCH.DONE_TITLE")}</p>
-					<Button
-						className="rounded-field p-3 font-medium text-white/90 transition-colors"
-						onClick={openFolderHandler}
-					>
+					<Button className="rounded-field p-3 font-medium text-white/90 transition-colors" onClick={openFolderHandler}>
 						{t("APP.PROGRESS.BATCH.OPEN_UPSCAYLED_FOLDER_TITLE")}
 					</Button>
 				</div>
 			)}
 
 			{!batchMode && viewType === "lens" && upscaledImagePath && imagePath && (
-				<LensViewer
-					sanitizedImagePath={sanitizedImagePath}
-					sanitizedUpscaledImagePath={sanitizedUpscaledImagePath}
-				/>
+				<LensViewer sanitizedImagePath={sanitizedImagePath} sanitizedUpscaledImagePath={sanitizedUpscaledImagePath} />
 			)}
 
 			{/* COMPARISON SLIDER */}
 			{!batchMode && viewType === "slider" && imagePath.length > 0 && upscaledImagePath.length > 0 && (
-				<SliderView
-					sanitizedImagePath={sanitizedImagePath}
-					sanitizedUpscaledImagePath={sanitizedUpscaledImagePath}
-				/>
+				<SliderView sanitizedImagePath={sanitizedImagePath} sanitizedUpscaledImagePath={sanitizedUpscaledImagePath} />
 			)}
 
 			{/* SETTINGS: the sidebar's Settings tab fills the main area. */}

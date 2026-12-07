@@ -90,8 +90,7 @@ await js(`(() => {
   window.__stopAt = (key) => { const j = window.__jobs[key]; j.stopAt = Math.round(performance.now() - j.t0); return T.invoke("stop"); };
   return true;
 })()`);
-const start = (key, cmd, request) =>
-	js(`window.__start(${JSON.stringify(key)}, ${JSON.stringify(cmd)}, ${JSON.stringify(request)})`);
+const start = (key, cmd, request) => js(`window.__start(${JSON.stringify(key)}, ${JSON.stringify(cmd)}, ${JSON.stringify(request)})`);
 const state = (key) =>
 	js(
 		`(() => { const j = window.__jobs[${JSON.stringify(key)}]; return { done: j.done, ended: !!j.ended, error: j.error, stopAt: j.stopAt, events: j.events.slice().sort((a, b) => a.i - b.i) }; })()`,
@@ -154,8 +153,7 @@ const last = (s) => s.events[s.events.length - 1] || {};
 				expected: run.sha256.slice(0, 12),
 				got: got.slice(0, 12),
 			});
-		if (done.elapsedMs / 1000 > run.seconds * 1.5 + 0.5)
-			slower.push(`${run.image}/${run.model}: ${done.elapsedMs} ms vs ${Math.round(run.seconds * 1000)} ms`);
+		if (done.elapsedMs / 1000 > run.seconds * 1.5 + 0.5) slower.push(`${run.image}/${run.model}: ${done.elapsedMs} ms vs ${Math.round(run.seconds * 1000)} ms`);
 	}
 	record("baseline: outputs byte-identical", mismatches.length === 0, {
 		runs: base.runs.length,
@@ -190,13 +188,7 @@ const last = (s) => s.events[s.events.length - 1] || {};
 	const maxGap = Math.max(...gaps.slice(1).map((t, i) => t - gaps[i]));
 	const memAfter = { app: appMemMb(), webview: webviewMemMb() };
 	const peakApp = Math.max(...samples.map((x) => x.app), memAfter.app);
-	const ok =
-		last(s).kind === "done" &&
-		outputs === 200 &&
-		files === 200 &&
-		engines() === 0 &&
-		memAfter.app - memBefore.app < 100 &&
-		maxGap < 15000;
+	const ok = last(s).kind === "done" && outputs === 200 && files === 200 && engines() === 0 && memAfter.app - memBefore.app < 100 && maxGap < 15000;
 	record("batch: 200 images, no hang or leak", ok, {
 		seconds: Math.round((Date.now() - t0) / 1000),
 		outputs,
@@ -229,8 +221,7 @@ const cancelCase = async (name, cmd, request, when) => {
 	await sleep(500);
 	const cancelled = s.events.find((e) => e.kind === "cancelled");
 	const afterStop = s.events.filter((e) => e.kind === "file" && e.t > s.stopAt + 50).length;
-	const ok =
-		!!cancelled && ms < 2000 && engines() === 0 && afterStop === 0 && !s.events.some((e) => e.kind === "done");
+	const ok = !!cancelled && ms < 2000 && engines() === 0 && afterStop === 0 && !s.events.some((e) => e.kind === "done");
 	record(`cancel: ${name}`, ok, {
 		stopToEndMs: ms,
 		lastEvent: last(s).kind,
@@ -253,14 +244,10 @@ await cancelCase(
 	"batch, mid-image 6 of 12",
 	"upscale_folder",
 	b12(),
-	(s) =>
-		s.events.some((e) => e.kind === "file" && e.index === 6) &&
-		s.events.some((e) => e.kind === "progress" && e.percent > (6 * 100) / 12 - 5),
+	(s) => s.events.some((e) => e.kind === "file" && e.index === 6) && s.events.some((e) => e.kind === "progress" && e.percent > (6 * 100) / 12 - 5),
 );
 clean12();
-const sLast = await cancelCase("batch, last image", "upscale_folder", b12(), (s) =>
-	s.events.some((e) => e.kind === "file" && e.index === 12),
-);
+const sLast = await cancelCase("batch, last image", "upscale_folder", b12(), (s) => s.events.some((e) => e.kind === "file" && e.index === 12));
 {
 	// The image being written when stopped must not be left half-written.
 	const dir = join(G, "upscayl_png_upscayl-standard-4x_4x");
@@ -312,19 +299,14 @@ await cancelCase(
 	});
 	const s = await wait("double");
 	const done = s.events.find((e) => e.kind === "done");
-	const dims = done
-		? execSync(`python -c "from PIL import Image;print(*Image.open(r'${done.output}').size)"`).toString().trim()
-		: null;
-	record(
-		"double upscale: two passes, 16x",
-		dims === "1536 1536" && s.events.filter((e) => e.kind === "pass").length === 2,
-		{ dims, passes: s.events.filter((e) => e.kind === "pass").length },
-	);
+	const dims = done ? execSync(`python -c "from PIL import Image;print(*Image.open(r'${done.output}').size)"`).toString().trim() : null;
+	record("double upscale: two passes, 16x", dims === "1536 1536" && s.events.filter((e) => e.kind === "pass").length === 2, {
+		dims,
+		passes: s.events.filter((e) => e.kind === "pass").length,
+	});
 }
 {
-	const listed = await js(
-		`window.__TAURI_INTERNALS__.invoke("list_custom_models", { folder: ${JSON.stringify(win(join(G, "custom", "models")))} })`,
-	);
+	const listed = await js(`window.__TAURI_INTERNALS__.invoke("list_custom_models", { folder: ${JSON.stringify(win(join(G, "custom", "models")))} })`);
 	await start("custom", "upscale_image", {
 		imagePath: win(join(repo, "bench/images/baboon.png")),
 		outputPath: win(join(G, "single")),
@@ -333,14 +315,12 @@ await cancelCase(
 	});
 	const s = await wait("custom");
 	const done = s.events.find((e) => e.kind === "done");
-	const base = JSON.parse(readFileSync(join(repo, "bench/baseline.json"), "utf8")).runs.find(
-		(r) => r.image === "baboon.png" && r.model === "upscayl-lite-4x",
-	);
-	record(
-		"custom models: listed and used",
-		JSON.stringify(listed) === '["my-custom-4x"]' && !!done && sha(done.output) === base.sha256,
-		{ listed, lastEvent: last(s).kind, sameAsLite: done ? sha(done.output) === base.sha256 : null },
-	);
+	const base = JSON.parse(readFileSync(join(repo, "bench/baseline.json"), "utf8")).runs.find((r) => r.image === "baboon.png" && r.model === "upscayl-lite-4x");
+	record("custom models: listed and used", JSON.stringify(listed) === '["my-custom-4x"]' && !!done && sha(done.output) === base.sha256, {
+		listed,
+		lastEvent: last(s).kind,
+		sameAsLite: done ? sha(done.output) === base.sha256 : null,
+	});
 }
 {
 	const bytes = readFileSync(join(repo, "bench/images/baboon.png"));
@@ -357,11 +337,7 @@ await cancelCase(
 	} catch (e) {
 		rejected = String(e).slice(0, 120);
 	}
-	record(
-		"paste: saved byte-identical, bad names refused",
-		!!saved && sha(saved) === sha(join(repo, "bench/images/baboon.png")) && !!rejected,
-		{ saved, rejected },
-	);
+	record("paste: saved byte-identical, bad names refused", !!saved && sha(saved) === sha(join(repo, "bench/images/baboon.png")) && !!rejected, { saved, rejected });
 }
 {
 	await start("exif", "upscale_image", {
@@ -372,13 +348,7 @@ await cancelCase(
 	});
 	const s = await wait("exif");
 	const done = s.events.find((e) => e.kind === "done");
-	const make = done
-		? execSync(
-				`python -c "from PIL import Image;e=Image.open(r'${done.output}').getexif();print(e.get(0x010F), e.get(0x0110))"`,
-			)
-				.toString()
-				.trim()
-		: null;
+	const make = done ? execSync(`python -c "from PIL import Image;e=Image.open(r'${done.output}').getexif();print(e.get(0x010F), e.get(0x0110))"`).toString().trim() : null;
 	record("metadata: EXIF copied", make === "SharpenTest GateCam", {
 		exif: make,
 		metadataError: s.events.find((e) => e.kind === "metadataError")?.message,

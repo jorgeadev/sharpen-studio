@@ -60,7 +60,10 @@
         "uninstallerIcon": "icons/icon.ico"
       }
     },
-    "createUpdaterArtifacts": true
+    "createUpdaterArtifacts": true,
+    "publisher": "Sharpen Studio",
+    "shortDescription": "AI image upscaler",
+    "homepage": "https://jorgeadev.github.io/sharpen-studio/"
   },
   "plugins": {
     "updater": {

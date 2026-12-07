@@ -141,35 +141,49 @@
       "IMPORTED_CUSTOM_MODELS": "Imported custom models",
       "BEFORE": "Before",
       "AFTER": "After",
-      "ZOOM": "Zoom",
+      "SUBTITLE": "Pick a model to see it on a sample image, then drag the divider to compare.",
+      "USE": "Use this model",
+      "IN_USE": "In use",
+      "NON_COMMERCIAL": "Non-commercial",
+      "NON_COMMERCIAL_HINT": "This model's licence does not allow paid work.",
+      "NO_PREVIEW": "Custom models have no sample preview.",
+      "DIVIDER": "Before and after divider",
+      "LIST": "AI models",
       "MODELS": {
         "upscayl-standard-4x": {
           "NAME": "Upscayl Standard",
-          "DESCRIPTION": "Suitable for most images."
+          "DESCRIPTION": "Suitable for most images.",
+          "TAG": "All-round"
         },
         "upscayl-lite-4x": {
           "NAME": "Upscayl Lite",
-          "DESCRIPTION": "Suitable for most images. High-speed upscaling with minimal quality loss."
+          "DESCRIPTION": "Suitable for most images. High-speed upscaling with minimal quality loss.",
+          "TAG": "Fastest"
         },
         "remacri-4x": {
-          "NAME": "Remacri (Non-Commercial)",
-          "DESCRIPTION": "For natural images. Added sharpness and detail. No commercial use."
+          "NAME": "Remacri",
+          "DESCRIPTION": "For natural images. Added sharpness and detail.",
+          "TAG": "Photos"
         },
         "ultramix-balanced-4x": {
-          "NAME": "Ultramix (Non-Commercial)",
-          "DESCRIPTION": "For natural images with a balance of sharpness and detail."
+          "NAME": "Ultramix",
+          "DESCRIPTION": "For natural images with a balance of sharpness and detail.",
+          "TAG": "Photos"
         },
         "ultrasharp-4x": {
-          "NAME": "Ultrasharp (Non-Commercial)",
-          "DESCRIPTION": "For natural images with a focus on sharpness."
+          "NAME": "Ultrasharp",
+          "DESCRIPTION": "For natural images with a focus on sharpness.",
+          "TAG": "Photos"
         },
         "digital-art-4x": {
           "NAME": "Digital Art",
-          "DESCRIPTION": "For digital art and illustrations."
+          "DESCRIPTION": "For digital art and illustrations.",
+          "TAG": "Illustration"
         },
         "high-fidelity-4x": {
           "NAME": "High Fidelity",
-          "DESCRIPTION": "For all kinds of images with a focus on realistic details and smooth textures."
+          "DESCRIPTION": "For all kinds of images with a focus on realistic details and smooth textures.",
+          "TAG": "Realistic"
         }
       }
     },

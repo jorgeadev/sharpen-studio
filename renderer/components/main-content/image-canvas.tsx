@@ -58,7 +58,15 @@ export function useCanvasSurface(draw: (ctx: CanvasRenderingContext2D, w: number
     };
   }, [schedule]);
 
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  // Cancel a pending draw on unmount, and forget it: React's StrictMode (pnpm dev) unmounts and
+  // mounts again, and a draw still marked as pending would never be asked for again.
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(frame.current);
+      frame.current = 0;
+    },
+    [],
+  );
 
   return { boxRef, canvasRef, size, schedule };
 }

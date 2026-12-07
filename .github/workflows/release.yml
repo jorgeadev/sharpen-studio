@@ -87,7 +87,14 @@ jobs:
                   args: ${{ github.event_name == 'pull_request' && secrets.TAURI_SIGNING_PRIVATE_KEY == '' && '--config src-tauri/tauri.unsigned.conf.json' || '' }}
                   tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
                   releaseName: Sharpen Studio ${{ github.ref_name }}
-                  releaseBody: "Windows 10/11 installer. See CHANGELOG and MODEL_LICENSES.md."
+                  releaseBody: |
+                      Free AI image upscaler for Windows 10 and 11 (64-bit), running offline on your graphics card.
+
+                      **Download:** `Sharpen.Studio_*_x64-setup.exe` below. The installer isn't code-signed yet, so Windows SmartScreen may say "Windows protected your PC": choose **More info**, then **Run anyway**.
+
+                      **What's new:** see [CHANGELOG.md](https://github.com/jorgeadev/sharpen-studio/blob/main/CHANGELOG.md). Model licences: [MODEL_LICENSES.md](https://github.com/jorgeadev/sharpen-studio/blob/main/MODEL_LICENSES.md).
+
+                      Based on [Upscayl](https://github.com/upscayl/upscayl). Licensed under AGPL-3.0.
                   releaseDraft: true
                   prerelease: false
                   uploadWorkflowArtifacts: true

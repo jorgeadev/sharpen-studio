@@ -1,11 +1,11 @@
+import { useAtom, useAtomValue } from "jotai";
+import { useState } from "react";
 import { localeAtom, translationAtom } from "@/atoms/translations-atom";
 import { userStatsAtom, viewTypeAtom } from "@/atoms/user-settings-atom";
-import { useAtom, useAtomValue } from "jotai";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
+import { Button } from "@/components/sharpen/controls";
 import { EdgeTab } from "@/components/sharpen/edge-tab";
 import { IconViewOptions } from "@/components/sharpen/icons";
-import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
-import { useState } from "react";
-import { Button } from "@/components/sharpen/controls";
 
 const formatDuration = (seconds: number): string => {
   if (seconds < 60) return `${seconds.toFixed(1)}s`;
@@ -41,6 +41,7 @@ const MoreOptionsDrawer = ({ resetImagePaths }: { resetImagePaths: () => void })
   const language = useAtomValue(localeAtom);
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: only keeps a double-click here from reaching the viewer
     <div
       onDoubleClick={(e) => {
         e.stopPropagation();
@@ -65,7 +66,11 @@ const MoreOptionsDrawer = ({ resetImagePaths }: { resetImagePaths: () => void })
       </EdgeTab>
 
       {/* Closed, it is off screen: keep it out of the Tab order too. */}
-      <div id="more-options" className="flex h-full flex-col gap-7 overflow-y-auto p-6" inert={!openSidebar || undefined}>
+      <div
+        id="more-options"
+        className="flex h-full flex-col gap-7 overflow-y-auto p-6"
+        inert={!openSidebar || undefined}
+      >
         <section className="flex flex-col gap-3">
           <p className="ss-caption">{t("APP.MORE_OPTIONS_DRAWER.VIEW_TITLE")}</p>
           <GlassTabs
@@ -78,7 +83,6 @@ const MoreOptionsDrawer = ({ resetImagePaths }: { resetImagePaths: () => void })
               { value: "lens", label: t("APP.MORE_OPTIONS_DRAWER.LENS_VIEW_TITLE") },
             ]}
           />
-
         </section>
 
         <Button className="w-full" onClick={resetImagePaths}>
@@ -100,7 +104,11 @@ const MoreOptionsDrawer = ({ resetImagePaths }: { resetImagePaths: () => void })
               label={t("APP.MORE_OPTIONS_DRAWER.LAST_UPSCAYL_DURATION")}
               value={formatDuration(userStats.lastUpscaylDuration / 1000)}
             />
-            <Stat wide label={t("APP.MORE_OPTIONS_DRAWER.LAST_USED_AT")} value={formatDate(userStats.lastUsedAt, language)} />
+            <Stat
+              wide
+              label={t("APP.MORE_OPTIONS_DRAWER.LAST_USED_AT")}
+              value={formatDate(userStats.lastUsedAt, language)}
+            />
           </dl>
         </section>
       </div>

@@ -1,7 +1,7 @@
+import { useAtomValue } from "jotai";
 import { translationAtom } from "@/atoms/translations-atom";
 import { useCustomWidthAtom } from "@/atoms/user-settings-atom";
-import { useAtomValue } from "jotai";
-import { CheckBox, Range, Toggle } from "@/components/sharpen/controls";
+import { Range } from "@/components/sharpen/controls";
 import { HelpPopover } from "@/components/sharpen/glass";
 import { SettingRow } from "./setting-row";
 
@@ -11,11 +11,7 @@ type ImageScaleSelectProps = {
   hideInfo?: boolean;
 };
 
-export function SelectImageScale({
-  scale,
-  setScale,
-  hideInfo,
-}: ImageScaleSelectProps) {
+export function SelectImageScale({ scale, setScale, hideInfo }: ImageScaleSelectProps) {
   const useCustomWidth = useAtomValue(useCustomWidthAtom);
   const t = useAtomValue(translationAtom);
 
@@ -40,7 +36,7 @@ export function SelectImageScale({
       <div className={useCustomWidth ? "opacity-50" : ""}>
         <div className="flex min-h-6 flex-row items-center gap-2">
           <p className="ss-caption">{t("SETTINGS.IMAGE_SCALE.TITLE")}</p>
-          {parseInt(scale) >= 6 && (
+          {parseInt(scale, 10) >= 6 && (
             <HelpPopover tone="warning" label={t("SETTINGS.IMAGE_SCALE.TITLE")}>
               {t("SETTINGS.IMAGE_SCALE.WARNING")}
             </HelpPopover>
@@ -59,7 +55,7 @@ export function SelectImageScale({
       disabled={useCustomWidth}
     >
       {slider}
-      {parseInt(scale) >= 6 && <p className="ss-row-note">{t("SETTINGS.IMAGE_SCALE.ADDITIONAL_WARNING")}</p>}
+      {parseInt(scale, 10) >= 6 && <p className="ss-row-note">{t("SETTINGS.IMAGE_SCALE.ADDITIONAL_WARNING")}</p>}
     </SettingRow>
   );
 }

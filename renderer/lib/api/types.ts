@@ -3,11 +3,7 @@
  * "@/lib/api" and never talk to Tauri directly, so the same UI also runs
  * in a plain browser with the mock (for previews and tests).
  */
-import type {
-  BatchUpscaylPayload,
-  DoubleUpscaylPayload,
-  ImageUpscaylPayload,
-} from "@common/types/types";
+import type { BatchUpscaylPayload, DoubleUpscaylPayload, ImageUpscaylPayload } from "@common/types/types";
 
 export type UpscaleMode = "image" | "batch" | "double";
 

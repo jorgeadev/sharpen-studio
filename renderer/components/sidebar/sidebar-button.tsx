@@ -1,8 +1,9 @@
-import React, { useEffect } from "react";
-import useTranslation from "../hooks/use-translation";
+import type React from "react";
+import { useEffect } from "react";
 import { EdgeTab } from "@/components/sharpen/edge-tab";
 import { IconSidePanel } from "@/components/sharpen/icons";
 import { cn } from "@/lib/utils";
+import useTranslation from "../hooks/use-translation";
 
 /** Ctrl+B (⌘B on a Mac) shows or hides the sidebar, as in most editors. */
 export function useSidebarShortcut(setShowSidebar: React.Dispatch<React.SetStateAction<boolean>>) {

@@ -22,14 +22,6 @@
       "@lib/utils": ["./lib/utils/*"]
     }
   },
-  "include": [
-    "**/*.ts",
-    "**/*.tsx",
-    "../app.module.ts",
-    "../common/**/*"
-  ],
-  "exclude": [
-    "node_modules",
-    "components/liquid-glass/glass-dialog.tsx"
-  ]
+  "include": ["**/*.ts", "**/*.tsx", "../app.module.ts", "../common/**/*"],
+  "exclude": ["node_modules", "components/liquid-glass/glass-dialog.tsx"]
 }

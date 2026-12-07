@@ -2,9 +2,20 @@ import { api } from "@/lib/api";
 
 /** Settings worth knowing in a bug report. Paths are left out on purpose. */
 const SETTINGS = [
-  "selectedModelId", "scale", "saveImageAs", "compression", "tileSize", "gpuId",
-  "ttaMode", "doubleUpscayl", "useCustomWidth", "customWidth", "overwrite",
-  "copyMetadata", "rememberOutputFolder", "language",
+  "selectedModelId",
+  "scale",
+  "saveImageAs",
+  "compression",
+  "tileSize",
+  "gpuId",
+  "ttaMode",
+  "doubleUpscayl",
+  "useCustomWidth",
+  "customWidth",
+  "overwrite",
+  "copyMetadata",
+  "rememberOutputFolder",
+  "language",
 ] as const;
 
 const LOG_LINES = 200;

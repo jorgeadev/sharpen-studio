@@ -1,6 +1,6 @@
-import { translationAtom } from "@/atoms/translations-atom";
 import { useAtomValue } from "jotai";
-import { CheckBox, Range, Toggle } from "@/components/sharpen/controls";
+import { translationAtom } from "@/atoms/translations-atom";
+import { Range } from "@/components/sharpen/controls";
 import { SettingRow } from "./setting-row";
 
 type CompressionInputProps = {
@@ -8,10 +8,7 @@ type CompressionInputProps = {
   handleCompressionChange: (arg: any) => void;
 };
 
-export function InputCompression({
-  compression,
-  handleCompressionChange,
-}: CompressionInputProps) {
+export function InputCompression({ compression, handleCompressionChange }: CompressionInputProps) {
   const t = useAtomValue(translationAtom);
 
   return (

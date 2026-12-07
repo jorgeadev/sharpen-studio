@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react";
 import { useAtom } from "jotai";
-import { Dialog } from "@/components/sharpen/glass";
+import { useEffect, useState } from "react";
 import { autoUpdateAtom } from "@/atoms/user-settings-atom";
+import SharpenLogo from "@/components/icons/sharpen-logo";
+import { Button, Toggle } from "@/components/sharpen/controls";
+import { Dialog } from "@/components/sharpen/glass";
+import { api } from "@/lib/api";
 import useTranslation from "../hooks/use-translation";
 import LanguageSwitcher from "../sidebar/settings-tab/language-switcher";
-import { Button, Toggle } from "@/components/sharpen/controls";
-import SharpenLogo from "@/components/icons/sharpen-logo";
-import { api } from "@/lib/api";
 
 const STORAGE_KEY = "showOnboarding";
 
@@ -16,9 +16,7 @@ function Panel({ children }: { children: React.ReactNode }) {
     // An opaque dark fill: the kit reads the colour behind a control to pick light or dark
     // glass (a white fill would make the select light), and its glass bends what is behind:
     // opaque, that is this panel and not the page under the dialog.
-    <div className="w-full rounded-2xl border border-white/10 bg-[#0c0c0f] p-6 text-left text-sm">
-      {children}
-    </div>
+    <div className="w-full rounded-2xl border border-white/10 bg-[#0c0c0f] p-6 text-left text-sm">{children}</div>
   );
 }
 
@@ -31,7 +29,9 @@ function WelcomeStep() {
   return (
     <Panel>
       <div className="flex items-center justify-between gap-6">
-        <label className="ss-caption">{t("SETTINGS.LANGUAGE.TITLE")}</label>
+        <span className="ss-caption" aria-hidden>
+          {t("SETTINGS.LANGUAGE.TITLE")}
+        </span>
         <LanguageSwitcher hideLabel={true} />
       </div>
     </Panel>
@@ -162,18 +162,18 @@ export function OnboardingDialog() {
       <Body />
 
       <div className="flex w-full flex-row items-center justify-between gap-2 pt-2">
-          {step > 0 ? (
-            <Button variant="ghost" onClick={() => setStep(step - 1)}>
-              {t("ONBOARDING_DIALOG.BACK_BUTTON_TITLE")}
-            </Button>
-          ) : (
-            <Button variant="ghost" onClick={finish}>
-              {t("ONBOARDING_DIALOG.SKIP_BUTTON_TITLE")}
-            </Button>
-          )}
-          <Button variant="primary" className="min-w-40" onClick={() => (isLast ? finish() : setStep(step + 1))}>
-            {isLast ? t("ONBOARDING_DIALOG.GET_STARTED_BUTTON_TITLE") : t("ONBOARDING_DIALOG.NEXT_BUTTON_TITLE")}
+        {step > 0 ? (
+          <Button variant="ghost" onClick={() => setStep(step - 1)}>
+            {t("ONBOARDING_DIALOG.BACK_BUTTON_TITLE")}
           </Button>
+        ) : (
+          <Button variant="ghost" onClick={finish}>
+            {t("ONBOARDING_DIALOG.SKIP_BUTTON_TITLE")}
+          </Button>
+        )}
+        <Button variant="primary" className="min-w-40" onClick={() => (isLast ? finish() : setStep(step + 1))}>
+          {isLast ? t("ONBOARDING_DIALOG.GET_STARTED_BUTTON_TITLE") : t("ONBOARDING_DIALOG.NEXT_BUTTON_TITLE")}
+        </Button>
       </div>
     </Dialog>
   );

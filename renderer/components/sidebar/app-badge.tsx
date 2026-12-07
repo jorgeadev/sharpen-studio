@@ -1,5 +1,5 @@
-import SharpenLogo from "../icons/sharpen-logo";
 import useTranslation from "../hooks/use-translation";
+import SharpenLogo from "../icons/sharpen-logo";
 import { Card } from "../sharpen/glass";
 
 // Shown in the corner when the sidebar is hidden.

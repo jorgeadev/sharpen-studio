@@ -1,6 +1,5 @@
 import useSystemInfo from "@/components/hooks/use-system-info";
 import useTranslation from "@/components/hooks/use-translation";
-import React from "react";
 import { SettingRow } from "./setting-row";
 
 /** Known keys get a readable, translated label; anything else shows its key. */
@@ -19,8 +18,7 @@ const SystemInfo = () => {
 
   if (!systemInfo) return null;
 
-  const label = (key: string) =>
-    LABELS[key] ? t(`SETTINGS.SYSTEM_INFO.${LABELS[key]}` as any) : key;
+  const label = (key: string) => (LABELS[key] ? t(`SETTINGS.SYSTEM_INFO.${LABELS[key]}` as any) : key);
 
   // Nested values (an object per key) are flattened to "sub: value" pairs.
   const rows = Object.entries(systemInfo).flatMap(([key, value]) =>

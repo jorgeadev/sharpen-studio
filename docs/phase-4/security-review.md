@@ -7,16 +7,16 @@ dependency audit.
 
 ## Summary
 
-| Area | Result |
-| --- | --- |
-| What JavaScript may call | `core:default` only: Sharpen Studio's own commands, events, app info. No shell, file-system, dialog or opener access from the page. |
-| Engine (sidecar) arguments | Built in Rust from checked settings; passed as separate arguments, never through a shell. |
-| Network | One call: the update check to GitHub Releases, from Rust, only when the user allows auto-update or clicks "Check for updates". No `fetch`/XHR/WebSocket in the UI; the CSP allows only the app itself and IPC. Links open in the user's browser, http(s) only. |
-| Files the page can display | Asset scope starts empty; only picked or dropped files and folders, and results, are added. |
-| Folder listing | Only folders the user picked or dropped (`list_batch_inputs`). |
-| Test hooks | `SHARPEN_TEST_PICK`, `SHARPEN_TEST_PICK_IMAGE`, `SHARPEN_TEST_GPU` exist only in debug builds (`#[cfg(debug_assertions)]`). |
-| Rust dependencies | 2 advisories (quick-xml denial of service via little_exif), accepted for now; 5 "unmaintained" notices, none reachable in a way that matters. |
-| npm dependencies | 55 advisories, all in the Electron build's packages or build-time tooling; none ship in the Tauri app. |
+| Area                       | Result                                                                                                                                                                                                                                                         |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| What JavaScript may call   | `core:default` only: Sharpen Studio's own commands, events, app info. No shell, file-system, dialog or opener access from the page.                                                                                                                            |
+| Engine (sidecar) arguments | Built in Rust from checked settings; passed as separate arguments, never through a shell.                                                                                                                                                                      |
+| Network                    | One call: the update check to GitHub Releases, from Rust, only when the user allows auto-update or clicks "Check for updates". No `fetch`/XHR/WebSocket in the UI; the CSP allows only the app itself and IPC. Links open in the user's browser, http(s) only. |
+| Files the page can display | Asset scope starts empty; only picked or dropped files and folders, and results, are added.                                                                                                                                                                    |
+| Folder listing             | Only folders the user picked or dropped (`list_batch_inputs`).                                                                                                                                                                                                 |
+| Test hooks                 | `SHARPEN_TEST_PICK`, `SHARPEN_TEST_PICK_IMAGE`, `SHARPEN_TEST_GPU` exist only in debug builds (`#[cfg(debug_assertions)]`).                                                                                                                                    |
+| Rust dependencies          | 2 advisories (quick-xml denial of service via little_exif), accepted for now; 5 "unmaintained" notices, none reachable in a way that matters.                                                                                                                  |
+| npm dependencies           | 55 advisories, all in the Electron build's packages or build-time tooling; none ship in the Tauri app.                                                                                                                                                         |
 
 ## Details
 
@@ -72,13 +72,13 @@ side; revisit if the app ever loads remote content.
 
 ## Accepted findings
 
-| Finding | Why accepted | Look again |
-| --- | --- | --- |
-| RUSTSEC-2026-0194 / -0195, quick-xml 0.37 via little_exif | Denial of service only; metadata copy is off by default and runs on the user's own images; no fixed little_exif yet. Ignored in `src-tauri/.cargo/audit.toml`. | 2027-03-01 or a little_exif release |
-| `chrono`, `paste` unmaintained | Pulled in by Tauri and little_exif; no known vulnerability. | Each Tauri update |
-| `zbus*` unmaintained | Linux only; not in the Windows build. | If Linux ships |
-| npm advisories in electron, electron-settings, electron-updater, exiftool-vendored | Electron build only. | Removed when Electron is retired |
-| npm advisories in vite, postcss, nanoid, picomatch (Tailwind/Vite) | Build tools; not in the shipped app. Moved `@tailwindcss/*` to devDependencies so `pnpm audit --prod` reflects this. | Weekly audit |
+| Finding                                                                            | Why accepted                                                                                                                                                   | Look again                          |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| RUSTSEC-2026-0194 / -0195, quick-xml 0.37 via little_exif                          | Denial of service only; metadata copy is off by default and runs on the user's own images; no fixed little_exif yet. Ignored in `src-tauri/.cargo/audit.toml`. | 2027-03-01 or a little_exif release |
+| `chrono`, `paste` unmaintained                                                     | Pulled in by Tauri and little_exif; no known vulnerability.                                                                                                    | Each Tauri update                   |
+| `zbus*` unmaintained                                                               | Linux only; not in the Windows build.                                                                                                                          | If Linux ships                      |
+| npm advisories in electron, electron-settings, electron-updater, exiftool-vendored | Electron build only.                                                                                                                                           | Removed when Electron is retired    |
+| npm advisories in vite, postcss, nanoid, picomatch (Tailwind/Vite)                 | Build tools; not in the shipped app. Moved `@tailwindcss/*` to devDependencies so `pnpm audit --prod` reflects this.                                           | Weekly audit                        |
 
 ## Still to do in Phase 4
 

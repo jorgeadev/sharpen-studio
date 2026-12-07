@@ -24,6 +24,7 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+      - run: pnpm exec biome ci .
       - run: pnpm run typecheck
       - run: pnpm run validate-schema
       - run: pnpm run ui:build

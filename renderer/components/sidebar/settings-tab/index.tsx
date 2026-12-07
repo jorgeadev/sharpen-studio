@@ -1,6 +1,8 @@
-import React, { useEffect, useRef, useState } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { Cpu, ImageDown, Info, LifeBuoy, RefreshCw, SlidersHorizontal, SwatchBook } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { logAtom } from "@/atoms/log-atom";
+import { settingsSectionAtom } from "@/atoms/ui-atom";
 import {
   batchModeAtom,
   compressionAtom,
@@ -9,31 +11,29 @@ import {
   saveImageAsAtom,
   scaleAtom,
 } from "@/atoms/user-settings-atom";
-import { logAtom } from "@/atoms/log-atom";
-import { settingsSectionAtom } from "@/atoms/ui-atom";
 import useTranslation from "@/components/hooks/use-translation";
 import { Button } from "@/components/sharpen/controls";
 import { buildDiagnostics } from "@/lib/diagnostics";
-import { ImageFormat } from "@/lib/valid-formats";
-import { SettingRow, SettingsSection } from "./setting-row";
-import { SaveOutputFolderToggle } from "./save-output-folder-toggle";
-import { InputGpuId } from "./input-gpu-id";
-import { CustomModelsFolderSelect } from "./select-custom-models-folder";
-import { LogArea } from "./log-area";
-import { SelectImageScale } from "./select-image-scale";
-import { SelectImageFormat } from "./select-image-format";
+import type { ImageFormat } from "@/lib/valid-formats";
+import { About } from "./about";
+import AutoUpdateToggle from "./auto-update-toggle";
+import CopyMetadataToggle from "./copy-metadata-toggle";
 import { InputCompression } from "./input-compression";
-import OverwriteToggle from "./overwrite-toggle";
-import { ResetSettingsButton } from "./reset-settings-button";
-import TurnOffNotificationsToggle from "./turn-off-notifications-toggle";
 import { InputCustomResolution } from "./input-custom-resolution";
+import { InputGpuId } from "./input-gpu-id";
 import { InputTileSize } from "./input-tile-size";
 import LanguageSwitcher from "./language-switcher";
-import AutoUpdateToggle from "./auto-update-toggle";
-import TTAModeToggle from "./tta-mode-toggle";
+import { LogArea } from "./log-area";
+import OverwriteToggle from "./overwrite-toggle";
+import { ResetSettingsButton } from "./reset-settings-button";
+import { SaveOutputFolderToggle } from "./save-output-folder-toggle";
+import { CustomModelsFolderSelect } from "./select-custom-models-folder";
+import { SelectImageFormat } from "./select-image-format";
+import { SelectImageScale } from "./select-image-scale";
+import { SettingRow, SettingsSection } from "./setting-row";
 import SystemInfo from "./system-info";
-import { About } from "./about";
-import CopyMetadataToggle from "./copy-metadata-toggle";
+import TTAModeToggle from "./tta-mode-toggle";
+import TurnOffNotificationsToggle from "./turn-off-notifications-toggle";
 
 /** The settings sections, in page order: id, icon and the key of their title and description. */
 export const SETTINGS_SECTIONS = [
@@ -57,7 +57,10 @@ export function SettingsNav() {
   const t = useTranslation();
   const [active, setActive] = useAtom(settingsSectionAtom);
   return (
-    <nav aria-label={t("SETTINGS.SECTIONS.NAV")} className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-3">
+    <nav
+      aria-label={t("SETTINGS.SECTIONS.NAV")}
+      className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-3"
+    >
       {SETTINGS_SECTIONS.map(({ id, key, Icon }) => (
         <button
           key={id}
@@ -104,7 +107,8 @@ export function SettingsPage() {
         if (el && el.getBoundingClientRect().top <= top) current = id;
       }
       // At the very bottom, the last section (it may be too short to reach the top).
-      if (root.scrollTop + root.clientHeight >= root.scrollHeight - 2) current = SETTINGS_SECTIONS[SETTINGS_SECTIONS.length - 1].id;
+      if (root.scrollTop + root.clientHeight >= root.scrollHeight - 2)
+        current = SETTINGS_SECTIONS[SETTINGS_SECTIONS.length - 1].id;
       setActive(current);
     };
     update();
@@ -141,11 +145,18 @@ export function SettingsPage() {
         </SettingsSection>
 
         <SettingsSection {...section("OUTPUT")}>
-          <SelectImageFormat batchMode={batchMode} saveImageAs={saveImageAs} setExportType={(f: ImageFormat) => setSaveImageAs(f)} />
+          <SelectImageFormat
+            batchMode={batchMode}
+            saveImageAs={saveImageAs}
+            setExportType={(f: ImageFormat) => setSaveImageAs(f)}
+          />
           <CopyMetadataToggle saveImageAs={saveImageAs} setExportType={(f: ImageFormat) => setSaveImageAs(f)} />
           <SelectImageScale scale={scale} setScale={setScale} />
           <InputCustomResolution />
-          <InputCompression compression={compression} handleCompressionChange={(value: number) => setCompression(value)} />
+          <InputCompression
+            compression={compression}
+            handleCompressionChange={(value: number) => setCompression(value)}
+          />
           <SaveOutputFolderToggle />
           <OverwriteToggle />
         </SettingsSection>
@@ -186,7 +197,9 @@ export function SettingsPage() {
                   setTimeout(() => setDiagnosticsCopied(false), 2000);
                 }}
               >
-                {diagnosticsCopied ? t("SETTINGS.SUPPORT.DIAGNOSTICS_COPIED") : t("SETTINGS.SUPPORT.DIAGNOSTICS_BUTTON_TITLE")}
+                {diagnosticsCopied
+                  ? t("SETTINGS.SUPPORT.DIAGNOSTICS_COPIED")
+                  : t("SETTINGS.SUPPORT.DIAGNOSTICS_BUTTON_TITLE")}
               </Button>
             </div>
           </SettingRow>

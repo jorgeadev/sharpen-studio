@@ -3,14 +3,14 @@
 Sharpen Studio is a fork of [Upscayl](https://github.com/upscayl/upscayl),
 licensed under AGPL-3.0.
 
-| Item | Value |
-| --- | --- |
-| Upstream repo | https://github.com/upscayl/upscayl |
-| Base commit | `a00d55f` ("Fix link display for macOS installation instructions") |
-| Base release | `v2.15.1` + 49 upstream commits (`git describe`: `v2.15.1-49-ga00d55f`) |
-| `v2.15.1` tag commit | `5100d8df6a15068c6fd3607d010046c5c9a5ac2b` |
-| Upstream `package.json` version at base | `2.15.0` (not bumped upstream) |
-| Forked on | 2026-12-05 |
+| Item                                    | Value                                                                   |
+| --------------------------------------- | ----------------------------------------------------------------------- |
+| Upstream repo                           | https://github.com/upscayl/upscayl                                      |
+| Base commit                             | `a00d55f` ("Fix link display for macOS installation instructions")      |
+| Base release                            | `v2.15.1` + 49 upstream commits (`git describe`: `v2.15.1-49-ga00d55f`) |
+| `v2.15.1` tag commit                    | `5100d8df6a15068c6fd3607d010046c5c9a5ac2b`                              |
+| Upstream `package.json` version at base | `2.15.0` (not bumped upstream)                                          |
+| Forked on                               | 2026-12-05                                                              |
 
 ## Syncing
 

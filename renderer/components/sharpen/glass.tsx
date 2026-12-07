@@ -3,8 +3,9 @@
  * the Liquid Glass kit, with the app's dark glass, serif titles and amber
  * accent. Like controls.tsx, call sites use these, never the kit directly.
  */
-import type { CSSProperties, ReactNode } from "react";
+
 import { X } from "lucide-react";
+import type { CSSProperties, ReactNode } from "react";
 import { GlassCard } from "@/components/liquid-glass/glass-card";
 import {
   GlassDialog,
@@ -12,11 +13,7 @@ import {
   GlassDialogDescription,
   GlassDialogTitle,
 } from "@/components/liquid-glass/glass-dialog";
-import {
-  GlassPopover,
-  GlassPopoverContent,
-  GlassPopoverTrigger,
-} from "@/components/liquid-glass/glass-popover";
+import { GlassPopover, GlassPopoverContent, GlassPopoverTrigger } from "@/components/liquid-glass/glass-popover";
 import { GlassToaster, toast as glassToast } from "@/components/liquid-glass/glass-toast";
 
 /* ------------------------------------------------------------------ Dialog */
@@ -154,7 +151,11 @@ export function Toaster({ labels, title }: { labels: { less: string; clear: stri
 /* -------------------------------------------------------------------- Card */
 
 /** A card of dark glass for notices and panels that float over the page. */
-export function Card({ children, className = "", ...rest }: { children: ReactNode; className?: string } & Omit<React.HTMLAttributes<HTMLDivElement>, "className" | "children">) {
+export function Card({
+  children,
+  className = "",
+  ...rest
+}: { children: ReactNode; className?: string } & Omit<React.HTMLAttributes<HTMLDivElement>, "className" | "children">) {
   return (
     <GlassCard tint={0.7} blur={12} className={`ss-card ${className}`.trim()} {...rest}>
       {children}

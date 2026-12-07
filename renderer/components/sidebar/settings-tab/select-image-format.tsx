@@ -1,6 +1,6 @@
+import { useAtomValue } from "jotai";
 import { translationAtom } from "@/atoms/translations-atom";
 import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
-import { useAtomValue } from "jotai";
 import { SettingRow } from "./setting-row";
 
 type ImageFormatSelectProps = {
@@ -9,11 +9,7 @@ type ImageFormatSelectProps = {
   setExportType: (arg: string) => void;
 };
 
-export function SelectImageFormat({
-  batchMode,
-  saveImageAs,
-  setExportType,
-}: ImageFormatSelectProps) {
+export function SelectImageFormat({ batchMode, saveImageAs, setExportType }: ImageFormatSelectProps) {
   const t = useAtomValue(translationAtom);
 
   return (

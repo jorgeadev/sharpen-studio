@@ -1,6 +1,6 @@
+import { useAtom, useAtomValue } from "jotai";
 import { localeAtom, translationAtom } from "@/atoms/translations-atom";
 import { Select } from "@/components/sharpen/controls";
-import { useAtom, useAtomValue } from "jotai";
 
 const locales = {
   en: "English",

@@ -1,6 +1,6 @@
-import { translationAtom } from "@/atoms/translations-atom";
 import { useAtomValue } from "jotai";
 import React, { useEffect } from "react";
+import { translationAtom } from "@/atoms/translations-atom";
 import { Button } from "@/components/sharpen/controls";
 import { SettingRow } from "./setting-row";
 
@@ -10,11 +10,7 @@ type LogAreaProps = {
   logData: string[];
 };
 
-export function LogArea({
-  copyOnClickHandler,
-  isCopied,
-  logData,
-}: LogAreaProps) {
+export function LogArea({ copyOnClickHandler, isCopied, logData }: LogAreaProps) {
   const ref = React.useRef<HTMLElement>(null);
   const t = useAtomValue(translationAtom);
 
@@ -40,6 +36,7 @@ export function LogArea({
         {logData.length === 0 && <p className="text-base-content/70">{t("SETTINGS.LOG_AREA.NO_LOGS")}</p>}
 
         {logData.map((logLine: string, i: number) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: log lines repeat and only ever get appended
           <p key={i}>{logLine}</p>
         ))}
       </code>

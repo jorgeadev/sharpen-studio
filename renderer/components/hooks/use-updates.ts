@@ -1,8 +1,8 @@
 import { atom, useAtom, useAtomValue } from "jotai";
 import { useCallback, useEffect } from "react";
-import { api, type UpdateInfo } from "@/lib/api";
-import { autoUpdateAtom } from "@/atoms/user-settings-atom";
 import { translationAtom } from "@/atoms/translations-atom";
+import { autoUpdateAtom } from "@/atoms/user-settings-atom";
+import { api, type UpdateInfo } from "@/lib/api";
 
 type UpdateState =
   | { phase: "idle" }

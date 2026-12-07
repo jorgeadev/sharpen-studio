@@ -1,10 +1,10 @@
-import React, { useState, useCallback } from "react";
+import { useAtom, useAtomValue } from "jotai";
+import { useCallback, useState } from "react";
 import { translationAtom } from "@/atoms/translations-atom";
 import { copyMetadataAtom } from "@/atoms/user-settings-atom";
-import { useAtom, useAtomValue } from "jotai";
-import { Button, CheckBox, Range, Toggle } from "@/components/sharpen/controls";
-import { SettingRow } from "./setting-row";
+import { Button, Toggle } from "@/components/sharpen/controls";
 import { Dialog } from "@/components/sharpen/glass";
+import { SettingRow } from "./setting-row";
 
 type CopyMetadataToggleProps = {
   saveImageAs: string;
@@ -15,7 +15,7 @@ const CopyMetadataToggle = ({ saveImageAs, setExportType }: CopyMetadataTogglePr
   const [copyMetadata, setCopyMetadata] = useAtom(copyMetadataAtom);
   const t = useAtomValue(translationAtom);
   const [showSuggestModal, setShowSuggestModal] = useState(false);
-  
+
   const handleToggle = useCallback(() => {
     if (!copyMetadata && !["jpg", "jpeg"].includes(saveImageAs.toLowerCase()) && setExportType) {
       setShowSuggestModal(true);

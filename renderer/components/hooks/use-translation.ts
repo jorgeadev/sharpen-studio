@@ -1,5 +1,5 @@
-import { translationAtom } from "@/atoms/translations-atom";
 import { useAtomValue } from "jotai";
+import { translationAtom } from "@/atoms/translations-atom";
 
 const useTranslation = () => {
   const t = useAtomValue(translationAtom);

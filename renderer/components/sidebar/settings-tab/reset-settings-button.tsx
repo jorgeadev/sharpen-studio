@@ -1,15 +1,10 @@
-import { translationAtom } from "@/atoms/translations-atom";
 import { useAtomValue } from "jotai";
-import React from "react";
+import { translationAtom } from "@/atoms/translations-atom";
 import { Button } from "@/components/sharpen/controls";
 import { toast } from "@/components/sharpen/glass";
 import { SettingRow } from "./setting-row";
 
-export function ResetSettingsButton({
-  hideLabel = false,
-}: {
-  hideLabel?: boolean;
-}) {
+export function ResetSettingsButton({ hideLabel = false }: { hideLabel?: boolean }) {
   const t = useAtomValue(translationAtom);
   const button = (
     <Button

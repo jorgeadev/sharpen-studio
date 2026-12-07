@@ -14,11 +14,6 @@
       "@common/*": ["./common/*"]
     }
   },
-  "include": [
-    "./common/**/*",
-    "./renderer/**/*",
-    "scripts/generate-schema.js",
-    "scripts/validate-schema.js"
-  ],
+  "include": ["./common/**/*", "./renderer/**/*", "scripts/generate-schema.js", "scripts/validate-schema.js"],
   "exclude": ["node_modules", "public", "renderer"]
 }

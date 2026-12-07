@@ -1,7 +1,6 @@
+import { useAtom, useAtomValue } from "jotai";
 import { translationAtom } from "@/atoms/translations-atom";
 import { DEFAULT_TILE_SIZE, tileSizeAtom } from "@/atoms/user-settings-atom";
-import { useAtom, useAtomValue } from "jotai";
-import React from "react";
 import { SettingRow } from "./setting-row";
 
 export function InputTileSize() {
@@ -19,7 +18,7 @@ export function InputTileSize() {
           min={0}
           value={tileSize ?? DEFAULT_TILE_SIZE}
           onChange={(e) => {
-            const value = parseInt(e.currentTarget.value);
+            const value = parseInt(e.currentTarget.value, 10);
             // Empty or invalid goes back to the default; 0 means automatic.
             setTileSize(Number.isFinite(value) && value >= 0 ? value : DEFAULT_TILE_SIZE);
           }}

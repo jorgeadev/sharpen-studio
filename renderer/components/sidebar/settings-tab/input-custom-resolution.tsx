@@ -1,11 +1,7 @@
-import {
-  customWidthAtom,
-  useCustomWidthAtom,
-} from "@/atoms/user-settings-atom";
 import { useAtom, useAtomValue } from "jotai";
-import React from "react";
 import { translationAtom } from "@/atoms/translations-atom";
-import { CheckBox, Range, Toggle } from "@/components/sharpen/controls";
+import { customWidthAtom, useCustomWidthAtom } from "@/atoms/user-settings-atom";
+import { Toggle } from "@/components/sharpen/controls";
 import { SettingRow } from "./setting-row";
 
 export function InputCustomResolution() {
@@ -37,7 +33,7 @@ export function InputCustomResolution() {
                 localStorage.removeItem("customWidth");
                 return;
               }
-              setCustomWidth(parseInt(e.currentTarget.value));
+              setCustomWidth(parseInt(e.currentTarget.value, 10));
             }}
             step="1"
             min="1"

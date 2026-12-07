@@ -19,9 +19,9 @@ const ImageViewer = ({
   });
 
   useEffect(schedule, [schedule, pyramid, version]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs only when the listed values change, on purpose
   useEffect(() => {
     if (pyramid) setDimensions({ width: pyramid.width, height: pyramid.height });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pyramid]);
 
   return (

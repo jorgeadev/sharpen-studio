@@ -1,5 +1,5 @@
-import { api } from "@/lib/api";
 import { useEffect, useState } from "react";
+import { api } from "@/lib/api";
 
 const useUpscaylVersion = () => {
   const [version, setVersion] = useState<string | null>(null);

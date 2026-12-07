@@ -1,23 +1,24 @@
+import { FEATURE_FLAGS } from "@common/feature-flags";
 import { useAtom, useAtomValue } from "jotai";
-import React, { useMemo } from "react";
-import useLogger from "../../hooks/use-logger";
+import type React from "react";
+import { useMemo } from "react";
+import { translationAtom } from "@/atoms/translations-atom";
+import { Button, CheckBox, Toggle } from "@/components/sharpen/controls";
+import { HelpPopover, toast } from "@/components/sharpen/glass";
+import { api } from "@/lib/api";
+import type { ImageFormat } from "@/lib/valid-formats";
 import {
-  savedOutputPathAtom,
+  customWidthAtom,
   progressAtom,
   rememberOutputFolderAtom,
+  savedOutputPathAtom,
   scaleAtom,
-  customWidthAtom,
   useCustomWidthAtom,
 } from "../../../atoms/user-settings-atom";
-import { FEATURE_FLAGS } from "@common/feature-flags";
-import { translationAtom } from "@/atoms/translations-atom";
-import { Presets } from "./presets";
-import { HelpPopover, toast } from "@/components/sharpen/glass";
+import useLogger from "../../hooks/use-logger";
 import { SelectImageScale } from "../settings-tab/select-image-scale";
+import { Presets } from "./presets";
 import SelectModelDialog from "./select-model-dialog";
-import { ImageFormat } from "@/lib/valid-formats";
-import { Button, CheckBox, Range, Toggle } from "@/components/sharpen/controls";
-import { api } from "@/lib/api";
 
 interface IProps {
   selectImageHandler: () => Promise<void>;
@@ -73,15 +74,13 @@ function UpscaylSteps({
       height: dimensions.height,
     };
 
-    let doubleScale = parseInt(scale) * parseInt(scale);
-    let singleScale = parseInt(scale);
+    const doubleScale = parseInt(scale, 10) * parseInt(scale, 10);
+    const singleScale = parseInt(scale, 10);
 
     if (doubleUpscayl) {
       if (useCustomWidth) {
         newDimensions.width = customWidth;
-        newDimensions.height = Math.round(
-          customWidth * (dimensions.height / dimensions.width),
-        );
+        newDimensions.height = Math.round(customWidth * (dimensions.height / dimensions.width));
       } else {
         const newWidth = dimensions.width * doubleScale;
         const newHeight = dimensions.height * doubleScale;
@@ -91,9 +90,7 @@ function UpscaylSteps({
     } else {
       if (useCustomWidth) {
         newDimensions.width = customWidth;
-        newDimensions.height = Math.round(
-          customWidth * (dimensions.height / dimensions.width),
-        );
+        newDimensions.height = Math.round(customWidth * (dimensions.height / dimensions.width));
       } else {
         newDimensions.width = dimensions.width * singleScale;
         newDimensions.height = dimensions.height * singleScale;
@@ -104,18 +101,20 @@ function UpscaylSteps({
   }, [dimensions.width, dimensions.height, doubleUpscayl, scale]);
 
   return (
-    <div
-      className={`animate-step-in animate flex h-screen flex-col gap-7 overflow-x-hidden overflow-y-auto p-5`}
-    >
+    <div className={`animate-step-in animate flex h-screen flex-col gap-7 overflow-x-hidden overflow-y-auto p-5`}>
       {/* BATCH OPTION */}
       <div className="flex flex-row items-center gap-2">
-        <Toggle label={t("APP.BATCH_MODE.TITLE")} checked={batchMode} onChange={() => {
+        <Toggle
+          label={t("APP.BATCH_MODE.TITLE")}
+          checked={batchMode}
+          onChange={() => {
             if (!rememberOutputFolder) {
               setOutputPath("");
             }
             setProgress("");
             setBatchMode((oldValue) => !oldValue);
-          }} />
+          }}
+        />
         <p className="text-sm">{t("APP.BATCH_MODE.TITLE")}</p>
         <HelpPopover label={`${t("APP.BATCH_MODE.TITLE")}: ?`}>{t("APP.BATCH_MODE.DESCRIPTION")}</HelpPopover>
       </div>
@@ -128,10 +127,9 @@ function UpscaylSteps({
         <Button
           className="w-full"
           onClick={!batchMode ? selectImageHandler : selectFolderHandler}
-          title={imagePath || undefined}>
-          {batchMode
-            ? t("APP.FILE_SELECTION.BATCH_MODE_TYPE")
-            : t("APP.FILE_SELECTION.SINGLE_MODE_TYPE")}
+          title={imagePath || undefined}
+        >
+          {batchMode ? t("APP.FILE_SELECTION.BATCH_MODE_TYPE") : t("APP.FILE_SELECTION.SINGLE_MODE_TYPE")}
         </Button>
       </div>
 
@@ -145,22 +143,28 @@ function UpscaylSteps({
 
         {!batchMode && (
           <div className="flex items-center gap-2.5">
-            <CheckBox label={t("APP.DOUBLE_UPSCAYL.TITLE")} checked={doubleUpscayl} onChange={(checked) => {
+            <CheckBox
+              label={t("APP.DOUBLE_UPSCAYL.TITLE")}
+              checked={doubleUpscayl}
+              onChange={(checked) => {
                 if (checked) {
                   setDoubleUpscayl(true);
                 } else {
                   setDoubleUpscayl(false);
                 }
-              }} />
-            <p
-              className="cursor-pointer text-sm select-none"
-              onClick={(e) => {
-                setDoubleUpscayl((prev) => !prev);
               }}
+            />
+            <button
+              type="button"
+              tabIndex={-1}
+              className="cursor-pointer text-left text-sm select-none"
+              onClick={() => setDoubleUpscayl((prev) => !prev)}
             >
               {t("APP.DOUBLE_UPSCAYL.TITLE")}
-            </p>
-            <HelpPopover label={`${t("APP.DOUBLE_UPSCAYL.TITLE")}: ?`}>{t("APP.DOUBLE_UPSCAYL.DESCRIPTION")}</HelpPopover>
+            </button>
+            <HelpPopover label={`${t("APP.DOUBLE_UPSCAYL.TITLE")}: ?`}>
+              {t("APP.DOUBLE_UPSCAYL.DESCRIPTION")}
+            </HelpPopover>
           </div>
         )}
 
@@ -171,15 +175,12 @@ function UpscaylSteps({
       <div className="animate-step-in">
         <div className="flex flex-col pb-2">
           <div className="step-heading flex items-center gap-2">
-            <span className="leading-none">
-              {t("APP.OUTPUT_PATH_SELECTION.TITLE")}
-            </span>
+            <span className="leading-none">{t("APP.OUTPUT_PATH_SELECTION.TITLE")}</span>
             {FEATURE_FLAGS.APP_STORE_BUILD && (
               <button
+                type="button"
                 className="ss-badge ss-badge-outline cursor-pointer"
-                onClick={() =>
-                  alert(t("APP.OUTPUT_PATH_SELECTION.MAC_APP_STORE_ALERT"))
-                }
+                onClick={() => alert(t("APP.OUTPUT_PATH_SELECTION.MAC_APP_STORE_ALERT"))}
               >
                 ?
               </button>
@@ -200,10 +201,7 @@ function UpscaylSteps({
               : t("APP.OUTPUT_PATH_SELECTION.DEFAULT_FOLDER_PATH")}
           </p>
         )}
-        <Button
-          className="w-full"
-          title={outputPath || undefined}
-          onClick={outputHandler}>
+        <Button className="w-full" title={outputPath || undefined} onClick={outputHandler}>
           {t("APP.OUTPUT_PATH_SELECTION.BUTTON_TITLE")}
         </Button>
       </div>
@@ -223,13 +221,15 @@ function UpscaylSteps({
             </span>
           </p>
         )}
-        <Button variant="primary"
+        <Button
+          variant="primary"
           className="w-full"
           onClick={
             progress.length > 0 || !outputPath
               ? () => toast(t("APP.SCALE_SELECTION.NO_OUTPUT_FOLDER_ALERT"))
               : upscaylHandler
-          }>
+          }
+        >
           {progress.length > 0
             ? t("APP.SCALE_SELECTION.IN_PROGRESS_BUTTON_TITLE")
             : t("APP.SCALE_SELECTION.START_BUTTON_TITLE")}

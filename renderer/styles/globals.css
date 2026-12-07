@@ -1,3 +1,4 @@
+@import "tw-animate-css";
 @import "tailwindcss";
 /* Sharpen Studio colour tokens. These replace daisyUI's theme: the names
    match what the components already use (bg-base-100, text-secondary,
@@ -37,8 +38,6 @@
     color: var(--color-base-content);
   }
 }
-
-@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -216,7 +215,6 @@
   .outline-title-none {
     text-shadow: none;
   }
-
 }
 
 /* ===================================================================
@@ -233,15 +231,12 @@
   --ss-amber: #e2b269;
   --ss-amber-soft: rgba(226, 178, 105, 0.14);
   --ss-text: #ecebe7;
-  --ss-sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, system-ui,
-    sans-serif;
-  --ss-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas,
-    monospace;
+  --ss-sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, system-ui, sans-serif;
+  --ss-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
 
   background:
     radial-gradient(1200px 700px at 12% -10%, rgba(226, 178, 105, 0.055), transparent 60%),
-    radial-gradient(900px 600px at 100% 110%, rgba(110, 140, 190, 0.045), transparent 65%),
-    #08080a;
+    radial-gradient(900px 600px at 100% 110%, rgba(110, 140, 190, 0.045), transparent 65%), #08080a;
   font-size: 14px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
@@ -493,7 +488,9 @@
   font-size: 12px;
   font-weight: 600;
   color: rgba(236, 235, 231, 0.85);
-  transition: background-color 140ms ease, color 140ms ease;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
 }
 [data-theme="sharpen"] .ss-viewer-toolbar button svg {
   width: 15px;
@@ -527,7 +524,9 @@
 /* A hairline that stays visible on light and dark images alike. */
 [data-theme="sharpen"] .ss-compare-line {
   background: rgba(236, 235, 231, 0.85);
-  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.45), 0 0 12px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.45),
+    0 0 12px rgba(0, 0, 0, 0.35);
 }
 [data-theme="sharpen"] .ss-compare-grip {
   color: rgba(236, 235, 231, 0.9);
@@ -535,7 +534,10 @@
   border: 1px solid rgba(236, 235, 231, 0.28);
   backdrop-filter: blur(10px);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-  transition: color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
 }
 [data-theme="sharpen"] .ss-compare-handle:hover .ss-compare-grip,
 [data-theme="sharpen"] [role="slider"]:focus-visible .ss-compare-grip {
@@ -678,7 +680,9 @@
   border: 1px solid rgb(255 255 255 / 0.12);
   background: rgb(0 0 0 / 0.35);
   color: #ecebe7;
-  transition: border-color 0.15s, color 0.15s;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
 }
 [data-theme="sharpen"] .ss-dialog-close:hover {
   border-color: var(--ss-amber);
@@ -863,18 +867,34 @@ body {
   animation: ss-sweep 1.4s ease-in-out infinite;
 }
 @keyframes ss-sweep {
-  from { left: -35%; }
-  to { left: 100%; }
+  from {
+    left: -35%;
+  }
+  to {
+    left: 100%;
+  }
 }
 @keyframes ss-breathe {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.6; transform: scale(0.94); }
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(0.94);
+  }
 }
 @keyframes ss-fade-in {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }
 @keyframes ss-rise-in {
-  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-theme="sharpen"] .ss-progress-mark,

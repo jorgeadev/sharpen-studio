@@ -5,20 +5,20 @@ as the checklist for the Tauri port. Each row names the Tauri 2 replacement.
 
 ## Commands (renderer → main)
 
-| Today (IPC name in `common/electron-commands.ts`) | What it does | Tauri 2 replacement |
-| --- | --- | --- |
-| `SELECT_FILE` | Native open dialog for one image | `tauri-plugin-dialog` `open()` |
-| `SELECT_FOLDER` | Native folder dialog (output / batch input) | `tauri-plugin-dialog` `open({ directory })` |
-| `SELECT_CUSTOM_MODEL_FOLDER` | Folder dialog, then lists `*.param`/`*.bin` pairs | Dialog + Rust command that scans the folder |
-| `GET_MODELS_LIST` | Lists custom models in a saved folder | Rust command |
-| `UPSCAYL` | Single image: build args, spawn engine, stream progress, copy metadata | Rust command + sidecar + `Channel` (spike) |
-| `DOUBLE_UPSCAYL` | Same, run twice (output of pass 1 → input of pass 2) | Same command with `passes: 2` |
-| `FOLDER_UPSCAYL` | Batch: engine gets a directory in and out | Same sidecar, directory arguments |
-| `STOP` | Kills every running engine process | Rust command; kill child, mark job cancelled |
-| `OPEN_FOLDER` | Opens a folder in Explorer | `tauri-plugin-opener` |
-| `PASTE_IMAGE` | Writes a pasted image (base64) to a temp file | Rust command writing to the app temp dir |
-| `get-gpu-info` | Chromium GPU info for System info | Not available in WebView2; use `wgpu`/DXGI adapter list or drop |
-| `get-app-version` | Version string | `@tauri-apps/api/app` `getVersion()` |
+| Today (IPC name in `common/electron-commands.ts`) | What it does                                                           | Tauri 2 replacement                                             |
+| ------------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `SELECT_FILE`                                     | Native open dialog for one image                                       | `tauri-plugin-dialog` `open()`                                  |
+| `SELECT_FOLDER`                                   | Native folder dialog (output / batch input)                            | `tauri-plugin-dialog` `open({ directory })`                     |
+| `SELECT_CUSTOM_MODEL_FOLDER`                      | Folder dialog, then lists `*.param`/`*.bin` pairs                      | Dialog + Rust command that scans the folder                     |
+| `GET_MODELS_LIST`                                 | Lists custom models in a saved folder                                  | Rust command                                                    |
+| `UPSCAYL`                                         | Single image: build args, spawn engine, stream progress, copy metadata | Rust command + sidecar + `Channel` (spike)                      |
+| `DOUBLE_UPSCAYL`                                  | Same, run twice (output of pass 1 → input of pass 2)                   | Same command with `passes: 2`                                   |
+| `FOLDER_UPSCAYL`                                  | Batch: engine gets a directory in and out                              | Same sidecar, directory arguments                               |
+| `STOP`                                            | Kills every running engine process                                     | Rust command; kill child, mark job cancelled                    |
+| `OPEN_FOLDER`                                     | Opens a folder in Explorer                                             | `tauri-plugin-opener`                                           |
+| `PASTE_IMAGE`                                     | Writes a pasted image (base64) to a temp file                          | Rust command writing to the app temp dir                        |
+| `get-gpu-info`                                    | Chromium GPU info for System info                                      | Not available in WebView2; use `wgpu`/DXGI adapter list or drop |
+| `get-app-version`                                 | Version string                                                         | `@tauri-apps/api/app` `getVersion()`                            |
 
 ## Events (main → renderer)
 

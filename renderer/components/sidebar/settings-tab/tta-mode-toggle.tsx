@@ -1,7 +1,7 @@
+import { useAtom, useAtomValue } from "jotai";
 import { translationAtom } from "@/atoms/translations-atom";
 import { ttaModeAtom } from "@/atoms/user-settings-atom";
-import { useAtom, useAtomValue } from "jotai";
-import { CheckBox, Range, Toggle } from "@/components/sharpen/controls";
+import { Toggle } from "@/components/sharpen/controls";
 import { SettingRow } from "./setting-row";
 
 const TTAModeToggle = () => {

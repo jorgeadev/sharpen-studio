@@ -1,8 +1,7 @@
 import { FEATURE_FLAGS } from "@common/feature-flags";
-import React from "react";
-import SharpenLogo from "@/components/icons/sharpen-logo";
 import { useAtomValue } from "jotai";
 import { translationAtom } from "@/atoms/translations-atom";
+import SharpenLogo from "@/components/icons/sharpen-logo";
 
 export default function Header({ version }: { version: string }) {
   const t = useAtomValue(translationAtom);

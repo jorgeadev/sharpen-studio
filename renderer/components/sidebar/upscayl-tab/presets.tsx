@@ -1,23 +1,19 @@
-import { useMemo, useState } from "react";
+import { MODELS } from "@common/models-list";
 import { useAtom, useAtomValue } from "jotai";
-import { toast } from "@/components/sharpen/glass";
-import {
-  PRESET_NAME_MAX,
-  presetsAtom,
-  type Preset,
-} from "@/atoms/presets-atom";
+import { useMemo, useState } from "react";
+import { customModelIdsAtom } from "@/atoms/models-list-atom";
+import { PRESET_NAME_MAX, type Preset, presetsAtom } from "@/atoms/presets-atom";
 import {
   compressionAtom,
   rememberOutputFolderAtom,
-  saveImageAsAtom,
   savedOutputPathAtom,
+  saveImageAsAtom,
   scaleAtom,
   selectedModelIdAtom,
 } from "@/atoms/user-settings-atom";
-import { customModelIdsAtom } from "@/atoms/models-list-atom";
-import { MODELS } from "@common/models-list";
 import useTranslation from "@/components/hooks/use-translation";
 import { Button, Select } from "@/components/sharpen/controls";
+import { toast } from "@/components/sharpen/glass";
 
 const NONE = "__none__";
 
@@ -80,20 +76,14 @@ export function Presets() {
   const save = () => {
     const trimmed = name.trim().slice(0, PRESET_NAME_MAX);
     if (!trimmed) return;
-    const existing = presets.find(
-      (p) => p.name.toLowerCase() === trimmed.toLowerCase(),
-    );
+    const existing = presets.find((p) => p.name.toLowerCase() === trimmed.toLowerCase());
     const preset: Preset = {
       id: existing?.id ?? crypto.randomUUID(),
       name: trimmed,
       ...current,
     };
     // Saving under an existing name replaces that preset.
-    setPresets(
-      existing
-        ? presets.map((p) => (p.id === existing.id ? preset : p))
-        : [...presets, preset],
-    );
+    setPresets(existing ? presets.map((p) => (p.id === existing.id ? preset : p)) : [...presets, preset]);
     setNaming(false);
     setName("");
     toast(t("APP.PRESETS.SAVED", { name: trimmed }));
@@ -120,6 +110,7 @@ export function Presets() {
           </p>
           <div className="flex items-center gap-2">
             <input
+              // biome-ignore lint/a11y/noAutofocus: the field the user just asked for, in a popover they opened
               autoFocus
               className="ss-input min-w-0 flex-1"
               aria-label={t("APP.PRESETS.NAME_LABEL")}
@@ -129,12 +120,7 @@ export function Presets() {
               onChange={(e) => setName(e.target.value)}
               onKeyDown={(e) => e.key === "Escape" && setNaming(false)}
             />
-            <Button
-              type="submit"
-              size="sm"
-              variant="primary"
-              disabled={!name.trim()}
-            >
+            <Button type="submit" size="sm" variant="primary" disabled={!name.trim()}>
               {t("APP.PRESETS.SAVE")}
             </Button>
             <Button size="sm" variant="ghost" onClick={() => setNaming(false)}>
@@ -156,10 +142,7 @@ export function Presets() {
             options={[
               {
                 value: NONE,
-                label:
-                  presets.length === 0
-                    ? t("APP.PRESETS.EMPTY")
-                    : t("APP.PRESETS.CUSTOM"),
+                label: presets.length === 0 ? t("APP.PRESETS.EMPTY") : t("APP.PRESETS.CUSTOM"),
                 disabled: true,
               },
               ...presets.map((p) => ({ value: p.id, label: p.name })),

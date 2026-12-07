@@ -1,6 +1,6 @@
+import { getVersion } from "@tauri-apps/api/app";
 import { Channel, convertFileSrc, invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import { getVersion } from "@tauri-apps/api/app";
 import type { Backend, BackendEvents, GpuCheck, SystemInfo, UpdateInfo, UpscaleMode } from "./types";
 
 /** What src-tauri/src/lib.rs sends while a job runs (JobEvent). */
@@ -115,7 +115,7 @@ export function createTauriBackend(): Backend {
     },
 
     fileUrl: (path) => (path ? convertFileSrc(path) : ""),
-    publicUrl: (relative) => "./" + relative,
+    publicUrl: (relative) => `./${relative}`,
     openExternal: (url) => void invoke("open_url", { url }),
 
     getAppVersion: () => getVersion(),

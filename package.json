@@ -34,6 +34,9 @@
     "dev": "tauri dev",
     "build": "pnpm run validate-schema && tauri build",
     "typecheck": "tsc -p renderer --noEmit && tsc -p tsconfig.json --noEmit",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check --write .",
     "validate-schema": "node scripts/validate-schema.js",
     "ui:dev": "vite --config renderer.vite.config.ts",
     "ui:build": "vite build --config renderer.vite.config.ts",
@@ -43,6 +46,7 @@
     "tauri:build": "tauri build"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@tailwindcss/vite": "^4.1.18",
     "@tauri-apps/cli": "2.13.0",
     "@types/node": "^25.0.3",
@@ -50,8 +54,6 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.2",
     "ajv": "^6.12.6",
-    "prettier": "^3.7.4",
-    "prettier-plugin-tailwindcss": "^0.7.2",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "tailwindcss": "^4.1.18",

@@ -1,45 +1,39 @@
-import { useState } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
+import { logAtom } from "@/atoms/log-atom";
+import { sidebarTabAtom } from "@/atoms/ui-atom";
+import { toast } from "@/components/sharpen/glass";
+import { api } from "@/lib/api";
 import {
   batchModeAtom,
   compressionAtom,
-  noImageProcessingAtom,
-  savedOutputPathAtom,
-  overwriteAtom,
-  progressAtom,
-  scaleAtom,
+  copyMetadataAtom,
   customWidthAtom,
-  useCustomWidthAtom,
-  tileSizeAtom,
   DEFAULT_TILE_SIZE,
-  showSidebarAtom,
-  selectedModelIdAtom,
   doubleUpscaylAtom,
   gpuIdAtom,
+  noImageProcessingAtom,
+  overwriteAtom,
+  progressAtom,
+  savedOutputPathAtom,
   saveImageAsAtom,
-  userStatsAtom,
+  scaleAtom,
+  selectedModelIdAtom,
+  showSidebarAtom,
+  tileSizeAtom,
   ttaModeAtom,
-  copyMetadataAtom,
+  useCustomWidthAtom,
+  userStatsAtom,
 } from "../../atoms/user-settings-atom";
-import useLogger from "../hooks/use-logger";
-import {
-  BatchUpscaylPayload,
-  DoubleUpscaylPayload,
-  ImageUpscaylPayload,
-} from "@common/types/types";
-import UpscaylSteps from "./upscayl-tab/upscayl-steps";
-import { SettingsNav } from "./settings-tab";
-import { sidebarTabAtom } from "@/atoms/ui-atom";
 import Footer from "../footer";
-import Tabs from "../tabs";
 import Header from "../header";
-import { logAtom } from "@/atoms/log-atom";
-import useUpscaylVersion from "../hooks/use-upscayl-version";
+import useLogger from "../hooks/use-logger";
 import useTranslation from "../hooks/use-translation";
+import useUpscaylVersion from "../hooks/use-upscayl-version";
+import Tabs from "../tabs";
 import AppBadge from "./app-badge";
+import { SettingsNav } from "./settings-tab";
 import SidebarToggleButton, { useSidebarShortcut } from "./sidebar-button";
-import { toast } from "@/components/sharpen/glass";
-import { api } from "@/lib/api";
+import UpscaylSteps from "./upscayl-tab/upscayl-steps";
 
 const Sidebar = ({
   setUpscaledImagePath,
@@ -101,25 +95,24 @@ const Sidebar = ({
       // Double Upscayl
       if (doubleUpscayl) {
         api.upscaleDouble({
-            imagePath,
-            outputPath,
-            model: selectedModelId,
-            gpuId: gpuId.length === 0 ? null : gpuId,
-            saveImageAs,
-            scale,
-            noImageProcessing,
-            compression: compression.toString(),
-            customWidth: customWidth > 0 ? customWidth.toString() : null,
-            useCustomWidth,
-            tileSize,
-            ttaMode,
-            copyMetadata,
-          },
-        );
+          imagePath,
+          outputPath,
+          model: selectedModelId,
+          gpuId: gpuId.length === 0 ? null : gpuId,
+          saveImageAs,
+          scale,
+          noImageProcessing,
+          compression: compression.toString(),
+          customWidth: customWidth > 0 ? customWidth.toString() : null,
+          useCustomWidth,
+          tileSize,
+          ttaMode,
+          copyMetadata,
+        });
         setUserStats((prev) => ({
           ...prev,
           totalUpscayls: prev.totalUpscayls + 1,
-          lastUsedAt: new Date().getTime(),
+          lastUsedAt: Date.now(),
           doubleUpscayls: prev.doubleUpscayls + 1,
           imageUpscayls: prev.imageUpscayls + 1,
         }));
@@ -128,25 +121,24 @@ const Sidebar = ({
         // Batch Upscayl
         setDoubleUpscayl(false);
         api.upscaleFolder({
-            batchFolderPath,
-            outputPath,
-            model: selectedModelId,
-            gpuId: gpuId.length === 0 ? null : gpuId,
-            saveImageAs,
-            scale,
-            noImageProcessing,
-            compression: compression.toString(),
-            customWidth: customWidth > 0 ? customWidth.toString() : null,
-            useCustomWidth,
-            tileSize,
-            ttaMode,
-            copyMetadata,
-          },
-        );
+          batchFolderPath,
+          outputPath,
+          model: selectedModelId,
+          gpuId: gpuId.length === 0 ? null : gpuId,
+          saveImageAs,
+          scale,
+          noImageProcessing,
+          compression: compression.toString(),
+          customWidth: customWidth > 0 ? customWidth.toString() : null,
+          useCustomWidth,
+          tileSize,
+          ttaMode,
+          copyMetadata,
+        });
         setUserStats((prev) => ({
           ...prev,
           totalUpscayls: prev.totalUpscayls + 1,
-          lastUsedAt: new Date().getTime(),
+          lastUsedAt: Date.now(),
           batchUpscayls: prev.batchUpscayls + 1,
         }));
         logit("FOLDER_UPSCAYL");
@@ -171,7 +163,7 @@ const Sidebar = ({
         setUserStats((prev) => ({
           ...prev,
           totalUpscayls: prev.totalUpscayls + 1,
-          lastUsedAt: new Date().getTime(),
+          lastUsedAt: Date.now(),
           imageUpscayls: prev.imageUpscayls + 1,
         }));
         logit("UPSCAYL");
@@ -191,26 +183,16 @@ const Sidebar = ({
 
       {/* Hidden sidebar: the tab hangs from the window's left edge. */}
       {!showSidebar && (
-        <SidebarToggleButton
-          showSidebar={showSidebar}
-          setShowSidebar={setShowSidebar}
-          className="fixed left-0"
-        />
+        <SidebarToggleButton showSidebar={showSidebar} setShowSidebar={setShowSidebar} className="fixed left-0" />
       )}
 
       <div
         className={`border-base-content/10 bg-base-100 relative flex border-r h-screen max-w-[350px] min-w-[350px] flex-col ${showSidebar ? "" : "hidden"}`}
       >
         {/* Open sidebar: the tab hangs from its right edge. */}
-        <SidebarToggleButton
-          showSidebar={showSidebar}
-          setShowSidebar={setShowSidebar}
-          className="left-full"
-        />
+        <SidebarToggleButton showSidebar={showSidebar} setShowSidebar={setShowSidebar} className="left-full" />
 
-        {api.platform === "mac" && (
-          <div className="mac-titlebar pt-8"></div>
-        )}
+        {api.platform === "mac" && <div className="mac-titlebar pt-8"></div>}
 
         <Header version={version} />
 

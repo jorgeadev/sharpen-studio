@@ -889,3 +889,98 @@ body {
     opacity: 0.35;
   }
 }
+
+/* ------------------------------------------------------------- settings page */
+/* The Settings tab fills the main area: a column of cards, a row per setting. */
+[data-theme="sharpen"] .ss-settings-page {
+  background: var(--color-base-300, #0b0b0d);
+}
+[data-theme="sharpen"] .ss-page-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ecebe7;
+}
+[data-theme="sharpen"] .ss-section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ecebe7;
+}
+[data-theme="sharpen"] .ss-section-icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border: 1px solid var(--ss-line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--ss-amber);
+}
+[data-theme="sharpen"] .ss-settings-card {
+  border: 1px solid var(--ss-line);
+  border-radius: 16px;
+  /* Solid, not a faint white: the glass controls take their tone from the colour behind them. */
+  background: #121215;
+}
+[data-theme="sharpen"] .ss-settings-card > * + * {
+  border-top: 1px solid var(--ss-line);
+}
+[data-theme="sharpen"] .ss-setting-row {
+  padding: 1rem 1.25rem;
+}
+[data-theme="sharpen"] .ss-row-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #ecebe7;
+}
+[data-theme="sharpen"] .ss-row-description {
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(236, 235, 231, 0.62);
+}
+[data-theme="sharpen"] .ss-row-note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ss-amber);
+}
+/* Sliders in a settings row span the row (the kit caps them at 28rem). */
+[data-theme="sharpen"] .ss-setting-row .ss-range > div {
+  max-width: none;
+}
+[data-theme="sharpen"] .ss-path {
+  font-family: var(--ss-mono);
+  font-size: 11.5px;
+  word-break: break-all;
+  color: rgba(236, 235, 231, 0.7);
+}
+
+/* the sidebar's list of sections */
+[data-theme="sharpen"] .ss-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  height: 2.5rem;
+  padding: 0 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: rgba(236, 235, 231, 0.7);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+[data-theme="sharpen"] .ss-nav-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: #ecebe7;
+}
+[data-theme="sharpen"] .ss-nav-item[aria-current="true"] {
+  border-color: var(--ss-line);
+  background: rgba(226, 178, 105, 0.07);
+  color: var(--ss-amber);
+}

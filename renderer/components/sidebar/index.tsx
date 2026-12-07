@@ -28,7 +28,8 @@ import {
   ImageUpscaylPayload,
 } from "@common/types/types";
 import UpscaylSteps from "./upscayl-tab/upscayl-steps";
-import SettingsTab from "./settings-tab";
+import { SettingsNav } from "./settings-tab";
+import { sidebarTabAtom } from "@/atoms/ui-atom";
 import Footer from "../footer";
 import Tabs from "../tabs";
 import Header from "../header";
@@ -70,7 +71,7 @@ const Sidebar = ({
   const [gpuId, setGpuId] = useAtom(gpuIdAtom);
   const [saveImageAs, setSaveImageAs] = useAtom(saveImageAsAtom);
 
-  const [selectedTab, setSelectedTab] = useState(0);
+  const [selectedTab, setSelectedTab] = useAtom(sidebarTabAtom);
 
   // ATOMIC STATES
   const overwrite = useAtomValue(overwriteAtom);
@@ -213,7 +214,7 @@ const Sidebar = ({
 
         <Header version={version} />
 
-        <Tabs selectedTab={selectedTab} setSelectedTab={setSelectedTab} />
+        <Tabs selectedTab={selectedTab} setSelectedTab={(tab) => setSelectedTab(tab === 1 ? 1 : 0)} />
 
         {selectedTab === 0 && (
           <UpscaylSteps
@@ -231,18 +232,7 @@ const Sidebar = ({
           />
         )}
 
-        {selectedTab === 1 && (
-          <SettingsTab
-            batchMode={batchMode}
-            compression={compression}
-            setCompression={setCompression}
-            gpuId={gpuId}
-            setGpuId={setGpuId}
-            saveImageAs={saveImageAs}
-            setSaveImageAs={setSaveImageAs}
-            logData={logData}
-          />
-        )}
+        {selectedTab === 1 && <SettingsNav />}
         <Footer />
       </div>
     </>

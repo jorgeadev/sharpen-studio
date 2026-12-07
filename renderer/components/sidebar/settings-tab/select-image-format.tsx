@@ -1,6 +1,7 @@
 import { translationAtom } from "@/atoms/translations-atom";
 import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import { useAtomValue } from "jotai";
+import { SettingRow } from "./setting-row";
 
 type ImageFormatSelectProps = {
   batchMode: boolean;
@@ -16,17 +17,11 @@ export function SelectImageFormat({
   const t = useAtomValue(translationAtom);
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex flex-row gap-1">
-        <p className="ss-setting-title">
-          {t("SETTINGS.IMAGE_FORMAT.TITLE")}
-        </p>
-      </div>
-      <div className="flex flex-col gap-2">
-        {batchMode && <p className="text-xs text-base-content/80"></p>}
+    <SettingRow
+      title={t("SETTINGS.IMAGE_FORMAT.TITLE")}
+      control={
         <GlassTabs
           aria-label={t("SETTINGS.IMAGE_FORMAT.TITLE")}
-          className="self-start"
           value={saveImageAs as "png" | "jpg" | "webp"}
           onValueChange={setExportType}
           options={[
@@ -35,7 +30,7 @@ export function SelectImageFormat({
             { value: "webp", label: t("SETTINGS.IMAGE_FORMAT.WEBP") },
           ]}
         />
-      </div>
-    </div>
+      }
+    />
   );
 }

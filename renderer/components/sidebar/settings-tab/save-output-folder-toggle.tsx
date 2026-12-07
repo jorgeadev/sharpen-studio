@@ -5,6 +5,7 @@ import {
 } from "@/atoms/user-settings-atom";
 import { useAtom, useAtomValue } from "jotai";
 import { CheckBox, Range, Toggle } from "@/components/sharpen/controls";
+import { SettingRow } from "./setting-row";
 
 export function SaveOutputFolderToggle() {
   const [outputPath, setOutputPath] = useAtom(savedOutputPathAtom);
@@ -14,27 +15,26 @@ export function SaveOutputFolderToggle() {
   const t = useAtomValue(translationAtom);
 
   return (
-    <div className="flex flex-col gap-2">
-      <p className="ss-setting-title">
-        {t("SETTINGS.SAVE_OUTPUT_FOLDER.TITLE")}
-      </p>
-      <p className="text-xs text-base-content/80">
-        {t("SETTINGS.SAVE_OUTPUT_FOLDER.DESCRIPTION")}
-      </p>
-
-      <p className="ss-mono text-base-content/70 text-xs break-all">{outputPath}</p>
-      <Toggle label={t("SETTINGS.SAVE_OUTPUT_FOLDER.TITLE")} checked={rememberOutputFolder} onChange={() => {
-          setRememberOutputFolder((oldValue) => {
-            if (oldValue === true) {
-              setOutputPath("");
-            }
-            return !oldValue;
-          });
-          localStorage.setItem(
-            "rememberOutputFolder",
-            JSON.stringify(!rememberOutputFolder),
-          );
-        }} />
-    </div>
+    <SettingRow
+      title={t("SETTINGS.SAVE_OUTPUT_FOLDER.TITLE")}
+      description={t("SETTINGS.SAVE_OUTPUT_FOLDER.DESCRIPTION")}
+      control={
+        <Toggle
+          label={t("SETTINGS.SAVE_OUTPUT_FOLDER.TITLE")}
+          checked={rememberOutputFolder}
+          onChange={() => {
+            setRememberOutputFolder((oldValue) => {
+              if (oldValue === true) {
+                setOutputPath("");
+              }
+              return !oldValue;
+            });
+            localStorage.setItem("rememberOutputFolder", JSON.stringify(!rememberOutputFolder));
+          }}
+        />
+      }
+    >
+      {outputPath && <p className="ss-path">{outputPath}</p>}
+    </SettingRow>
   );
 }

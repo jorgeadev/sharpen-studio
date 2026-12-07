@@ -2,22 +2,17 @@ import { translationAtom } from "@/atoms/translations-atom";
 import { DEFAULT_TILE_SIZE, tileSizeAtom } from "@/atoms/user-settings-atom";
 import { useAtom, useAtomValue } from "jotai";
 import React from "react";
+import { SettingRow } from "./setting-row";
 
 export function InputTileSize() {
   const [tileSize, setTileSize] = useAtom(tileSizeAtom);
   const t = useAtomValue(translationAtom);
 
   return (
-    <div>
-      <div className="flex flex-col gap-1">
-        <p className="ss-setting-title">
-          {t("SETTINGS.CUSTOM_TILE_SIZE.TITLE")}
-        </p>
-        <p className="text-xs text-base-content/80">
-          {t("SETTINGS.CUSTOM_TILE_SIZE.DESCRIPTION")}
-        </p>
-      </div>
-      <div className="mt-2 flex items-center gap-2">
+    <SettingRow
+      title={t("SETTINGS.CUSTOM_TILE_SIZE.TITLE")}
+      description={t("SETTINGS.CUSTOM_TILE_SIZE.DESCRIPTION")}
+      control={
         <input
           aria-label={t("SETTINGS.CUSTOM_TILE_SIZE.TITLE")}
           type="number"
@@ -29,9 +24,9 @@ export function InputTileSize() {
             setTileSize(Number.isFinite(value) && value >= 0 ? value : DEFAULT_TILE_SIZE);
           }}
           placeholder={String(DEFAULT_TILE_SIZE)}
-          className="ss-input w-36 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="ss-input w-28 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
-      </div>
-    </div>
+      }
+    />
   );
 }

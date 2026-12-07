@@ -6,6 +6,8 @@ name: Release
 # - Manual run: builds only and keeps the installer as a workflow artifact.
 #
 # - Pull request that changes the packaging: builds only, as a dry run.
+#   Dependabot PRs get no repository secrets, so there the build skips the
+#   signed update files (tauri.unsigned.conf.json) instead of failing.
 on:
     push:
         tags:
@@ -81,10 +83,12 @@ jobs:
                   TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
               with:
                   tauriScript: pnpm tauri
+                  # Without the key (only possible on a pull request), build without update files.
+                  args: ${{ github.event_name == 'pull_request' && secrets.TAURI_SIGNING_PRIVATE_KEY == '' && '--config src-tauri/tauri.unsigned.conf.json' || '' }}
                   tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
                   releaseName: Sharpen Studio ${{ github.ref_name }}
                   releaseBody: "Windows 10/11 installer. See CHANGELOG and MODEL_LICENSES.md."
                   releaseDraft: true
                   prerelease: false
                   uploadWorkflowArtifacts: true
-                  uploadUpdaterJson: true
+                  uploadUpdaterJson: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}

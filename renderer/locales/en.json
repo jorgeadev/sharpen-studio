@@ -1,395 +1,470 @@
 {
-  "TITLE": "Sharpen Studio",
-  "HEADER": {
-    "GITHUB_BUTTON_TITLE": "Star us on GitHub 😁",
-    "DESCRIPTION": "AI Image Upscaler"
-  },
-  "FOOTER": {
-    "COPYRIGHT": "Copyright ©",
-    "SOURCE_CODE": "Source code",
-    "BASED_ON": "Based on"
-  },
-  "SETTINGS": {
-    "TITLE": "Settings",
-    "CHANGE_LANGUAGE": {
-      "TITLE": "Change Language"
-    },
-    "IMAGE_COMPRESSION": {
-      "TITLE": "Image Compression",
-      "DESCRIPTION": "PNG compression is lossless, so it might not reduce the file size significantly and higher compression values might affect the performance. JPG and WebP compression is lossy."
-    },
-    "CUSTOM_MODELS": {
-      "TITLE": "ADD CUSTOM MODELS",
-      "BUTTON_FOLDER": "Select Folder",
-      "DESCRIPTION": "You can add your own models easily. For more details:",
-      "LINK_TITLE": "Custom Models Repository",
-      "LICENSE_WARNING_TITLE": "Check the model licences",
-      "LICENSE_WARNING": "Custom models come with their own licences. Many allow personal use only. Check each model's licence before using its results commercially."
-    },
-    "CUSTOM_INPUT_RESOLUTION": {
-      "TITLE": "CUSTOM OUTPUT WIDTH",
-      "RESTART": "REQUIRES RESTART",
-      "DESCRIPTION": "Use a custom width for the output images. The height will be adjusted automatically. Enabling this will override the scale setting."
-    },
-    "GPU_ID_INPUT": {
-      "TITLE": "GPU ID",
-      "DESCRIPTION": "Please read the Sharpen Studio documentation for more information.",
-      "ADDITIONAL_DESCRIPTION": "Enable performance mode on Windows for better results.",
-      "PLACEHOLDER": "Default (0)",
-      "DEVICES": "Graphics cards found"
-    },
-    "IMAGE_FORMAT": {
-      "TITLE": "SAVE IMAGE AS",
-      "PNG": "PNG",
-      "JPG": "JPG",
-      "WEBP": "WEBP"
-    },
-    "COPY_METADATA": {
-      "TITLE": "COPY IMAGE METADATA",
-      "DESCRIPTION": "Keep original image metadata (EXIF) in the upscaled image.",
-      "SUGGEST_JPG_TITLE": "Recommended Format Change",
-      "SUGGEST_JPG_DESCRIPTION": "For better metadata compatibility across different systems, we recommend using JPG format. Would you like to change?",
-      "CHANGE_TO_JPG": "Change to JPG",
-      "KEEP_CURRENT_FORMAT": "Keep {format}"
-    },
-    "IMAGE_SCALE": {
-      "TITLE": "Image Scale",
-      "DESCRIPTION": "Anything above 4X (except 16X Double Upscale) only resizes the image and does not use AI upscaling.",
-      "WARNING": "Anything above 5X may cause performance issues on some devices!",
-      "ADDITIONAL_WARNING": "This may cause performance issues on some devices!"
-    },
-    "LOG_AREA": {
-      "ON_COPY": "Copied",
-      "BUTTON_TITLE": "Copy log",
-      "NO_LOGS": "Nothing logged yet",
-      "TITLE": "LOG"
-    },
-    "OVERWRITE_TOGGLE": {
-      "TITLE": "OVERWRITE PREVIOUS UPSCALE",
-      "DESCRIPTION": "If enabled, Sharpen Studio will process the image again instead of loading it directly."
-    },
-    "RESET_SETTINGS": {
-      "BUTTON_TITLE": "RESET SETTINGS",
-      "ALERT": "Sharpen Studio has been reset. Please restart the app."
-    },
-    "SAVE_OUTPUT_FOLDER": {
-      "TITLE": "SAVE OUTPUT FOLDER",
-      "DESCRIPTION": "If enabled, the output folder will be remembered between sessions."
-    },
-    "AUTO_UPDATE": {
-      "TITLE": "AUTO UPDATE",
-      "DESCRIPTION": "Check for a new version when the app starts. Nothing installs until you choose to."
-    },
-    "LANGUAGE": {
-      "TITLE": "LANGUAGE"
-    },
-    "CUSTOM_TILE_SIZE": {
-      "TITLE": "TILE SIZE",
-      "DESCRIPTION": "The image is upscaled in square tiles of this size. 256 works on most graphics cards. Use a smaller number if you run out of GPU memory, or 0 to let the engine choose (it sometimes damages part of large images)."
-    },
-    "TURN_OFF_NOTIFICATIONS": {
-      "TITLE": "TURN OFF NOTIFICATIONS",
-      "DESCRIPTION": "If enabled, Sharpen Studio will not send any system notifications on success or failure."
-    },
-    "SUPPORT": {
-      "TITLE": "Having problems?",
-      "DOCS_BUTTON_TITLE": "Report a problem",
-      "DIAGNOSTICS_BUTTON_TITLE": "Copy diagnostics",
-      "DIAGNOSTICS_COPIED": "Copied",
-      "DIAGNOSTICS_NOTE": "Copies the app version, your system, settings and recent log to the clipboard for a bug report. Nothing is sent anywhere. The log can include file names, so read it before you share it."
-    },
-    "TTA_MODE": {
-      "TITLE": "TTA Mode",
-      "DESCRIPTION": "Enable Test Time Augmentation for better results, such as removing artifacts BUT this will increase the processing time by 8x!"
-    },
-    "SYSTEM_INFO": {
-      "TITLE": "System Info"
-    },
-    "ABOUT": {
-      "TITLE": "ABOUT",
-      "DESCRIPTION": "An AI image upscaler that runs entirely on your computer. Your images never leave it. Free software under the GNU AGPL-3.0.",
-      "NOTICES": "Notices",
-      "CREDITS": "Credits",
-      "BASED_ON": "Based on",
-      "AND_CONTRIBUTORS": "and contributors",
-      "ENGINE": "Engine:",
-      "ENGINE_BASED_ON": "based on",
-      "MODELS": "Models:",
-      "MODEL_LICENSES": "Model licences"
-    }
-  },
-  "APP": {
-    "TITLE": "Upscale",
-    "BATCH_MODE": {
-      "TITLE": "Batch mode",
-      "DESCRIPTION": "Upscale every image in a folder at once"
-    },
-    "FILE_SELECTION": {
-      "TITLE": "Step 1",
-      "BATCH_MODE_TYPE": "Select Folder",
-      "SINGLE_MODE_TYPE": "Select Image"
-    },
-    "MODEL_SELECTION": {
-      "TITLE": "Step 2",
-      "DESCRIPTION": "Select AI Model",
-      "IMPORTED_CUSTOM_MODELS": "Imported Custom Models",
-      "BEFORE": "Before",
-      "AFTER": "After",
-      "ZOOM": "Zoom",
-      "MODELS": {
-        "upscayl-standard-4x": {
-          "NAME": "Upscayl Standard",
-          "DESCRIPTION": "Suitable for most images."
-        },
-        "upscayl-lite-4x": {
-          "NAME": "Upscayl Lite",
-          "DESCRIPTION": "Suitable for most images. High-speed upscaling with minimal quality loss."
-        },
-        "remacri-4x": {
-          "NAME": "Remacri (Non-Commercial)",
-          "DESCRIPTION": "For natural images. Added sharpness and detail. No commercial use."
-        },
-        "ultramix-balanced-4x": {
-          "NAME": "Ultramix (Non-Commercial)",
-          "DESCRIPTION": "For natural images with a balance of sharpness and detail."
-        },
-        "ultrasharp-4x": {
-          "NAME": "Ultrasharp (Non-Commercial)",
-          "DESCRIPTION": "For natural images with a focus on sharpness."
-        },
-        "digital-art-4x": {
-          "NAME": "Digital Art",
-          "DESCRIPTION": "For digital art and illustrations."
-        },
-        "high-fidelity-4x": {
-          "NAME": "High Fidelity",
-          "DESCRIPTION": "For all kinds of images with a focus on realistic details and smooth textures."
-        }
-      }
-    },
-    "DOUBLE_UPSCAYL": {
-      "TITLE": "Double upscale",
-      "DESCRIPTION": "Run the model twice on the image. This can take much longer and may cause performance issues for scales greater than 4X."
-    },
-    "OUTPUT_PATH_SELECTION": {
-      "TITLE": "Step 3",
-      "MAC_APP_STORE_ALERT": "Please select an output folder.",
-      "NOT_SELECTED": "Not Selected",
-      "DEFAULT_IMG_PATH": "Defaults to Image's path",
-      "DEFAULT_FOLDER_PATH": "Defaults to  Folder's path",
-      "BUTTON_TITLE": "Set Output Folder"
-    },
-    "SCALE_SELECTION": {
-      "TITLE": "Step 4",
-      "FROM_TITLE": "Upscale from ",
-      "TO_TITLE": " to ",
-      "NO_OUTPUT_FOLDER_ALERT": "Please select an output folder first",
-      "START_BUTTON_TITLE": "Upscale",
-      "IN_PROGRESS_BUTTON_TITLE": "Upscaling…"
-    },
-    "MORE_OPTIONS_DRAWER": {
-      "RESET_BUTTON_TITLE": "Reset Image",
-      "LENS_VIEW_TITLE": "Lens View",
-      "SLIDER_VIEW_TITLE": "Slider View",
-      "ZOOM_AMOUNT_TITLE": "Zoom Amount",
-      "TOTAL_UPSCAYLS": "Total upscales",
-      "TOTAL_BATCH_UPSCAYLS": "Total batch upscales",
-      "TOTAL_IMAGE_UPSCAYLS": "Total image upscales",
-      "TOTAL_DOUBLE_UPSCAYLS": "Total double upscales",
-      "AVERAGE_UPSCAYL_TIME": "Average upscale time",
-      "LAST_UPSCAYL_DURATION": "Last upscale duration",
-      "LAST_USED_AT": "Last Used At",
-      "TITLE": "More options"
-    },
-    "PROGRESS_BAR": {
-      "BATCH_UPSCAYL_IN_PROGRESS_TITLE": "Batch upscale in progress:",
-      "IN_PROGRESS_TITLE": "Sharpening…",
-      "STOP_BUTTON_TITLE": "STOP"
-    },
-    "RESET_BUTTON_TITLE": "Reset",
-    "RIGHT_PANE_INFO": {
-      "SELECT_FOLDER": "Select a Folder",
-      "SELECT_IMAGE": "Select an Image",
-      "SELECT_FOLDER_DESCRIPTION": "Make sure that the folder doesn't contain anything except PNG, JPG, JPEG & WEBP images.",
-      "SELECT_IMAGES_DESCRIPTION": "Select or drag and drop a PNG, JPG, JPEG or WEBP image.",
-      "PASTE_IMAGE_DESCRIPTION": "Hit Ctrl+V or ⌘+V to Paste image from Clipboard"
-    },
-    "PROGRESS": {
-      "PROCESSING_TITLE": "Processing the image...",
-      "SCALING_CONVERTING_TITLE": "Scaling and converting image...",
-      "WAIT_TITLE": "Hold on...",
-      "SUCCESS_TITLE": "Upscale complete",
-      "BATCH": {
-        "SELECTED_FOLDER_TITLE": "Selected folder:",
-        "DONE_TITLE": "All done!",
-        "OPEN_UPSCAYLED_FOLDER_TITLE": "Open output folder"
-      }
-    },
-    "SLIDER": {
-      "ORIGINAL_TITLE": "Original",
-      "UPSCAYLED_TITLE": "Upscaled"
-    },
-    "DIALOG_BOX": {
-      "CLOSE": "Close"
-    },
-    "BATCH_QUEUE": {
-      "TITLE": "Batch queue",
-      "SUMMARY_READY": "{total} images ready. Click Upscale to start.",
-      "SUMMARY_RUNNING": "Upscaling image {current} of {total}",
-      "SUMMARY_FINISHED": "Finished: {done} of {total} images upscaled",
-      "SUMMARY_STOPPED": "Stopped: {done} of {total} images upscaled",
-      "FAILED_COUNT": "{failed} failed",
-      "STATUS": {
-        "QUEUED": "Queued",
-        "RUNNING": "Upscaling",
-        "DONE": "Done",
-        "FAILED": "Failed",
-        "NOTPROCESSED": "Not processed"
-      }
-    },
-    "PRESETS": {
-      "TITLE": "Preset",
-      "EMPTY": "No presets yet",
-      "CUSTOM": "Current settings",
-      "SAVE_AS": "Save as preset",
-      "NAME_LABEL": "Preset name",
-      "NAME_PLACEHOLDER": "e.g. Photos for print",
-      "SAVE": "Save",
-      "CANCEL": "Cancel",
-      "DELETE": "Delete",
-      "DELETE_LABEL": "Delete preset {name}",
-      "SAVED": "Preset \"{name}\" saved",
-      "DELETED": "Preset \"{name}\" deleted",
-      "MISSING_MODEL_TITLE": "Model not found",
-      "MISSING_MODEL": "This preset uses {model}, which is not available. The other settings were applied."
-    },
-    "SIDEBAR": {
-      "HIDE": "Hide the sidebar",
-      "SHOW": "Show the sidebar"
-    }
-  },
-  "ERRORS": {
-    "GPU_ERROR": {
-      "TITLE": "GPU Error",
-      "DESCRIPTION": "Ran into an issue with the GPU. Please read the docs for troubleshooting! ({data})"
-    },
-    "COPY_ERROR": {
-      "TITLE": "Copy Error",
-      "DESCRIPTION": ""
-    },
-    "READ_WRITE_ERROR": {
-      "TITLE": "Read/Write Error",
-      "DESCRIPTION": "Make sure that the path is correct and you have proper read/write permissions \n({data})"
-    },
-    "TILE_SIZE_ERROR": {
-      "TITLE": "Error",
-      "DESCRIPTION": "The tile size is wrong. Please change the tile size in the settings or set to 0 ({data})"
-    },
-    "EXCEPTION_ERROR": {
-      "TITLE": "Exception Error",
-      "DESCRIPTION": "Sharpen Studio encountered an error. The upscaling engine may have failed to run the command. Check the logs for details, and open an issue on the Sharpen Studio GitHub repository if you need help."
-    },
-    "GENERIC_ERROR": {
-      "TITLE": "Error"
-    },
-    "NO_OUTPUT_FOLDER_ERROR": {
-      "TITLE": "Set Output Folder",
-      "DESCRIPTION": "Please select an output folder first"
-    },
-    "INVALID_IMAGE_ERROR": {
-      "TITLE": "Invalid Image",
-      "DESCRIPTION": "Please select/paste an image with a valid extension like PNG, JPG, JPEG, JFIF or WEBP.",
-      "ADDITIONAL_DESCRIPTION": "Please drag and drop an image",
-      "CLIPBOARD_DESCRIPTION": "No Image file found in Clipboard to paste!"
-    },
-    "NO_IMAGE_ERROR": {
-      "TITLE": "No image selected",
-      "DESCRIPTION": "Please select an image to upscale"
-    },
-    "METADATA_ERROR": {
-      "TITLE": "Metadata Copy Error",
-      "DESCRIPTION": "Could not copy metadata from the original image to the generated image. ({data})"
-    },
-    "OPEN_DOCS_TITLE": "Open Docs",
-    "OPEN_DOCS_BUTTON_TITLE": "Troubleshoot"
-  },
-  "WARNING": {
-    "GENERIC_WARNING": {
-      "TITLE": "Warning"
-    },
-    "METADATA_FORMAT": {
-      "TITLE": "Metadata Warning",
-      "DESCRIPTION": "On some systems, metadata may not be visible in formats other than JPG. Use specific tools to view metadata if needed."
-    }
-  },
-  "ONBOARDING_DIALOG": {
-    "NEXT_BUTTON_TITLE": "Next",
-    "BACK_BUTTON_TITLE": "Back",
-    "SKIP_BUTTON_TITLE": "Skip",
-    "GET_STARTED_BUTTON_TITLE": "Start upscaling",
-    "WELCOME": {
-      "TITLE": "Welcome to Sharpen Studio",
-      "DESCRIPTION": "Make small or blurry images larger and sharper with AI. Four quick notes before you start."
-    },
-    "OFFLINE": {
-      "TITLE": "Everything stays on your computer",
-      "DESCRIPTION": "Sharpen Studio works offline. It never needs the internet to upscale.",
-      "NO_ACCOUNT": "No account and no sign-in.",
-      "NO_UPLOAD": "Your images are never uploaded. Nothing about them is collected.",
-      "GPU": "The upscaling runs on your graphics card. A card with Vulkan support and an up-to-date driver works best.",
-      "UPDATES": "The only time the app goes online is to check for a new version."
-    },
-    "FILES": {
-      "TITLE": "Where your images are saved",
-      "DESCRIPTION": "Your originals are never changed. Each result is a new file.",
-      "EXAMPLE": "Example",
-      "FOLDER": "Pictures\\Holiday\\",
-      "NEW": "new",
-      "SAME_FOLDER": "By default, a result is saved next to the original, with the scale and model in its name.",
-      "BATCH": "In batch mode, the results go to a new folder inside the output folder.",
-      "CHANGE": "To save somewhere else, use Set Output Folder in step 3 of the Upscale tab."
-    },
-    "MODELS": {
-      "TITLE": "Choosing a model",
-      "DESCRIPTION": "Each model suits a different kind of image. When unsure, start with Upscayl Standard.",
-      "STANDARD": "Most images. A good first choice.",
-      "LITE": "Faster, with slightly less detail.",
-      "HIGH_FIDELITY": "Photos, with realistic detail and smooth textures.",
-      "DIGITAL_ART": "Drawings, illustrations and anime.",
-      "NON_COMMERCIAL": "Models marked Non-Commercial may not be used for paid work.",
-      "COMPARE": "You can compare every model with before-and-after samples when you pick one in step 2."
-    }
-  },
-  "GPU_CHECK": {
-    "CAPTION": "Graphics check",
-    "NO_VULKAN_TITLE": "Your graphics driver needs an update",
-    "NO_VULKAN": "Sharpen Studio upscales on your graphics card through Vulkan, and Vulkan is not installed on this computer. It comes with the graphics driver: install the latest one from your card's maker, then check again.",
-    "FAILED_TITLE": "Your graphics card could not run a test upscale",
-    "FAILED": "Sharpen Studio tried a tiny upscale on your graphics card and it did not work. Updating the graphics driver fixes this in most cases. If it keeps failing, copy the diagnostics and report the problem.",
-    "DRIVERS": "Latest drivers:",
-    "CHECK_AGAIN": "Check again",
-    "CHECKING": "Checking…",
-    "DISMISS": "Dismiss"
-  },
-  "UPDATES": {
-    "CAPTION": "Update",
-    "AVAILABLE_TITLE": "Sharpen Studio {version} is available",
-    "AVAILABLE": "The app closes for a moment while the update installs, then opens again. Your settings are kept.",
-    "RESTART": "Restart and update",
-    "LATER": "Later",
-    "TRY_AGAIN": "Try again",
-    "INSTALLING": "Downloading and checking the update…",
-    "CHECK_NOW": "Check for updates",
-    "CHECKING": "Checking…",
-    "UP_TO_DATE": "You have the latest version.",
-    "ERRORS": {
-      "OFFLINE": "Could not reach the update server. Check your internet connection and try again.",
-      "FAILED": "The update check did not work. Try again later."
-    }
-  },
-  "TOASTS": {
-    "TITLE": "Notifications",
-    "SHOW_LESS": "Show less",
-    "CLEAR": "Clear"
-  }
+	"TITLE": "Sharpen Studio",
+	"HEADER": {
+		"GITHUB_BUTTON_TITLE": "Star us on GitHub 😁",
+		"DESCRIPTION": "AI image upscaler"
+	},
+	"FOOTER": {
+		"COPYRIGHT": "Copyright ©",
+		"SOURCE_CODE": "Source code",
+		"BASED_ON": "Based on"
+	},
+	"SETTINGS": {
+		"TITLE": "Settings",
+		"CHANGE_LANGUAGE": {
+			"TITLE": "Change language"
+		},
+		"IMAGE_COMPRESSION": {
+			"TITLE": "Image compression",
+			"DESCRIPTION": "PNG compression is lossless, so it might not reduce the file size significantly and higher compression values might affect the performance. JPG and WebP compression is lossy."
+		},
+		"CUSTOM_MODELS": {
+			"TITLE": "Add custom models",
+			"BUTTON_FOLDER": "Select Folder",
+			"DESCRIPTION": "You can add your own models easily. For more details:",
+			"LINK_TITLE": "Custom Models Repository",
+			"LICENSE_WARNING_TITLE": "Check the model licences",
+			"LICENSE_WARNING": "Custom models come with their own licences. Many allow personal use only. Check each model's licence before using its results commercially."
+		},
+		"CUSTOM_INPUT_RESOLUTION": {
+			"TITLE": "Custom output width",
+			"RESTART": "Takes effect after a restart.",
+			"DESCRIPTION": "Use a custom width for the output images. The height will be adjusted automatically. Enabling this will override the scale setting."
+		},
+		"GPU_ID_INPUT": {
+			"TITLE": "GPU ID",
+			"DESCRIPTION": "Which graphics card to use, by its number in the list below. Leave it empty to use the first one.",
+			"ADDITIONAL_DESCRIPTION": "Enable performance mode on Windows for better results.",
+			"PLACEHOLDER": "Default (0)",
+			"DEVICES": "Graphics cards found"
+		},
+		"IMAGE_FORMAT": {
+			"TITLE": "Save image as",
+			"PNG": "PNG",
+			"JPG": "JPG",
+			"WEBP": "WEBP"
+		},
+		"COPY_METADATA": {
+			"TITLE": "Copy image metadata",
+			"DESCRIPTION": "Keep original image metadata (EXIF) in the upscaled image.",
+			"SUGGEST_JPG_TITLE": "Recommended format change",
+			"SUGGEST_JPG_DESCRIPTION": "For better metadata compatibility across different systems, we recommend using JPG format. Would you like to change?",
+			"CHANGE_TO_JPG": "Change to JPG",
+			"KEEP_CURRENT_FORMAT": "Keep {format}"
+		},
+		"IMAGE_SCALE": {
+			"TITLE": "Image scale",
+			"DESCRIPTION": "Above 4× (except 16× with double upscale) the image is only resized, not upscaled with AI.",
+			"WARNING": "Anything above 5X may cause performance issues on some devices!",
+			"ADDITIONAL_WARNING": "This may cause performance issues on some devices!"
+		},
+		"LOG_AREA": {
+			"ON_COPY": "Copied",
+			"BUTTON_TITLE": "Copy log",
+			"NO_LOGS": "Nothing logged yet",
+			"TITLE": "Log"
+		},
+		"OVERWRITE_TOGGLE": {
+			"TITLE": "Overwrite previous upscale",
+			"DESCRIPTION": "If enabled, Sharpen Studio will process the image again instead of loading it directly."
+		},
+		"RESET_SETTINGS": {
+			"BUTTON_TITLE": "Reset settings",
+			"ALERT": "Settings reset. Restart Sharpen Studio to finish.",
+			"DESCRIPTION": "Restore every setting to its default. Your images are not touched."
+		},
+		"SAVE_OUTPUT_FOLDER": {
+			"TITLE": "Remember output folder",
+			"DESCRIPTION": "If enabled, the output folder will be remembered between sessions."
+		},
+		"AUTO_UPDATE": {
+			"TITLE": "Check for updates automatically",
+			"DESCRIPTION": "Check for a new version when the app starts. Nothing installs until you choose to."
+		},
+		"LANGUAGE": {
+			"TITLE": "Language",
+			"DESCRIPTION": "The language of the whole app."
+		},
+		"CUSTOM_TILE_SIZE": {
+			"TITLE": "Tile size",
+			"DESCRIPTION": "The image is upscaled in square tiles of this size. 256 works on most graphics cards. Use a smaller number if you run out of GPU memory, or 0 to let the engine choose (it sometimes damages part of large images)."
+		},
+		"TURN_OFF_NOTIFICATIONS": {
+			"TITLE": "Turn off notifications",
+			"DESCRIPTION": "If enabled, Sharpen Studio will not send any system notifications on success or failure."
+		},
+		"SUPPORT": {
+			"TITLE": "Having problems?",
+			"DOCS_BUTTON_TITLE": "Report a problem",
+			"DIAGNOSTICS_BUTTON_TITLE": "Copy diagnostics",
+			"DIAGNOSTICS_COPIED": "Copied",
+			"DIAGNOSTICS_NOTE": "Copies the app version, your system, settings and recent log to the clipboard for a bug report. Nothing is sent anywhere. The log can include file names, so read it before you share it."
+		},
+		"TTA_MODE": {
+			"TITLE": "TTA mode",
+			"DESCRIPTION": "Runs the model on flipped and rotated copies of the image and averages them. Slightly cleaner results, but about 8 times slower."
+		},
+		"SYSTEM_INFO": {
+			"TITLE": "System info",
+			"ARCH": "Architecture",
+			"CPUCOUNT": "CPU cores",
+			"GPU": "Graphics card",
+			"PLATFORM": "Platform",
+			"RELEASE": "System",
+			"SHELL": "App shell"
+		},
+		"ABOUT": {
+			"TITLE": "About",
+			"DESCRIPTION": "An AI image upscaler that runs entirely on your computer. Your images never leave it. Free software under the GNU AGPL-3.0.",
+			"NOTICES": "Notices",
+			"CREDITS": "Credits",
+			"BASED_ON": "Based on",
+			"AND_CONTRIBUTORS": "and contributors",
+			"ENGINE": "Engine:",
+			"ENGINE_BASED_ON": "based on",
+			"MODELS": "Models:",
+			"MODEL_LICENSES": "Model licences"
+		},
+		"PAGE": {
+			"DESCRIPTION": "Preferences for every upscale. Changes are saved as you make them."
+		},
+		"SECTIONS": {
+			"GENERAL": {
+				"TITLE": "General",
+				"DESCRIPTION": "Language and notifications."
+			},
+			"OUTPUT": {
+				"TITLE": "Output",
+				"DESCRIPTION": "Format, size and where upscaled images are saved."
+			},
+			"PERFORMANCE": {
+				"TITLE": "Performance",
+				"DESCRIPTION": "Graphics card, tile size and quality modes."
+			},
+			"MODELS": {
+				"TITLE": "Models",
+				"DESCRIPTION": "Add your own AI models."
+			},
+			"UPDATES": {
+				"TITLE": "Updates",
+				"DESCRIPTION": "How Sharpen Studio stays up to date."
+			},
+			"HELP": {
+				"TITLE": "Help & diagnostics",
+				"DESCRIPTION": "Report a problem, logs and system details."
+			},
+			"ABOUT": {
+				"TITLE": "About",
+				"DESCRIPTION": "Version, licence and credits."
+			},
+			"NAV": "Settings sections"
+		}
+	},
+	"APP": {
+		"TITLE": "Upscale",
+		"BATCH_MODE": {
+			"TITLE": "Batch mode",
+			"DESCRIPTION": "Upscale every image in a folder at once"
+		},
+		"FILE_SELECTION": {
+			"TITLE": "Step 1 · Image",
+			"BATCH_MODE_TYPE": "Select folder",
+			"SINGLE_MODE_TYPE": "Select image"
+		},
+		"MODEL_SELECTION": {
+			"TITLE": "Step 2 · AI model",
+			"DESCRIPTION": "Choose an AI model",
+			"IMPORTED_CUSTOM_MODELS": "Imported custom models",
+			"BEFORE": "Before",
+			"AFTER": "After",
+			"SUBTITLE": "Pick a model to see it on a sample image, then drag the divider to compare.",
+			"USE": "Use this model",
+			"IN_USE": "In use",
+			"NON_COMMERCIAL": "Non-commercial",
+			"NON_COMMERCIAL_HINT": "This model's licence does not allow paid work.",
+			"NO_PREVIEW": "Custom models have no sample preview.",
+			"DIVIDER": "Before and after divider",
+			"LIST": "AI models",
+			"MODELS": {
+				"upscayl-standard-4x": {
+					"NAME": "Upscayl Standard",
+					"DESCRIPTION": "Suitable for most images.",
+					"TAG": "All-round"
+				},
+				"upscayl-lite-4x": {
+					"NAME": "Upscayl Lite",
+					"DESCRIPTION": "Suitable for most images. High-speed upscaling with minimal quality loss.",
+					"TAG": "Fastest"
+				},
+				"remacri-4x": {
+					"NAME": "Remacri",
+					"DESCRIPTION": "For natural images. Added sharpness and detail.",
+					"TAG": "Photos"
+				},
+				"ultramix-balanced-4x": {
+					"NAME": "Ultramix",
+					"DESCRIPTION": "For natural images with a balance of sharpness and detail.",
+					"TAG": "Photos"
+				},
+				"ultrasharp-4x": {
+					"NAME": "Ultrasharp",
+					"DESCRIPTION": "For natural images with a focus on sharpness.",
+					"TAG": "Photos"
+				},
+				"digital-art-4x": {
+					"NAME": "Digital Art",
+					"DESCRIPTION": "For digital art and illustrations.",
+					"TAG": "Illustration"
+				},
+				"high-fidelity-4x": {
+					"NAME": "High Fidelity",
+					"DESCRIPTION": "For all kinds of images with a focus on realistic details and smooth textures.",
+					"TAG": "Realistic"
+				}
+			}
+		},
+		"DOUBLE_UPSCAYL": {
+			"TITLE": "Double upscale",
+			"DESCRIPTION": "Run the model twice on the image. This can take much longer and may cause performance issues for scales greater than 4X."
+		},
+		"OUTPUT_PATH_SELECTION": {
+			"TITLE": "Step 3 · Output folder",
+			"MAC_APP_STORE_ALERT": "Please select an output folder.",
+			"NOT_SELECTED": "Not selected",
+			"DEFAULT_IMG_PATH": "Saved next to the image unless you pick a folder.",
+			"DEFAULT_FOLDER_PATH": "Saved in the folder unless you pick another one.",
+			"BUTTON_TITLE": "Set output folder"
+		},
+		"SCALE_SELECTION": {
+			"TITLE": "Step 4 · Upscale",
+			"FROM_TITLE": "Upscale from ",
+			"TO_TITLE": " to ",
+			"NO_OUTPUT_FOLDER_ALERT": "Please select an output folder first",
+			"START_BUTTON_TITLE": "Upscale",
+			"IN_PROGRESS_BUTTON_TITLE": "Upscaling…"
+		},
+		"MORE_OPTIONS_DRAWER": {
+			"RESET_BUTTON_TITLE": "Reset image",
+			"LENS_VIEW_TITLE": "Lens",
+			"SLIDER_VIEW_TITLE": "Slider",
+			"TOTAL_UPSCAYLS": "Upscales",
+			"TOTAL_BATCH_UPSCAYLS": "Batches",
+			"TOTAL_IMAGE_UPSCAYLS": "Single images",
+			"TOTAL_DOUBLE_UPSCAYLS": "Double",
+			"AVERAGE_UPSCAYL_TIME": "Average time",
+			"LAST_UPSCAYL_DURATION": "Last duration",
+			"LAST_USED_AT": "Last used",
+			"TITLE": "More options",
+			"VIEW_TITLE": "View",
+			"STATS_TITLE": "Stats"
+		},
+		"PROGRESS_BAR": {
+			"BATCH_UPSCAYL_IN_PROGRESS_TITLE": "Batch upscale in progress:",
+			"IN_PROGRESS_TITLE": "Sharpening…",
+			"STOP_BUTTON_TITLE": "Stop",
+			"CAPTION": "Upscaling",
+			"BATCH_CAPTION": "Batch upscale",
+			"PASS": "Double upscale · pass {pass} of 2",
+			"BATCH_POSITION": "Image {index} of {total}",
+			"BATCH_DONE": "{done} images done",
+			"ELAPSED": "Elapsed time",
+			"LOADING_MODEL": "Loading the AI model…"
+		},
+		"RESET_BUTTON_TITLE": "Reset",
+		"RIGHT_PANE_INFO": {
+			"SELECT_FOLDER": "Select a folder",
+			"SELECT_IMAGE": "Select an image",
+			"SELECT_FOLDER_DESCRIPTION": "Make sure that the folder doesn't contain anything except PNG, JPG, JPEG & WEBP images.",
+			"SELECT_IMAGES_DESCRIPTION": "Select or drag and drop a PNG, JPG, JPEG or WEBP image.",
+			"PASTE_IMAGE_DESCRIPTION": "Press Ctrl+V to paste an image from the clipboard."
+		},
+		"PROGRESS": {
+			"PROCESSING_TITLE": "Saving the image…",
+			"SCALING_CONVERTING_TITLE": "Resizing and converting…",
+			"WAIT_TITLE": "Starting…",
+			"SUCCESS_TITLE": "Upscale complete",
+			"BATCH": {
+				"SELECTED_FOLDER_TITLE": "Selected folder:",
+				"DONE_TITLE": "All done!",
+				"OPEN_UPSCAYLED_FOLDER_TITLE": "Open output folder"
+			}
+		},
+		"SLIDER": {
+			"ORIGINAL_TITLE": "Original",
+			"UPSCAYLED_TITLE": "Upscaled"
+		},
+		"DIALOG_BOX": {
+			"CLOSE": "Close"
+		},
+		"BATCH_QUEUE": {
+			"TITLE": "Batch queue",
+			"SUMMARY_READY": "{total} images ready. Click Upscale to start.",
+			"SUMMARY_RUNNING": "Upscaling image {current} of {total}",
+			"SUMMARY_FINISHED": "Finished: {done} of {total} images upscaled",
+			"SUMMARY_STOPPED": "Stopped: {done} of {total} images upscaled",
+			"FAILED_COUNT": "{failed} failed",
+			"STATUS": {
+				"QUEUED": "Queued",
+				"RUNNING": "Upscaling",
+				"DONE": "Done",
+				"FAILED": "Failed",
+				"NOTPROCESSED": "Not processed"
+			}
+		},
+		"PRESETS": {
+			"TITLE": "Preset",
+			"EMPTY": "No presets yet",
+			"CUSTOM": "Current settings",
+			"SAVE_AS": "Save as preset",
+			"NAME_LABEL": "Preset name",
+			"NAME_PLACEHOLDER": "e.g. Photos for print",
+			"SAVE": "Save",
+			"CANCEL": "Cancel",
+			"DELETE": "Delete",
+			"DELETE_LABEL": "Delete preset {name}",
+			"SAVED": "Preset \"{name}\" saved",
+			"DELETED": "Preset \"{name}\" deleted",
+			"MISSING_MODEL_TITLE": "Model not found",
+			"MISSING_MODEL": "This preset uses {model}, which is not available. The other settings were applied."
+		},
+		"SIDEBAR": {
+			"HIDE": "Hide the sidebar",
+			"SHOW": "Show the sidebar"
+		},
+		"VIEWER": {
+			"LABEL": "Result. Scroll to zoom, drag to pan, double-click to switch between fit and actual pixels.",
+			"TOOLBAR": "Zoom",
+			"ZOOM_IN": "Zoom in",
+			"ZOOM_OUT": "Zoom out",
+			"FIT": "Fit to window",
+			"ACTUAL_PIXELS": "Actual pixels",
+			"DIVIDER": "Divider between original and upscaled",
+			"LOADING": "Loading the result…",
+			"ERROR": "This image could not be shown here. The file was saved; open its folder to view it."
+		}
+	},
+	"ERRORS": {
+		"GPU_ERROR": {
+			"TITLE": "GPU error",
+			"DESCRIPTION": "Ran into an issue with the GPU. Please read the docs for troubleshooting! ({data})"
+		},
+		"COPY_ERROR": {
+			"TITLE": "Copy error",
+			"DESCRIPTION": ""
+		},
+		"READ_WRITE_ERROR": {
+			"TITLE": "Read/write error",
+			"DESCRIPTION": "Make sure that the path is correct and you have proper read/write permissions \n({data})"
+		},
+		"TILE_SIZE_ERROR": {
+			"TITLE": "Error",
+			"DESCRIPTION": "The tile size is wrong. Please change the tile size in the settings or set to 0 ({data})"
+		},
+		"EXCEPTION_ERROR": {
+			"TITLE": "Unexpected error",
+			"DESCRIPTION": "Sharpen Studio encountered an error. The upscaling engine may have failed to run the command. Check the logs for details, and open an issue on the Sharpen Studio GitHub repository if you need help."
+		},
+		"GENERIC_ERROR": {
+			"TITLE": "Error"
+		},
+		"NO_OUTPUT_FOLDER_ERROR": {
+			"TITLE": "Set an output folder",
+			"DESCRIPTION": "Please select an output folder first"
+		},
+		"INVALID_IMAGE_ERROR": {
+			"TITLE": "Invalid image",
+			"DESCRIPTION": "Please select/paste an image with a valid extension like PNG, JPG, JPEG, JFIF or WEBP.",
+			"ADDITIONAL_DESCRIPTION": "Please drag and drop an image",
+			"CLIPBOARD_DESCRIPTION": "There is no image in the clipboard to paste."
+		},
+		"NO_IMAGE_ERROR": {
+			"TITLE": "No image selected",
+			"DESCRIPTION": "Please select an image to upscale"
+		},
+		"METADATA_ERROR": {
+			"TITLE": "Metadata copy error",
+			"DESCRIPTION": "Could not copy metadata from the original image to the generated image. ({data})"
+		},
+		"OPEN_DOCS_TITLE": "Open docs",
+		"OPEN_DOCS_BUTTON_TITLE": "Troubleshoot"
+	},
+	"WARNING": {
+		"GENERIC_WARNING": {
+			"TITLE": "Warning"
+		},
+		"METADATA_FORMAT": {
+			"TITLE": "Metadata warning",
+			"DESCRIPTION": "On some systems, metadata may not be visible in formats other than JPG. Use specific tools to view metadata if needed."
+		}
+	},
+	"ONBOARDING_DIALOG": {
+		"NEXT_BUTTON_TITLE": "Next",
+		"BACK_BUTTON_TITLE": "Back",
+		"SKIP_BUTTON_TITLE": "Skip",
+		"GET_STARTED_BUTTON_TITLE": "Start upscaling",
+		"WELCOME": {
+			"TITLE": "Welcome to Sharpen Studio",
+			"DESCRIPTION": "Make small or blurry images larger and sharper with AI. Four quick notes before you start."
+		},
+		"OFFLINE": {
+			"TITLE": "Everything stays on your computer",
+			"DESCRIPTION": "Sharpen Studio works offline. It never needs the internet to upscale.",
+			"NO_ACCOUNT": "No account and no sign-in.",
+			"NO_UPLOAD": "Your images are never uploaded. Nothing about them is collected.",
+			"GPU": "The upscaling runs on your graphics card. A card with Vulkan support and an up-to-date driver works best.",
+			"UPDATES": "The only time the app goes online is to check for a new version."
+		},
+		"FILES": {
+			"TITLE": "Where your images are saved",
+			"DESCRIPTION": "Your originals are never changed. Each result is a new file.",
+			"EXAMPLE": "Example",
+			"FOLDER": "Pictures\\Holiday\\",
+			"NEW": "new",
+			"SAME_FOLDER": "By default, a result is saved next to the original, with the scale and model in its name.",
+			"BATCH": "In batch mode, the results go to a new folder inside the output folder.",
+			"CHANGE": "To save somewhere else, use Set output folder in step 3 of the Upscale tab."
+		},
+		"MODELS": {
+			"TITLE": "Choosing a model",
+			"DESCRIPTION": "Each model suits a different kind of image. When unsure, start with Upscayl Standard.",
+			"STANDARD": "Most images. A good first choice.",
+			"LITE": "Faster, with slightly less detail.",
+			"HIGH_FIDELITY": "Photos, with realistic detail and smooth textures.",
+			"DIGITAL_ART": "Drawings, illustrations and anime.",
+			"NON_COMMERCIAL": "Models marked Non-Commercial may not be used for paid work.",
+			"COMPARE": "You can compare every model with before-and-after samples when you pick one in step 2."
+		}
+	},
+	"GPU_CHECK": {
+		"CAPTION": "Graphics check",
+		"NO_VULKAN_TITLE": "Your graphics driver needs an update",
+		"NO_VULKAN": "Sharpen Studio upscales on your graphics card through Vulkan, and Vulkan is not installed on this computer. It comes with the graphics driver: install the latest one from your card's maker, then check again.",
+		"FAILED_TITLE": "Your graphics card could not run a test upscale",
+		"FAILED": "Sharpen Studio tried a tiny upscale on your graphics card and it did not work. Updating the graphics driver fixes this in most cases. If it keeps failing, copy the diagnostics and report the problem.",
+		"DRIVERS": "Latest drivers:",
+		"CHECK_AGAIN": "Check again",
+		"CHECKING": "Checking…",
+		"DISMISS": "Dismiss"
+	},
+	"UPDATES": {
+		"CAPTION": "Update",
+		"AVAILABLE_TITLE": "Sharpen Studio {version} is available",
+		"AVAILABLE": "The app closes for a moment while the update installs, then opens again. Your settings are kept.",
+		"RESTART": "Restart and update",
+		"LATER": "Later",
+		"TRY_AGAIN": "Try again",
+		"INSTALLING": "Downloading and checking the update…",
+		"CHECK_NOW": "Check for updates",
+		"CHECKING": "Checking…",
+		"UP_TO_DATE": "You have the latest version.",
+		"ERRORS": {
+			"OFFLINE": "Could not reach the update server. Check your internet connection and try again.",
+			"FAILED": "The update check did not work. Try again later."
+		}
+	},
+	"TOASTS": {
+		"TITLE": "Notifications",
+		"SHOW_LESS": "Show less",
+		"CLEAR": "Clear"
+	}
 }

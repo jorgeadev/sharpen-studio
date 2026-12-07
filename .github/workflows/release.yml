@@ -6,85 +6,96 @@ name: Release
 # - Manual run: builds only and keeps the installer as a workflow artifact.
 #
 # - Pull request that changes the packaging: builds only, as a dry run.
+#   Dependabot PRs get no repository secrets, so there the build skips the
+#   signed update files (tauri.unsigned.conf.json) instead of failing.
 on:
-  push:
-    tags:
-      - "v*"
-  pull_request:
-    branches: [develop, main]
-    paths:
-      - .github/workflows/release.yml
-      - src-tauri/tauri.conf.json
-      - src-tauri/Cargo.toml
-  workflow_dispatch:
+    push:
+        tags:
+            - "v*"
+    pull_request:
+        branches: [develop, main]
+        paths:
+            - .github/workflows/release.yml
+            - src-tauri/tauri.conf.json
+            - src-tauri/Cargo.toml
+    workflow_dispatch:
 
 permissions:
-  contents: read
+    contents: read
 
 concurrency:
-  group: release-${{ github.ref }}
-  cancel-in-progress: false
+    group: release-${{ github.ref }}
+    cancel-in-progress: false
 
 jobs:
-  windows:
-    name: Windows installer
-    runs-on: windows-latest
-    permissions:
-      contents: write # create the draft release
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+    windows:
+        name: Windows installer
+        runs-on: windows-latest
+        permissions:
+            contents: write # create the draft release
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # package.json is the app version (tauri.conf.json reads it); Cargo.toml
-      # sets the .exe's file version, so both must say the same.
-      - name: Versions match
-        shell: bash
-        run: |
-          version=$(node -p "require('./package.json').version")
-          cargo=$(grep -m 1 '^version' src-tauri/Cargo.toml | cut -d '"' -f 2)
-          if [ "${cargo}" != "${version}" ]; then
-            echo "::error::src-tauri/Cargo.toml version ${cargo} does not match package.json version ${version}"
-            exit 1
-          fi
-          if [[ "${GITHUB_REF}" == refs/tags/* ]] && [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
-            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${version}"
-            exit 1
-          fi
+            # package.json is the app version (tauri.conf.json reads it); Cargo.toml
+            # sets the .exe's file version, so both must say the same.
+            - name: Versions match
+              shell: bash
+              run: |
+                  version=$(node -p "require('./package.json').version")
+                  cargo=$(grep -m 1 '^version' src-tauri/Cargo.toml | cut -d '"' -f 2)
+                  if [ "${cargo}" != "${version}" ]; then
+                    echo "::error::src-tauri/Cargo.toml version ${cargo} does not match package.json version ${version}"
+                    exit 1
+                  fi
+                  if [[ "${GITHUB_REF}" == refs/tags/* ]] && [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+                    echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${version}"
+                    exit 1
+                  fi
 
-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+            - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: 22
-          cache: pnpm
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 22
+                  cache: pnpm
 
-      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+            - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
 
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        with:
-          workspaces: src-tauri
+            - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+              with:
+                  workspaces: src-tauri
 
-      - run: pnpm install --frozen-lockfile
+            - run: pnpm install --frozen-lockfile
 
-      # The Rust build embeds the UI and needs the engine sidecar in place.
-      - run: pnpm run tauri:prepare
-      - run: pnpm run ui:build
-      - run: cargo test --locked
-        working-directory: src-tauri
+            # The Rust build embeds the UI and needs the engine sidecar in place.
+            - run: pnpm run tauri:prepare
+            - run: pnpm run ui:build
+            - run: cargo test --locked
+              working-directory: src-tauri
 
-      - name: Build installer
-        uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # action-v1.0.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Signs the update (installer .sig + latest.json) for the in-app
-          # updater. Code signing of the .exe is not set up yet.
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-        with:
-          tauriScript: pnpm tauri
-          tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
-          releaseName: Sharpen Studio ${{ github.ref_name }}
-          releaseBody: "Windows 10/11 installer. See CHANGELOG and MODEL_LICENSES.md."
-          releaseDraft: true
-          prerelease: false
-          uploadWorkflowArtifacts: true
-          uploadUpdaterJson: true
+            - name: Build installer
+              uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # action-v1.0.0
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  # Signs the update (installer .sig + latest.json) for the in-app
+                  # updater. Code signing of the .exe is not set up yet.
+                  TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+                  TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+              with:
+                  tauriScript: pnpm tauri
+                  # Without the key (only possible on a pull request), build without update files.
+                  args: ${{ github.event_name == 'pull_request' && secrets.TAURI_SIGNING_PRIVATE_KEY == '' && '--config src-tauri/tauri.unsigned.conf.json' || '' }}
+                  tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
+                  releaseName: Sharpen Studio ${{ github.ref_name }}
+                  releaseBody: |
+                      Free AI image upscaler for Windows 10 and 11 (64-bit), running offline on your graphics card.
+
+                      **Download:** `Sharpen.Studio_*_x64-setup.exe` below. The installer isn't code-signed yet, so Windows SmartScreen may say "Windows protected your PC": choose **More info**, then **Run anyway**.
+
+                      **What's new:** see [CHANGELOG.md](https://github.com/jorgeadev/sharpen-studio/blob/main/CHANGELOG.md). Model licences: [MODEL_LICENSES.md](https://github.com/jorgeadev/sharpen-studio/blob/main/MODEL_LICENSES.md).
+
+                      Based on [Upscayl](https://github.com/upscayl/upscayl). Licensed under AGPL-3.0.
+                  releaseDraft: true
+                  prerelease: false
+                  uploadWorkflowArtifacts: true
+                  uploadUpdaterJson: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}

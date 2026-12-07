@@ -3,8 +3,8 @@
 //! names, model lookup, progress parsing and error messages. Kept pure so it
 //! can be unit-tested.
 //!
-//! Arguments and names match the Electron build (electron/utils/
-//! get-arguments.ts and electron/commands/*), so results stay identical.
+//! Arguments and output names match Upscayl's, so results stay identical
+//! and outputs made by earlier versions are recognised.
 
 use serde::Deserialize;
 use std::path::{Path, PathBuf};
@@ -57,7 +57,7 @@ pub struct BatchRequest {
 }
 
 /// Which run the arguments are for. Double upscale's first pass skips the
-/// width, compression and TTA settings, as in the Electron build.
+/// width, compression and TTA settings, as Upscayl does.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Pass {
     Single,
@@ -269,7 +269,7 @@ impl ImageRequest {
     }
 
     /// `<output>\<name>_upscayl_<4x|1920px>_<model>.<ext>`, the name the
-    /// Electron build writes, so existing outputs are recognised.
+    /// earlier versions wrote, so existing outputs are recognised.
     pub fn output_file(&self) -> PathBuf {
         let stem = Path::new(&self.image_path)
             .file_stem()
@@ -293,7 +293,7 @@ impl BatchRequest {
         Ok(())
     }
 
-    /// `<output>\upscayl_<ext>_<model>_<4x|1920px>`, as in the Electron build.
+    /// `<output>\upscayl_<ext>_<model>_<4x|1920px>`, as Upscayl names it.
     pub fn output_folder(&self) -> PathBuf {
         let s = &self.settings;
         Path::new(&engine_path(&self.output_path))
@@ -412,7 +412,7 @@ mod tests {
     }
 
     #[test]
-    fn names_outputs_like_electron() {
+    fn names_outputs_like_upscayl() {
         let dir = fixture("name");
         let mut r = request(&dir);
         assert_eq!(r.output_file(), dir.join("photo_upscayl_4x_upscayl-standard-4x.png"));
@@ -433,7 +433,7 @@ mod tests {
     }
 
     #[test]
-    fn builds_arguments_like_electron() {
+    fn builds_arguments_like_upscayl() {
         let dir = fixture("args");
         let (i, o, m) = (dir.join("a.png"), dir.join("b.png"), dir.join("models"));
         let mut s = settings();

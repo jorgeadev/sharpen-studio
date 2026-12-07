@@ -1,7 +1,6 @@
+# The desktop app is the root package; the website is a second package.
+packages:
+    - website
+
 allowBuilds:
-  '@firebase/util': false
-  core-js: false
-  electron: true
-  electron-winstaller: false
-  esbuild: true
-  protobufjs: false
+    esbuild: true

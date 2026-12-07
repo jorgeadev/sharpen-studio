@@ -1,3 +1,0 @@
-# Standalone from the Electron app: own lockfile, own build approvals.
-allowBuilds:
-  esbuild: true

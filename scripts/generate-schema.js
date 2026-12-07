@@ -1,36 +1,37 @@
 function generateSchema(json) {
-  if (json === null) {
-    return { type: "null" };
-  }
+	if (json === null) {
+		return { type: "null" };
+	}
 
-  const type = Array.isArray(json) ? "array" : typeof json;
-  const schema = { type };
+	const type = Array.isArray(json) ? "array" : typeof json;
+	const schema = { type };
 
-  switch (type) {
-    case "object":
-      const properties = {};
-      const required = [];
+	switch (type) {
+		case "object": {
+			const properties = {};
+			const required = [];
 
-      for (const [key, value] of Object.entries(json)) {
-        properties[key] = generateSchema(value);
-        required.push(key);
-      }
+			for (const [key, value] of Object.entries(json)) {
+				properties[key] = generateSchema(value);
+				required.push(key);
+			}
 
-      schema.properties = properties;
-      if (required.length > 0) {
-        schema.required = required;
-      }
-      break;
+			schema.properties = properties;
+			if (required.length > 0) {
+				schema.required = required;
+			}
+			break;
+		}
 
-    case "array":
-      if (json.length > 0) {
-        // Assume all items in array are of the same type as the first item
-        schema.items = generateSchema(json[0]);
-      }
-      break;
-  }
+		case "array":
+			if (json.length > 0) {
+				// Assume all items in array are of the same type as the first item
+				schema.items = generateSchema(json[0]);
+			}
+			break;
+	}
 
-  return schema;
+	return schema;
 }
 
 module.exports = { generateSchema };

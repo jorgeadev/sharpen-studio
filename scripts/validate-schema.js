@@ -1,6 +1,6 @@
 const Ajv = require("ajv");
-const path = require("path");
-const fs = require("fs");
+const path = require("node:path");
+const fs = require("node:fs");
 const { generateSchema } = require("./generate-schema");
 
 const ajv = new Ajv();
@@ -17,20 +17,18 @@ const validate = ajv.compile(enSchema);
 
 // Validate other language files
 const localesDir = path.join(__dirname, "..", "renderer", "locales");
-const languageFiles = fs
-  .readdirSync(localesDir)
-  .filter((file) => file !== "en.json");
+const languageFiles = fs.readdirSync(localesDir).filter((file) => file !== "en.json");
 
 languageFiles.forEach((file) => {
-  const filePath = path.join(localesDir, file);
-  const jsonData = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+	const filePath = path.join(localesDir, file);
+	const jsonData = JSON.parse(fs.readFileSync(filePath, "utf-8"));
 
-  const valid = validate(jsonData);
+	const valid = validate(jsonData);
 
-  if (!valid) {
-    console.error(`Errors in ${file}:`);
-    console.error(validate.errors);
-  } else {
-    console.log(`${file} is valid.`);
-  }
+	if (!valid) {
+		console.error(`Errors in ${file}:`);
+		console.error(validate.errors);
+	} else {
+		console.log(`${file} is valid.`);
+	}
 });

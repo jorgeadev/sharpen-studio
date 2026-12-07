@@ -1,33 +1,26 @@
-import { translationAtom } from "@/atoms/translations-atom";
 import { useAtomValue } from "jotai";
-import { CheckBox, Range, Toggle } from "@/components/sharpen/controls";
+import { translationAtom } from "@/atoms/translations-atom";
+import { Range } from "@/components/sharpen/controls";
+import { SettingRow } from "./setting-row";
 
 type CompressionInputProps = {
-  compression: number;
-  handleCompressionChange: (arg: any) => void;
+	compression: number;
+	handleCompressionChange: (arg: any) => void;
 };
 
-export function InputCompression({
-  compression,
-  handleCompressionChange,
-}: CompressionInputProps) {
-  const t = useAtomValue(translationAtom);
+export function InputCompression({ compression, handleCompressionChange }: CompressionInputProps) {
+	const t = useAtomValue(translationAtom);
 
-  return (
-    <div className="flex flex-col gap-2">
-      <div className="flex gap-1 text-sm font-medium uppercase">
-        <p className="shrink-0">
-          {t("SETTINGS.IMAGE_COMPRESSION.TITLE", {
-            compression: compression.toString(),
-          })}
-        </p>
-      </div>
-      {compression > 0 && (
-        <p className="text-xs text-base-content/80">
-          {t("SETTINGS.IMAGE_COMPRESSION.DESCRIPTION")}
-        </p>
-      )}
-      <Range label={t("SETTINGS.IMAGE_COMPRESSION.TITLE", { compression: String(compression) })} value={Number(compression)} onChange={handleCompressionChange} min={0} max={100} className="w-full max-w-xs" />
-    </div>
-  );
+	return (
+		<SettingRow title={t("SETTINGS.IMAGE_COMPRESSION.TITLE")} value={`${compression}%`} description={compression > 0 ? t("SETTINGS.IMAGE_COMPRESSION.DESCRIPTION") : undefined}>
+			<Range
+				label={t("SETTINGS.IMAGE_COMPRESSION.TITLE", { compression: String(compression) })}
+				value={Number(compression)}
+				onChange={handleCompressionChange}
+				min={0}
+				max={100}
+				className="w-full"
+			/>
+		</SettingRow>
+	);
 }

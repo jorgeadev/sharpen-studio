@@ -54,7 +54,10 @@
     "windows": {
       "nsis": {
         "installMode": "currentUser",
-        "installerHooks": "./windows/hooks.nsh"
+        "installerHooks": "./windows/hooks.nsh",
+        "installerIcon": "icons/icon.ico",
+        "sidebarImage": "windows/installer-sidebar.bmp",
+        "uninstallerIcon": "icons/icon.ico"
       }
     },
     "createUpdaterArtifacts": true

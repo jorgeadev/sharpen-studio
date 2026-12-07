@@ -1,14 +1,14 @@
-import React, { useEffect, useState } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
 import { Square } from "lucide-react";
-import { doubleUpscaylAtom, progressAtom, saveImageAsAtom, scaleAtom } from "@/atoms/user-settings-atom";
+import { useEffect, useState } from "react";
 import { translationAtom } from "@/atoms/translations-atom";
+import { doubleUpscaylAtom, progressAtom, saveImageAsAtom, scaleAtom } from "@/atoms/user-settings-atom";
 import SharpenLogo from "@/components/icons/sharpen-logo";
 import { Button } from "@/components/sharpen/controls";
 import { Card } from "@/components/sharpen/glass";
-import useLogger from "../hooks/use-logger";
 import { api } from "@/lib/api";
 import { loadLearned, ProgressEstimate } from "@/lib/progress-estimate";
+import useLogger from "../hooks/use-logger";
 
 /** "42.37%" -> 42.37; anything else (a stage such as "Starting…") -> null. */
 const percentOf = (progress: string): number | null => {
@@ -56,7 +56,12 @@ function ProgressBar({
   const [estimate] = useState(() => {
     if (batchMode) return null;
     const s = parseFloat(scale) || 4;
-    return new ProgressEstimate(startedAt, { passes: doubleUpscayl ? 2 : 1, growth: s * s, format, learned: loadLearned() });
+    return new ProgressEstimate(startedAt, {
+      passes: doubleUpscayl ? 2 : 1,
+      growth: s * s,
+      format,
+      learned: loadLearned(),
+    });
   });
 
   useEffect(() => {
@@ -134,7 +139,8 @@ function ProgressBar({
               {overall === null ? " " : Math.floor(overall)}
               {overall !== null && <span className="ss-progress-unit">%</span>}
             </span>
-            <span className="text-base-content/55 text-xs tabular-nums" aria-label={t("APP.PROGRESS_BAR.ELAPSED")}>
+            <span className="text-base-content/55 text-xs tabular-nums">
+              <span className="sr-only">{t("APP.PROGRESS_BAR.ELAPSED")} </span>
               {clock(elapsed)}
             </span>
           </div>

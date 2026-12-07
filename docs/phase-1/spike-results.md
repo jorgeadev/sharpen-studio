@@ -9,14 +9,14 @@ Reproduce with `python bench/run_baseline.py` and, after `pnpm build` in
 
 ## Go criteria
 
-| Criterion | Result | Measured |
-| --- | --- | --- |
-| Output matches the Electron/CLI baseline | **Pass** | 10/10 images byte-identical (SHA-256) |
-| Cancel stops the engine in < 2 s, no orphan | **Pass** | Engine gone 144 ms after kill; no process left; partial file removed |
-| Progress at least once per second | **Pass** | Every 50–220 ms while tiles run (96 updates in 9 s) |
-| Clear error without a usable GPU | **Pass** | "No usable GPU was found. Sharpen Studio needs a graphics card with Vulkan support…" |
-| Extra: quitting mid-job leaves no engine running | **Pass** | 0 orphans |
-| Extra: missing input reported as failure | **Pass** | Reported as failed although the engine exits 0 |
+| Criterion                                        | Result   | Measured                                                                             |
+| ------------------------------------------------ | -------- | ------------------------------------------------------------------------------------ |
+| Output matches the Electron/CLI baseline         | **Pass** | 10/10 images byte-identical (SHA-256)                                                |
+| Cancel stops the engine in < 2 s, no orphan      | **Pass** | Engine gone 144 ms after kill; no process left; partial file removed                 |
+| Progress at least once per second                | **Pass** | Every 50–220 ms while tiles run (96 updates in 9 s)                                  |
+| Clear error without a usable GPU                 | **Pass** | "No usable GPU was found. Sharpen Studio needs a graphics card with Vulkan support…" |
+| Extra: quitting mid-job leaves no engine running | **Pass** | 0 orphans                                                                            |
+| Extra: missing input reported as failure         | **Pass** | Reported as failed although the engine exits 0                                       |
 
 The GPU check is simulated with an invalid GPU id. A real machine without
 Vulkan still needs a test in a VM before release.
@@ -26,15 +26,15 @@ Vulkan still needs a test in a VM before release.
 All runs succeeded, and repeating the 10 default-model runs gave byte-identical
 output, so hashes work as a regression test.
 
-| Model | Avg time per image | Peak engine RAM |
-| --- | --- | --- |
-| upscayl-lite-4x | 0.84 s | 388 MB |
-| digital-art-4x | 1.17 s | 588 MB |
-| upscayl-standard-4x | 2.22 s | 1.33 GB |
-| ultrasharp-4x | 2.23 s | 1.33 GB |
-| ultramix-balanced-4x | 2.25 s | 1.33 GB |
-| remacri-4x | 2.29 s | 1.33 GB |
-| high-fidelity-4x | 2.33 s | 1.33 GB |
+| Model                | Avg time per image | Peak engine RAM |
+| -------------------- | ------------------ | --------------- |
+| upscayl-lite-4x      | 0.84 s             | 388 MB          |
+| digital-art-4x       | 1.17 s             | 588 MB          |
+| upscayl-standard-4x  | 2.22 s             | 1.33 GB         |
+| ultrasharp-4x        | 2.23 s             | 1.33 GB         |
+| ultramix-balanced-4x | 2.25 s             | 1.33 GB         |
+| remacri-4x           | 2.29 s             | 1.33 GB         |
+| high-fidelity-4x     | 2.33 s             | 1.33 GB         |
 
 Test images are small (125 px to 1120 px wide); raw data in `bench/baseline.json`.
 

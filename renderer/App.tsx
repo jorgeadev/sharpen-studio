@@ -1,26 +1,26 @@
-import { useState, useEffect } from "react";
+import { FEATURE_FLAGS } from "@common/feature-flags";
+import getDirectoryFromPath from "@common/get-directory-from-path";
 import { useAtomValue, useSetAtom } from "jotai";
+import { useEffect, useState } from "react";
 import { customModelIdsAtom } from "@/atoms/models-list-atom";
+import { translationAtom } from "@/atoms/translations-atom";
 import {
   batchModeAtom,
-  savedOutputPathAtom,
   progressAtom,
   rememberOutputFolderAtom,
+  savedOutputPathAtom,
   userStatsAtom,
 } from "@/atoms/user-settings-atom";
-import useLogger from "@/components/hooks/use-logger";
-import SharpenLogo from "@/components/icons/sharpen-logo";
-import { translationAtom } from "@/atoms/translations-atom";
-import Sidebar from "@/components/sidebar";
-import MainContent from "@/components/main-content";
-import getDirectoryFromPath from "@common/get-directory-from-path";
-import { FEATURE_FLAGS } from "@common/feature-flags";
-import { ImageFormat, VALID_IMAGE_FORMATS } from "@/lib/valid-formats";
 import { initCustomModels } from "@/components/hooks/use-custom-models";
-import { OnboardingDialog } from "@/components/main-content/onboarding-dialog";
+import useLogger from "@/components/hooks/use-logger";
 import useSystemInfo from "@/components/hooks/use-system-info";
-import { api } from "@/lib/api";
+import SharpenLogo from "@/components/icons/sharpen-logo";
+import MainContent from "@/components/main-content";
+import { OnboardingDialog } from "@/components/main-content/onboarding-dialog";
 import { toast } from "@/components/sharpen/glass";
+import Sidebar from "@/components/sidebar";
+import { api } from "@/lib/api";
+import { type ImageFormat, VALID_IMAGE_FORMATS } from "@/lib/valid-formats";
 
 const App = () => {
   const t = useAtomValue(translationAtom);
@@ -104,27 +104,27 @@ const App = () => {
           description: t("ERRORS.GPU_ERROR.DESCRIPTION", { data }),
           action: {
             label: t("ERRORS.COPY_ERROR.TITLE"),
-            onClick: ()=> navigator.clipboard.writeText(data)
+            onClick: () => navigator.clipboard.writeText(data),
           },
           cancel: {
             label: t("ERRORS.OPEN_DOCS_BUTTON_TITLE"),
-            onClick: () => api.openExternal("https://github.com/jorgeadev/sharpen-studio/issues")
-          }
-        })
+            onClick: () => api.openExternal("https://github.com/jorgeadev/sharpen-studio/issues"),
+          },
+        });
         resetImagePaths();
       } else if (data.includes("write") || data.includes("read")) {
         if (batchMode) return;
-      toast(t("ERRORS.READ_WRITE_ERROR.TITLE"), {
+        toast(t("ERRORS.READ_WRITE_ERROR.TITLE"), {
           description: t("ERRORS.READ_WRITE_ERROR.DESCRIPTION", { data }),
           action: {
             label: t("ERRORS.COPY_ERROR.TITLE"),
-            onClick: ()=> navigator.clipboard.writeText(data)
+            onClick: () => navigator.clipboard.writeText(data),
           },
           cancel: {
             label: t("ERRORS.OPEN_DOCS_BUTTON_TITLE"),
-            onClick: () => api.openExternal("https://github.com/jorgeadev/sharpen-studio/issues")
-          }
-        })
+            onClick: () => api.openExternal("https://github.com/jorgeadev/sharpen-studio/issues"),
+          },
+        });
         resetImagePaths();
       } else if (data.includes("tile size")) {
         toast(t("ERRORS.TILE_SIZE_ERROR.TITLE"), {
@@ -141,11 +141,9 @@ const App = () => {
     const recordStats = () =>
       setUserStats((prev) => ({
         ...prev,
-        lastUpscaylDuration: new Date().getTime() - prev.lastUsedAt,
+        lastUpscaylDuration: Date.now() - prev.lastUsedAt,
         averageUpscaylTime:
-          (prev.averageUpscaylTime * prev.totalUpscayls +
-            (new Date().getTime() - prev.lastUsedAt)) /
-          (prev.totalUpscayls + 1),
+          (prev.averageUpscaylTime * prev.totalUpscayls + (Date.now() - prev.lastUsedAt)) / (prev.totalUpscayls + 1),
       }));
 
     const offs = [
@@ -225,16 +223,11 @@ const App = () => {
   };
 
   if (isLoading) {
-    return (
-      <SharpenLogo className="absolute top-1/2 left-1/2 w-36 -translate-x-1/2 -translate-y-1/2 animate-pulse" />
-    );
+    return <SharpenLogo className="absolute top-1/2 left-1/2 w-36 -translate-x-1/2 -translate-y-1/2 animate-pulse" />;
   }
 
   return (
-    <div
-      className="bg-base-300 flex h-screen w-screen flex-row overflow-hidden"
-      onPaste={(e) => console.log(e)}
-    >
+    <div className="bg-base-300 flex h-screen w-screen flex-row overflow-hidden" onPaste={(e) => console.log(e)}>
       <Sidebar
         imagePath={imagePath}
         dimensions={dimensions}

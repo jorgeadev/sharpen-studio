@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
 import { useAtom } from "jotai";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { progressAtom } from "@/atoms/user-settings-atom";
-import useTranslation from "../hooks/use-translation";
-import useLogger from "../hooks/use-logger";
 import { Button } from "@/components/sharpen/controls";
 import { Card } from "@/components/sharpen/glass";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import useLogger from "../hooks/use-logger";
+import useTranslation from "../hooks/use-translation";
 
 type Status = "queued" | "running" | "done" | "failed" | "notProcessed";
 type Row = { name: string; status: Status; message?: string };
@@ -71,7 +71,7 @@ export function BatchQueue({
 
   useEffect(() => {
     const set = (index: number, row: Partial<Row>) =>
-      setRows((rows) => rows && rows.map((r, i) => (i === index - 1 ? { ...r, ...row } : r)));
+      setRows((rows) => rows?.map((r, i) => (i === index - 1 ? { ...r, ...row } : r)));
     const offs = [
       api.on("batchFile", ({ index }) => {
         if (index === 1) {
@@ -89,12 +89,8 @@ export function BatchQueue({
       }),
       api.on("stopped", () => {
         setStopped(true);
-        setRows(
-          (rows) =>
-            rows &&
-            rows.map((r) =>
-              r.status === "queued" || r.status === "running" ? { ...r, status: "notProcessed" } : r,
-            ),
+        setRows((rows) =>
+          rows?.map((r) => (r.status === "queued" || r.status === "running" ? { ...r, status: "notProcessed" } : r)),
         );
       }),
     ];
@@ -139,85 +135,83 @@ export function BatchQueue({
       onDoubleClick={(e) => e.stopPropagation()}
     >
       <Card className="flex max-h-[80vh] flex-col">
-      <header className="border-base-content/10 flex flex-col gap-3 border-b p-4">
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <p className="ss-caption">
-              {t("APP.BATCH_QUEUE.TITLE")}
-            </p>
-            <h2 id="batch-queue-title" className="ss-title mt-1 truncate" title={folder}>
-              {folder.split(/[\\/]/).filter(Boolean).pop() ?? folder}
-            </h2>
-            <p className="text-base-content/70 text-xs" aria-live="polite">
-              {summary}
-              {counts.failed > 0 && ` · ${t("APP.BATCH_QUEUE.FAILED_COUNT", { failed: String(counts.failed) })}`}
-            </p>
+        <header className="border-base-content/10 flex flex-col gap-3 border-b p-4">
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <p className="ss-caption">{t("APP.BATCH_QUEUE.TITLE")}</p>
+              <h2 id="batch-queue-title" className="ss-title mt-1 truncate" title={folder}>
+                {folder.split(/[\\/]/).filter(Boolean).pop() ?? folder}
+              </h2>
+              <p className="text-base-content/70 text-xs" aria-live="polite">
+                {summary}
+                {counts.failed > 0 && ` · ${t("APP.BATCH_QUEUE.FAILED_COUNT", { failed: String(counts.failed) })}`}
+              </p>
+            </div>
+            {running && (
+              <Button variant="ghost" onClick={stop}>
+                {t("APP.PROGRESS_BAR.STOP_BUTTON_TITLE")}
+              </Button>
+            )}
+            {finished && (
+              <Button variant="primary" onClick={() => api.openFolder(resultsFolder)}>
+                {t("APP.PROGRESS.BATCH.OPEN_UPSCAYLED_FOLDER_TITLE")}
+              </Button>
+            )}
           </div>
-          {running && (
-            <Button variant="ghost" onClick={stop}>
-              {t("APP.PROGRESS_BAR.STOP_BUTTON_TITLE")}
-            </Button>
+          {(running || finished || stopped) && (
+            <div
+              role="progressbar"
+              aria-label={t("APP.BATCH_QUEUE.TITLE")}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(finished ? 100 : percent)}
+              className="bg-base-content/10 h-px w-full"
+            >
+              <div
+                className="bg-secondary h-px transition-[width] duration-300"
+                style={{ width: `${finished ? 100 : percent}%` }}
+              />
+            </div>
           )}
           {finished && (
-            <Button variant="primary" onClick={() => api.openFolder(resultsFolder)}>
-              {t("APP.PROGRESS.BATCH.OPEN_UPSCAYLED_FOLDER_TITLE")}
-            </Button>
+            <p className="ss-mono text-base-content/60 truncate text-[11px]" title={resultsFolder}>
+              {resultsFolder}
+            </p>
           )}
-        </div>
-        {(running || finished || stopped) && (
-          <div
-            role="progressbar"
-            aria-label={t("APP.BATCH_QUEUE.TITLE")}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(finished ? 100 : percent)}
-            className="bg-base-content/10 h-px w-full"
-          >
-            <div
-              className="bg-secondary h-px transition-[width] duration-300"
-              style={{ width: `${finished ? 100 : percent}%` }}
-            />
-          </div>
-        )}
-        {finished && (
-          <p className="ss-mono text-base-content/60 truncate text-[11px]" title={resultsFolder}>
-            {resultsFolder}
-          </p>
-        )}
-      </header>
+        </header>
 
-      <ol className="flex-1 overflow-y-auto py-1 text-sm">
-        {rows.map((row, i) => (
-          <li
-            key={row.name}
-            ref={row.status === "running" ? runningRef : undefined}
-            className={cn(
-              "border-base-content/5 flex items-baseline gap-3 border-b px-4 py-1.5 last:border-b-0",
-              row.status === "running" && "bg-secondary/5",
-            )}
-          >
-            <span className="text-base-content/40 w-10 shrink-0 text-right text-xs tabular-nums">{i + 1}</span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate" title={row.name}>
-                {row.name}
-              </span>
-              {row.message && <span className="text-error block text-xs break-words">{row.message}</span>}
-            </span>
-            <span
+        <ol className="flex-1 overflow-y-auto py-1 text-sm">
+          {rows.map((row, i) => (
+            <li
+              key={row.name}
+              ref={row.status === "running" ? runningRef : undefined}
               className={cn(
-                "ss-caption shrink-0",
-                row.status === "queued" && "text-base-content/40",
-                row.status === "running" && "text-secondary",
-                row.status === "done" && "text-success",
-                row.status === "failed" && "text-error",
-                row.status === "notProcessed" && "text-base-content/40",
+                "border-base-content/5 flex items-baseline gap-3 border-b px-4 py-1.5 last:border-b-0",
+                row.status === "running" && "bg-secondary/5",
               )}
             >
-              {t(STATUS_TEXT[row.status])}
-            </span>
-          </li>
-        ))}
-      </ol>
+              <span className="text-base-content/40 w-10 shrink-0 text-right text-xs tabular-nums">{i + 1}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate" title={row.name}>
+                  {row.name}
+                </span>
+                {row.message && <span className="text-error block text-xs break-words">{row.message}</span>}
+              </span>
+              <span
+                className={cn(
+                  "ss-caption shrink-0",
+                  row.status === "queued" && "text-base-content/40",
+                  row.status === "running" && "text-secondary",
+                  row.status === "done" && "text-success",
+                  row.status === "failed" && "text-error",
+                  row.status === "notProcessed" && "text-base-content/40",
+                )}
+              >
+                {t(STATUS_TEXT[row.status])}
+              </span>
+            </li>
+          ))}
+        </ol>
       </Card>
     </section>
   );

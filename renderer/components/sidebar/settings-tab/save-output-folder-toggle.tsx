@@ -1,17 +1,12 @@
-import { translationAtom } from "@/atoms/translations-atom";
-import {
-  savedOutputPathAtom,
-  rememberOutputFolderAtom,
-} from "@/atoms/user-settings-atom";
 import { useAtom, useAtomValue } from "jotai";
-import { CheckBox, Range, Toggle } from "@/components/sharpen/controls";
+import { translationAtom } from "@/atoms/translations-atom";
+import { rememberOutputFolderAtom, savedOutputPathAtom } from "@/atoms/user-settings-atom";
+import { Toggle } from "@/components/sharpen/controls";
 import { SettingRow } from "./setting-row";
 
 export function SaveOutputFolderToggle() {
   const [outputPath, setOutputPath] = useAtom(savedOutputPathAtom);
-  const [rememberOutputFolder, setRememberOutputFolder] = useAtom(
-    rememberOutputFolderAtom,
-  );
+  const [rememberOutputFolder, setRememberOutputFolder] = useAtom(rememberOutputFolderAtom);
   const t = useAtomValue(translationAtom);
 
   return (

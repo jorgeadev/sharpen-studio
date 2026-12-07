@@ -135,7 +135,8 @@ export class ProgressEstimate {
   /** 0–99: the job is never shown as complete before it is. */
   value(now: number): number {
     const { passes, growth, learned } = this.opts;
-    const loadEstimate = this.runs[0].tilesStart !== undefined ? this.runs[0].tilesStart - this.runs[0].start : learned.loadSeconds * 1000;
+    const loadEstimate =
+      this.runs[0].tilesStart !== undefined ? this.runs[0].tilesStart - this.runs[0].start : learned.loadSeconds * 1000;
 
     let done = 0;
     let remaining = 0;
@@ -171,7 +172,10 @@ export class ProgressEstimate {
         // The engine's own percentage says how far the tiles are; early on, lean on the guess.
         const fromPercent = run.percent >= 1 ? (gone * 100) / run.percent : Infinity;
         const weight = Math.min(1, run.percent / 10);
-        tiles = run.percent >= 1 ? weight * fromPercent + (1 - weight) * Math.max(firstTiles, gone) : Math.max(firstTiles, gone);
+        tiles =
+          run.percent >= 1
+            ? weight * fromPercent + (1 - weight) * Math.max(firstTiles, gone)
+            : Math.max(firstTiles, gone);
         done += gone;
         remaining += left(tiles, gone);
       }
@@ -200,14 +204,21 @@ export class ProgressEstimate {
       next.loadSeconds = 0.5 * previous.loadSeconds + 0.5 * ((first.tilesStart - first.start) / 1000);
     }
     const [one, two] = this.runs;
-    const tilesOf = (r?: Run) => (r?.tilesStart !== undefined && r.saveStart !== undefined ? r.saveStart - r.tilesStart : 0);
+    const tilesOf = (r?: Run) =>
+      r?.tilesStart !== undefined && r.saveStart !== undefined ? r.saveStart - r.tilesStart : 0;
     if (tilesOf(one) > 50 && tilesOf(two) > 0) {
       const factor = tilesOf(two) / (tilesOf(one) * this.opts.growth);
       next.pass2Factor = Math.min(10, Math.max(0.3, 0.5 * previous.pass2Factor + 0.5 * factor));
     }
     // The longest pass says the most about writing a file of this format.
     const measured = this.runs
-      .filter((r) => r.tilesStart !== undefined && r.saveStart !== undefined && r.end !== undefined && r.saveStart - r.tilesStart > 500)
+      .filter(
+        (r) =>
+          r.tilesStart !== undefined &&
+          r.saveStart !== undefined &&
+          r.end !== undefined &&
+          r.saveStart - r.tilesStart > 500,
+      )
       .sort((a, b) => b.saveStart! - b.tilesStart! - (a.saveStart! - a.tilesStart!))[0];
     if (measured) {
       const ratio = (measured.end! - measured.saveStart!) / (measured.saveStart! - measured.tilesStart!);

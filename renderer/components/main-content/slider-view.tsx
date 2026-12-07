@@ -1,9 +1,10 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Maximize2, Minus, Plus } from "lucide-react";
+import type React from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { type Pyramid, usePyramid } from "@/lib/image-pyramid";
+import useTranslation from "../hooks/use-translation";
 import { CompareHandle } from "./compare-handle";
 import { fitIn, useCanvasSurface } from "./image-canvas";
-import { usePyramid, type Pyramid } from "@/lib/image-pyramid";
-import useTranslation from "../hooks/use-translation";
 
 /** Zoom, relative to the whole image fitting the view (1 = fit = "100%"), and the pan in px. */
 type View = { zoom: number; x: number; y: number };
@@ -119,7 +120,6 @@ const SliderView = ({
       };
       return { zoom, x: axis(v.x, fitted.w, fitted.x, size.w), y: axis(v.y, fitted.h, fitted.y, size.h) };
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [size.w, size.h, result.pyramid],
   );
 
@@ -140,7 +140,6 @@ const SliderView = ({
       const k = next / v.zoom;
       setView({ zoom: next, x: px - (px - v.x) * k, y: py - (py - v.y) * k });
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [size.w, size.h, result.pyramid, setView],
   );
 
@@ -152,13 +151,19 @@ const SliderView = ({
   useEffect(() => setView(view.current), [setView, original.version, result.version]);
 
   // The wheel zooms where the pointer is. (A non-passive listener, so the page does not scroll.)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs only when the listed values change, on purpose
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs only when the listed values change, on purpose
   useEffect(() => {
     const el = boxRef.current;
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       const r = el.getBoundingClientRect();
-      zoomAt(view.current.zoom * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)), e.clientX - r.left, e.clientY - r.top);
+      zoomAt(
+        view.current.zoom * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)),
+        e.clientX - r.left,
+        e.clientY - r.top,
+      );
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
@@ -182,7 +187,15 @@ const SliderView = ({
     const step = e.shiftKey ? 0.1 : 0.02;
     const at = divider.current;
     const next =
-      e.key === "ArrowLeft" ? at - step : e.key === "ArrowRight" ? at + step : e.key === "Home" ? 0 : e.key === "End" ? 1 : null;
+      e.key === "ArrowLeft"
+        ? at - step
+        : e.key === "ArrowRight"
+          ? at + step
+          : e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? 1
+              : null;
     if (next === null) return;
     e.preventDefault();
     divider.current = Math.min(1, Math.max(0, next));
@@ -228,8 +241,11 @@ const SliderView = ({
   const zoom = percent / 100;
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: the viewer takes keys to zoom (+ - 0 1) and the pointer to pan
+    // biome-ignore lint/a11y/useAriaPropsSupportedByRole: named for screen readers; it has no fitting role
     <div
       ref={boxRef}
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: focusable so its zoom keys reach it
       tabIndex={0}
       aria-label={t("APP.VIEWER.LABEL")}
       onKeyDown={onKeyDown}
@@ -271,18 +287,44 @@ const SliderView = ({
         aria-label={t("APP.VIEWER.TOOLBAR")}
         className="ss-viewer-toolbar absolute top-4 left-1/2 z-20 flex -translate-x-1/2 items-center"
       >
-        <button type="button" onClick={() => zoomAt(view.current.zoom / STEP)} disabled={zoom <= minZoom + 0.005} aria-label={t("APP.VIEWER.ZOOM_OUT")} title={`${t("APP.VIEWER.ZOOM_OUT")} (−)`}>
+        <button
+          type="button"
+          onClick={() => zoomAt(view.current.zoom / STEP)}
+          disabled={zoom <= minZoom + 0.005}
+          aria-label={t("APP.VIEWER.ZOOM_OUT")}
+          title={`${t("APP.VIEWER.ZOOM_OUT")} (−)`}
+        >
           <Minus aria-hidden />
         </button>
-        <output className="ss-viewer-zoom" aria-live="polite">{percent}%</output>
-        <button type="button" onClick={() => zoomAt(view.current.zoom * STEP)} disabled={zoom >= maxZoom - 0.005} aria-label={t("APP.VIEWER.ZOOM_IN")} title={`${t("APP.VIEWER.ZOOM_IN")} (+)`}>
+        <output className="ss-viewer-zoom" aria-live="polite">
+          {percent}%
+        </output>
+        <button
+          type="button"
+          onClick={() => zoomAt(view.current.zoom * STEP)}
+          disabled={zoom >= maxZoom - 0.005}
+          aria-label={t("APP.VIEWER.ZOOM_IN")}
+          title={`${t("APP.VIEWER.ZOOM_IN")} (+)`}
+        >
           <Plus aria-hidden />
         </button>
         <span className="ss-viewer-sep" aria-hidden />
-        <button type="button" onClick={() => setView(FIT)} aria-pressed={Math.abs(zoom - 1) < 0.005} aria-label={t("APP.VIEWER.FIT")} title={`${t("APP.VIEWER.FIT")} (0)`}>
+        <button
+          type="button"
+          onClick={() => setView(FIT)}
+          aria-pressed={Math.abs(zoom - 1) < 0.005}
+          aria-label={t("APP.VIEWER.FIT")}
+          title={`${t("APP.VIEWER.FIT")} (0)`}
+        >
           <Maximize2 aria-hidden />
         </button>
-        <button type="button" onClick={() => zoomAt(actualPixels)} aria-pressed={Math.abs(zoom - actualPixels) < 0.01} aria-label={t("APP.VIEWER.ACTUAL_PIXELS")} title={`${t("APP.VIEWER.ACTUAL_PIXELS")} (1)`}>
+        <button
+          type="button"
+          onClick={() => zoomAt(actualPixels)}
+          aria-pressed={Math.abs(zoom - actualPixels) < 0.01}
+          aria-label={t("APP.VIEWER.ACTUAL_PIXELS")}
+          title={`${t("APP.VIEWER.ACTUAL_PIXELS")} (1)`}
+        >
           1:1
         </button>
       </div>

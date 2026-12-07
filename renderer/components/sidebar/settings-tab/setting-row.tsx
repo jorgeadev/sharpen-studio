@@ -1,4 +1,4 @@
-import React, { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 /**
  * One setting: its name and what it does on the left, its control on the right. `children` sit
@@ -54,7 +54,12 @@ export function SettingsSection({
   children: ReactNode;
 }) {
   return (
-    <section id={`settings-${id}`} data-settings-section={id} aria-labelledby={`settings-${id}-title`} className="scroll-mt-8">
+    <section
+      id={`settings-${id}`}
+      data-settings-section={id}
+      aria-labelledby={`settings-${id}-title`}
+      className="scroll-mt-8"
+    >
       <header className="mb-3 flex items-start gap-3">
         <span className="ss-section-icon" aria-hidden>
           {icon}

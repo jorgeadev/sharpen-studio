@@ -7,7 +7,7 @@ function generateSchema(json) {
   const schema = { type };
 
   switch (type) {
-    case "object":
+    case "object": {
       const properties = {};
       const required = [];
 
@@ -21,6 +21,7 @@ function generateSchema(json) {
         schema.required = required;
       }
       break;
+    }
 
     case "array":
       if (json.length > 0) {

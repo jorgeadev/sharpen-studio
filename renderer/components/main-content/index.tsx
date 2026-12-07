@@ -1,34 +1,34 @@
-import useLogger from "../hooks/use-logger";
-import { useState, useMemo, useEffect } from "react";
-import { api } from "@/lib/api";
+import { FEATURE_FLAGS } from "@common/feature-flags";
+import getDirectoryFromPath from "@common/get-directory-from-path";
 import { useAtom, useAtomValue } from "jotai";
+import { useEffect, useMemo, useState } from "react";
+import { sidebarTabAtom } from "@/atoms/ui-atom";
+import { Button } from "@/components/sharpen/controls";
+import { toast } from "@/components/sharpen/glass";
+import { SettingsPage } from "@/components/sidebar/settings-tab";
+import { api } from "@/lib/api";
+import { type ImageFormat, VALID_IMAGE_FORMATS } from "@/lib/valid-formats";
 import {
   batchModeAtom,
   lensSizeAtom,
-  savedOutputPathAtom,
   progressAtom,
-  viewTypeAtom,
   rememberOutputFolderAtom,
+  savedOutputPathAtom,
+  viewTypeAtom,
 } from "../../atoms/user-settings-atom";
-import getDirectoryFromPath from "@common/get-directory-from-path";
-import { FEATURE_FLAGS } from "@common/feature-flags";
-import { ImageFormat, VALID_IMAGE_FORMATS } from "@/lib/valid-formats";
-import ProgressBar from "./progress-bar";
+import useLogger from "../hooks/use-logger";
+import useTranslation from "../hooks/use-translation";
+import useUpscaylVersion from "../hooks/use-upscayl-version";
 import { BatchQueue } from "./batch-queue";
 import { GpuNotice } from "./gpu-notice";
-import { UpdateBanner } from "./update-banner";
-import InstructionsCard from "./instructions-card";
-import MoreOptionsDrawer from "./more-options-drawer";
-import useUpscaylVersion from "../hooks/use-upscayl-version";
-import MacTitlebarDragRegion from "./mac-titlebar-drag-region";
-import LensViewer from "./lens-view";
 import ImageViewer from "./image-viewer";
-import useTranslation from "../hooks/use-translation";
+import InstructionsCard from "./instructions-card";
+import LensViewer from "./lens-view";
+import MacTitlebarDragRegion from "./mac-titlebar-drag-region";
+import MoreOptionsDrawer from "./more-options-drawer";
+import ProgressBar from "./progress-bar";
 import SliderView from "./slider-view";
-import { toast } from "@/components/sharpen/glass";
-import { Button } from "@/components/sharpen/controls";
-import { SettingsPage } from "@/components/sidebar/settings-tab";
-import { sidebarTabAtom } from "@/atoms/ui-atom";
+import { UpdateBanner } from "./update-banner";
 
 type MainContentProps = {
   imagePath: string;
@@ -79,26 +79,15 @@ const MainContent = ({
   const showQueue = batchMode && batchFolderPath.length > 0;
   const queueActive = showQueue && queueShown;
 
-  const sanitizedUpscaledImagePath = useMemo(
-    () => api.fileUrl(upscaledImagePath),
-    [upscaledImagePath],
-  );
+  const sanitizedUpscaledImagePath = useMemo(() => api.fileUrl(upscaledImagePath), [upscaledImagePath]);
 
   const showInformationCard = useMemo(() => {
     if (!batchMode) {
       return imagePath.length === 0 && upscaledImagePath.length === 0;
     } else {
-      return (
-        batchFolderPath.length === 0 && upscaledBatchFolderPath.length === 0
-      );
+      return batchFolderPath.length === 0 && upscaledBatchFolderPath.length === 0;
     }
-  }, [
-    batchMode,
-    imagePath,
-    upscaledImagePath,
-    batchFolderPath,
-    upscaledBatchFolderPath,
-  ]);
+  }, [batchMode, imagePath, upscaledImagePath, batchFolderPath, upscaledBatchFolderPath]);
 
   // DRAG AND DROP HANDLERS
   const handleDragEnter = (e) => {
@@ -116,10 +105,7 @@ const MainContent = ({
     api.openFolder(upscaledBatchFolderPath);
   };
 
-  const sanitizedImagePath = useMemo(
-    () => api.fileUrl(imagePath),
-    [imagePath],
-  );
+  const sanitizedImagePath = useMemo(() => api.fileUrl(imagePath), [imagePath]);
 
   // The backend reports the dropped file's path (see api.onFileDrop);
   // this only stops the browser from opening the file.
@@ -164,10 +150,7 @@ const MainContent = ({
         const extension = fileName.split(".").pop()?.toLowerCase() ?? "";
         const isImage = fileObject.type.split("/")[0] === "image";
 
-        logit(
-          "Pasted file: ",
-          JSON.stringify({ name: fileName, path: outputPath, extension }),
-        );
+        logit("Pasted file: ", JSON.stringify({ name: fileName, path: outputPath, extension }));
 
         if (isImage && VALID_IMAGE_FORMATS.includes(extension as ImageFormat)) {
           const reader = new FileReader();
@@ -176,9 +159,7 @@ const MainContent = ({
             if (!(result instanceof ArrayBuffer)) {
               logit("Invalid file pasted");
               toast(t("ERRORS.INVALID_IMAGE_ERROR.TITLE"), {
-                description: t(
-                  "ERRORS.INVALID_IMAGE_ERROR.CLIPBOARD_DESCRIPTION",
-                ),
+                description: t("ERRORS.INVALID_IMAGE_ERROR.CLIPBOARD_DESCRIPTION"),
               });
               return;
             }
@@ -228,6 +209,7 @@ const MainContent = ({
   }, [t, outputPath]);
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: the whole area is the drop target for images
     <div
       className="relative flex h-screen w-full min-w-0 flex-col items-center justify-center"
       onDrop={handleDrop}
@@ -254,9 +236,7 @@ const MainContent = ({
         )}
 
       {/* DEFAULT PANE INFO */}
-      {showInformationCard && (
-        <InstructionsCard version={version} batchMode={batchMode} />
-      )}
+      {showInformationCard && <InstructionsCard version={version} batchMode={batchMode} />}
 
       <MoreOptionsDrawer resetImagePaths={resetImagePaths} />
 
@@ -267,56 +247,33 @@ const MainContent = ({
 
       {/* BATCH UPSCALE SHOW SELECTED FOLDER */}
       {showQueue && (
-        <BatchQueue
-          folder={batchFolderPath}
-          resultsFolder={upscaledBatchFolderPath}
-          onNames={setQueueShown}
-        />
+        <BatchQueue folder={batchFolderPath} resultsFolder={upscaledBatchFolderPath} onNames={setQueueShown} />
       )}
 
-      {batchMode &&
-        !queueActive &&
-        upscaledBatchFolderPath.length === 0 &&
-        batchFolderPath.length > 0 && (
-          <p className="text-base-content select-none">
-            <span className="font-bold">
-              {t("APP.PROGRESS.BATCH.SELECTED_FOLDER_TITLE")}
-            </span>{" "}
-            {batchFolderPath}
-          </p>
-        )}
+      {batchMode && !queueActive && upscaledBatchFolderPath.length === 0 && batchFolderPath.length > 0 && (
+        <p className="text-base-content select-none">
+          <span className="font-bold">{t("APP.PROGRESS.BATCH.SELECTED_FOLDER_TITLE")}</span> {batchFolderPath}
+        </p>
+      )}
       {/* BATCH UPSCALE DONE INFO */}
 
       {batchMode && !queueActive && upscaledBatchFolderPath.length > 0 && (
         <div className="z-50 flex flex-col items-center">
-          <p className="text-base-content py-4 font-bold select-none">
-            {t("APP.PROGRESS.BATCH.DONE_TITLE")}
-          </p>
-          <Button className="rounded-field p-3 font-medium text-white/90 transition-colors"
-            
-            onClick={openFolderHandler}>
+          <p className="text-base-content py-4 font-bold select-none">{t("APP.PROGRESS.BATCH.DONE_TITLE")}</p>
+          <Button className="rounded-field p-3 font-medium text-white/90 transition-colors" onClick={openFolderHandler}>
             {t("APP.PROGRESS.BATCH.OPEN_UPSCAYLED_FOLDER_TITLE")}
           </Button>
         </div>
       )}
 
       {!batchMode && viewType === "lens" && upscaledImagePath && imagePath && (
-        <LensViewer
-          sanitizedImagePath={sanitizedImagePath}
-          sanitizedUpscaledImagePath={sanitizedUpscaledImagePath}
-        />
+        <LensViewer sanitizedImagePath={sanitizedImagePath} sanitizedUpscaledImagePath={sanitizedUpscaledImagePath} />
       )}
 
       {/* COMPARISON SLIDER */}
-      {!batchMode &&
-        viewType === "slider" &&
-        imagePath.length > 0 &&
-        upscaledImagePath.length > 0 && (
-          <SliderView
-            sanitizedImagePath={sanitizedImagePath}
-            sanitizedUpscaledImagePath={sanitizedUpscaledImagePath}
-          />
-        )}
+      {!batchMode && viewType === "slider" && imagePath.length > 0 && upscaledImagePath.length > 0 && (
+        <SliderView sanitizedImagePath={sanitizedImagePath} sanitizedUpscaledImagePath={sanitizedUpscaledImagePath} />
+      )}
 
       {/* SETTINGS: the sidebar's Settings tab fills the main area. */}
       {settingsOpen && <SettingsPage />}

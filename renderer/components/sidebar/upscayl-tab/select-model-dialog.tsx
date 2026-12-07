@@ -1,14 +1,15 @@
-import { api } from "@/lib/api";
-import React, { useEffect, useRef, useState } from "react";
-import { Check, SwatchBookIcon } from "lucide-react";
-import { isBuiltInModel, ModelId, MODELS } from "@common/models-list";
+import { isBuiltInModel, MODELS, type ModelId } from "@common/models-list";
 import { useAtom, useAtomValue } from "jotai";
-import { selectedModelIdAtom } from "@/atoms/user-settings-atom";
+import { Check, SwatchBookIcon } from "lucide-react";
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
 import { customModelIdsAtom } from "@/atoms/models-list-atom";
+import { selectedModelIdAtom } from "@/atoms/user-settings-atom";
 import useTranslation from "@/components/hooks/use-translation";
+import { CompareHandle } from "@/components/main-content/compare-handle";
 import { Button } from "@/components/sharpen/controls";
 import { Dialog, DialogBody } from "@/components/sharpen/glass";
-import { CompareHandle } from "@/components/main-content/compare-handle";
+import { api } from "@/lib/api";
 
 /**
  * A sample image before and after a model, split by a divider that follows a drag anywhere on
@@ -68,9 +69,23 @@ function BeforeAfter({ model }: { model: ModelId }) {
       >
         <CompareHandle />
       </div>
-      <span className="ss-compare-label pointer-events-none absolute bottom-3 left-3">{t("APP.MODEL_SELECTION.BEFORE")}</span>
-      <span className="ss-compare-label pointer-events-none absolute right-3 bottom-3">{t("APP.MODEL_SELECTION.AFTER")}</span>
+      <span className="ss-compare-label pointer-events-none absolute bottom-3 left-3">
+        {t("APP.MODEL_SELECTION.BEFORE")}
+      </span>
+      <span className="ss-compare-label pointer-events-none absolute right-3 bottom-3">
+        {t("APP.MODEL_SELECTION.AFTER")}
+      </span>
     </div>
+  );
+}
+
+/** The licence badge of the models that forbid paid work. */
+function NonCommercial() {
+  const t = useTranslation();
+  return (
+    <span className="ss-badge ss-badge-nc" title={t("APP.MODEL_SELECTION.NON_COMMERCIAL_HINT")}>
+      {t("APP.MODEL_SELECTION.NON_COMMERCIAL")}
+    </span>
   );
 }
 
@@ -93,6 +108,7 @@ const SelectModelDialog = () => {
     listRef.current?.querySelector<HTMLElement>(`[data-model="${CSS.escape(id)}"]`) ?? null;
 
   // Opening shows the model in use, with its row in view and focused.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs only when the listed values change, on purpose
   useEffect(() => {
     if (!open) return;
     setPreview(selectedModelId);
@@ -102,7 +118,6 @@ const SelectModelDialog = () => {
       el?.focus();
     });
     return () => cancelAnimationFrame(frame);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   const choose = (id: string) => {
@@ -127,16 +142,11 @@ const SelectModelDialog = () => {
     el?.scrollIntoView({ block: "nearest" });
   };
 
-  const NonCommercial = () => (
-    <span className="ss-badge ss-badge-nc" title={t("APP.MODEL_SELECTION.NON_COMMERCIAL_HINT")}>
-      {t("APP.MODEL_SELECTION.NON_COMMERCIAL")}
-    </span>
-  );
-
   const option = (id: string) => {
     const known = isBuiltInModel(id);
     const inUse = id === selectedModelId;
     return (
+      // biome-ignore lint/a11y/useKeyWithClickEvents: the listbox handles the keys (arrows, Home, End, Enter)
       <div
         key={id}
         role="option"
@@ -195,6 +205,7 @@ const SelectModelDialog = () => {
       >
         <DialogBody className="flex flex-1 flex-col overflow-x-hidden md:overflow-visible">
           <div className="grid gap-5 md:min-h-0 md:flex-1 md:grid-cols-[19rem_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]">
+            {/* biome-ignore lint/a11y/useSemanticElements: a listbox of cards, which a <select> cannot show */}
             <div
               ref={listRef}
               role="listbox"
@@ -204,6 +215,7 @@ const SelectModelDialog = () => {
             >
               {builtIn.map(option)}
               {customModelIds.length > 0 && (
+                // biome-ignore lint/a11y/useSemanticElements: a group of listbox options; a fieldset would break the listbox
                 <div role="group" aria-labelledby="ss-custom-models" className="mt-3 flex flex-col gap-1.5">
                   <p id="ss-custom-models" className="step-heading px-1">
                     {t("APP.MODEL_SELECTION.IMPORTED_CUSTOM_MODELS")}

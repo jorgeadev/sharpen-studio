@@ -1,7 +1,4 @@
-export default function getDirectoryFromPath(
-  filePath: string,
-  popFileName: boolean = true,
-): string {
+export default function getDirectoryFromPath(filePath: string, popFileName: boolean = true): string {
   // Define the path separator based on the operating system
   const separator = filePath.includes("/") ? "/" : "\\";
 

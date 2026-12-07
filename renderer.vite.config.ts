@@ -2,11 +2,12 @@
  * The UI's Vite settings: Tauri runs `vite --config renderer.vite.config.ts`
  * to serve and build the UI.
  */
-import { defineConfig, type UserConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import tsconfigPaths from "vite-tsconfig-paths";
+
+import { resolve } from "node:path";
 import tailwindcss from "@tailwindcss/vite";
-import { resolve } from "path";
+import react from "@vitejs/plugin-react";
+import { defineConfig, type UserConfig } from "vite";
+import tsconfigPaths from "vite-tsconfig-paths";
 
 export const rendererConfig: UserConfig = {
   root: ".",
@@ -36,14 +37,7 @@ export default defineConfig({
       // The UI is served from the repo root, so keep the watcher off the
       // Rust side: Cargo writes src-tauri/target while the dev server runs,
       // and Windows locks the .exe being written (EBUSY crashes the watcher).
-      ignored: [
-        "**/src-tauri/**",
-        "**/renderer/out/**",
-        "**/resources/**",
-        "**/bench/**",
-        "**/docs/**",
-        "**/dist/**",
-      ],
+      ignored: ["**/src-tauri/**", "**/renderer/out/**", "**/resources/**", "**/bench/**", "**/docs/**", "**/dist/**"],
     },
   },
 });

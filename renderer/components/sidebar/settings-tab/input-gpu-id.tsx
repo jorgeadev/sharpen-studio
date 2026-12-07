@@ -1,8 +1,7 @@
-import { translationAtom } from "@/atoms/translations-atom";
 import { useAtomValue } from "jotai";
-import React from "react";
-import { api } from "@/lib/api";
+import { translationAtom } from "@/atoms/translations-atom";
 import useGpuCheck from "@/components/hooks/use-gpu-check";
+import { api } from "@/lib/api";
 import { SettingRow } from "./setting-row";
 
 type GpuIdInputProps = {
@@ -38,7 +37,9 @@ export function InputGpuId({ gpuId, handleGpuIdChange }) {
           ))}
         </ul>
       ) : (
-        api.platform === "win" && <p className="ss-row-description">{t("SETTINGS.GPU_ID_INPUT.ADDITIONAL_DESCRIPTION")}</p>
+        api.platform === "win" && (
+          <p className="ss-row-description">{t("SETTINGS.GPU_ID_INPUT.ADDITIONAL_DESCRIPTION")}</p>
+        )
       )}
     </SettingRow>
   );

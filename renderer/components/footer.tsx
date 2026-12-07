@@ -1,6 +1,5 @@
-import { translationAtom } from "@/atoms/translations-atom";
 import { useAtomValue } from "jotai";
-import React from "react";
+import { translationAtom } from "@/atoms/translations-atom";
 
 const REPO_URL = "https://github.com/jorgeadev/sharpen-studio";
 
@@ -16,6 +15,7 @@ function Footer() {
           className="hover:text-base-content underline underline-offset-2"
           href={REPO_URL}
           target="_blank"
+          rel="noopener"
         >
           {t("FOOTER.SOURCE_CODE")}
         </a>{" "}
@@ -24,6 +24,7 @@ function Footer() {
           className="hover:text-base-content underline underline-offset-2"
           href={`${REPO_URL}/blob/main/LICENSE`}
           target="_blank"
+          rel="noopener"
         >
           AGPL-3.0
         </a>
@@ -34,6 +35,7 @@ function Footer() {
           className="hover:text-base-content underline underline-offset-2"
           href="https://github.com/upscayl/upscayl"
           target="_blank"
+          rel="noopener"
         >
           Upscayl
         </a>{" "}

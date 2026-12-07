@@ -1,9 +1,8 @@
-import React from "react";
 import { useAtomValue } from "jotai";
 import { translationAtom } from "@/atoms/translations-atom";
 import { Button } from "@/components/sharpen/controls";
-import { api } from "@/lib/api";
 import { toast } from "@/components/sharpen/glass";
+import { api } from "@/lib/api";
 import { SettingRow } from "./setting-row";
 
 type CustomModelsFolderSelectProps = {
@@ -11,10 +10,7 @@ type CustomModelsFolderSelectProps = {
   setCustomModelsPath: (arg: string) => void;
 };
 
-export function CustomModelsFolderSelect({
-  customModelsPath,
-  setCustomModelsPath,
-}: CustomModelsFolderSelectProps) {
+export function CustomModelsFolderSelect({ customModelsPath, setCustomModelsPath }: CustomModelsFolderSelectProps) {
   const t = useAtomValue(translationAtom);
 
   return (
@@ -23,7 +19,12 @@ export function CustomModelsFolderSelect({
       description={
         <>
           {t("SETTINGS.CUSTOM_MODELS.DESCRIPTION")}{" "}
-          <a href="https://github.com/upscayl/custom-models/blob/main/README.md" className="ss-link" target="_blank">
+          <a
+            href="https://github.com/upscayl/custom-models/blob/main/README.md"
+            className="ss-link"
+            target="_blank"
+            rel="noopener"
+          >
             {t("SETTINGS.CUSTOM_MODELS.LINK_TITLE")}
           </a>
         </>

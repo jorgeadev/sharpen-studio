@@ -3,12 +3,13 @@
  * Call sites use these, never the kit directly, so the look (amber accent,
  * dark glass) lives in one place and a kit update touches only this file.
  */
-import { GlassButton, type GlassButtonProps } from "@/components/liquid-glass/glass-button";
+
+import { useLayoutEffect, useRef, useState } from "react";
 import Checkbox from "@/components/liquid-glass/controls/Checkbox";
 import RangeSlider from "@/components/liquid-glass/controls/RangeSlider";
 import Switch from "@/components/liquid-glass/controls/Switch";
+import { GlassButton, type GlassButtonProps } from "@/components/liquid-glass/glass-button";
 import { GlassSelect, type GlassSelectOption } from "@/components/liquid-glass/glass-select";
-import { useLayoutEffect, useRef, useState } from "react";
 
 /**
  * The kit's controls keep their own copy of the value and only resync when the
@@ -88,7 +89,16 @@ export function Toggle({ checked, onChange, disabled, label }: ToggleProps) {
   const ref = useAccessibleName(label, [revision]);
   return (
     <span className="ss-toggle inline-flex" ref={ref}>
-      <Switch key={revision} label="" checked={checked} onChange={handle} disabled={disabled} color={AMBER} theme="dark" size="sm" />
+      <Switch
+        key={revision}
+        label=""
+        checked={checked}
+        onChange={handle}
+        disabled={disabled}
+        color={AMBER}
+        theme="dark"
+        size="sm"
+      />
     </span>
   );
 }
@@ -105,7 +115,16 @@ export function CheckBox({ checked, onChange, disabled, label }: CheckBoxProps) 
   const ref = useAccessibleName(label, [revision]);
   return (
     <span className="inline-flex" ref={ref}>
-      <Checkbox key={revision} label="" checked={checked} onChange={handle} disabled={disabled} color={AMBER} theme="dark" size="sm" />
+      <Checkbox
+        key={revision}
+        label=""
+        checked={checked}
+        onChange={handle}
+        disabled={disabled}
+        color={AMBER}
+        theme="dark"
+        size="sm"
+      />
     </span>
   );
 }
@@ -170,7 +189,16 @@ type SelectProps = {
  * glass. Fills its row; caption and size match the sidebar (globals.css,
  * `.ss-select`).
  */
-export function Select({ label, hideLabel = false, options, value, onChange, placeholder, disabled, className = "" }: SelectProps) {
+export function Select({
+  label,
+  hideLabel = false,
+  options,
+  value,
+  onChange,
+  placeholder,
+  disabled,
+  className = "",
+}: SelectProps) {
   return (
     <GlassSelect
       label={label}

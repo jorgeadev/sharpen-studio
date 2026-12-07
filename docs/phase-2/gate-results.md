@@ -9,23 +9,23 @@ script's header).
 
 Phase 2's three "done when" criteria are met, with one engine finding below.
 
-| Check | Result |
-| --- | --- |
-| 10-image set vs the Phase 1 baseline (70 runs, 7 models) | 69 of 70 byte-identical; the 70th is engine nondeterminism, see below |
-| 200-image batch | 200 of 200 written in 182 s; no hang (longest gap between events 0.8 s); app memory 43 → 44 MB, WebView 1429 → 1436 MB; no engine left running |
-| Stop right after a batch starts | stopped in 6 ms |
-| Stop mid-image (6 of 12) | stopped in 252 ms, no later image started |
-| Stop on the last image | stopped in 5 ms; the half-written image was removed |
-| Stop during double upscale pass 2 | stopped in 108 ms |
-| Stop a single image | stopped in 221 ms |
-| A job after all those stops | runs normally |
-| Double upscale | two passes, 96 px → 1536 px (16×) |
-| Custom models | folder listed; the copied lite model gives the lite model's exact output |
-| Paste | saved byte-identical, including a non-ASCII name; a path in the name is refused |
-| Metadata copy | EXIF (camera make and model) copied to the output |
-| Bad GPU ID | "No usable GPU was found…" |
-| Second job while one runs | refused: "An upscale is already running…" |
-| Stop button in the UI | overlay closes, engine stops, no output written |
+| Check                                                    | Result                                                                                                                                         |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| 10-image set vs the Phase 1 baseline (70 runs, 7 models) | 69 of 70 byte-identical; the 70th is engine nondeterminism, see below                                                                          |
+| 200-image batch                                          | 200 of 200 written in 182 s; no hang (longest gap between events 0.8 s); app memory 43 → 44 MB, WebView 1429 → 1436 MB; no engine left running |
+| Stop right after a batch starts                          | stopped in 6 ms                                                                                                                                |
+| Stop mid-image (6 of 12)                                 | stopped in 252 ms, no later image started                                                                                                      |
+| Stop on the last image                                   | stopped in 5 ms; the half-written image was removed                                                                                            |
+| Stop during double upscale pass 2                        | stopped in 108 ms                                                                                                                              |
+| Stop a single image                                      | stopped in 221 ms                                                                                                                              |
+| A job after all those stops                              | runs normally                                                                                                                                  |
+| Double upscale                                           | two passes, 96 px → 1536 px (16×)                                                                                                              |
+| Custom models                                            | folder listed; the copied lite model gives the lite model's exact output                                                                       |
+| Paste                                                    | saved byte-identical, including a non-ASCII name; a path in the name is refused                                                                |
+| Metadata copy                                            | EXIF (camera make and model) copied to the output                                                                                              |
+| Bad GPU ID                                               | "No usable GPU was found…"                                                                                                                     |
+| Second job while one runs                                | refused: "An upscale is already running…"                                                                                                      |
+| Stop button in the UI                                    | overlay closes, engine stops, no output written                                                                                                |
 
 ## Finding: the engine is not deterministic with automatic tile size
 

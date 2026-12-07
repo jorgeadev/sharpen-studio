@@ -98,11 +98,20 @@ export class Pyramid {
             const sw = Math.min(TILE * factor, full.width - sx);
             const sh = Math.min(TILE * factor, full.height - sy);
             tiles.push(
-              await createImageBitmap(full, sx, sy, sw, sh, factor === 1 ? {} : {
-                resizeWidth: Math.max(1, Math.round(sw / factor)),
-                resizeHeight: Math.max(1, Math.round(sh / factor)),
-                resizeQuality: "high",
-              }),
+              await createImageBitmap(
+                full,
+                sx,
+                sy,
+                sw,
+                sh,
+                factor === 1
+                  ? {}
+                  : {
+                      resizeWidth: Math.max(1, Math.round(sw / factor)),
+                      resizeHeight: Math.max(1, Math.round(sh / factor)),
+                      resizeQuality: "high",
+                    },
+              ),
             );
           }
         }
@@ -221,7 +230,11 @@ async function decode(url: string, signal: AbortSignal): Promise<ImageBitmap> {
  * component unmounts. `version` changes whenever a finer level becomes ready, to redraw.
  */
 export function usePyramid(url: string) {
-  const [state, setState] = useState<{ pyramid: Pyramid | null; version: number; error: unknown }>({ pyramid: null, version: 0, error: null });
+  const [state, setState] = useState<{ pyramid: Pyramid | null; version: number; error: unknown }>({
+    pyramid: null,
+    version: 0,
+    error: null,
+  });
   useEffect(() => {
     if (!url) return;
     const abort = new AbortController();

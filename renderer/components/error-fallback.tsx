@@ -1,6 +1,6 @@
-import { ResetSettingsButton } from "@/components/sidebar/settings-tab/reset-settings-button";
 import { SkullIcon } from "lucide-react";
-import { FallbackProps } from "react-error-boundary";
+import type { FallbackProps } from "react-error-boundary";
+import { ResetSettingsButton } from "@/components/sidebar/settings-tab/reset-settings-button";
 
 function ErrorFallback({ error }: FallbackProps) {
   const message = error instanceof Error ? error.message : undefined;
@@ -9,13 +9,10 @@ function ErrorFallback({ error }: FallbackProps) {
       <div className="flex flex-col items-center justify-center gap-2">
         <SkullIcon className="h-10 w-10" />
         <p className="max-w-lg text-center text-lg font-semibold text-balance">
-          {message
-            ? `An error "${message}" occurred in the app.`
-            : "An error occurred in the app."}{" "}
+          {message ? `An error "${message}" occurred in the app.` : "An error occurred in the app."}{" "}
         </p>
         <p className="mb-2 max-w-sm text-center text-balance">
-          Please check the console for more information by pressing F12 or
-          Ctrl/⌘+Option+I.
+          Please check the console for more information by pressing F12 or Ctrl/⌘+Option+I.
         </p>
         <ResetSettingsButton hideLabel />
       </div>

@@ -1,7 +1,8 @@
-import React, { useEffect, useRef } from "react";
-import { fitIn, useCanvasSurface } from "./image-canvas";
+import type React from "react";
+import { useEffect, useRef } from "react";
 import { usePyramid } from "@/lib/image-pyramid";
 import useTranslation from "../hooks/use-translation";
+import { fitIn, useCanvasSurface } from "./image-canvas";
 
 /** The lens boxes' size in CSS px, and how much they enlarge the original. */
 const BOX = 192;
@@ -110,15 +111,25 @@ const LensViewer = ({
           {original.error ? t("APP.VIEWER.ERROR") : t("APP.VIEWER.LOADING")}
         </p>
       )}
-      <div ref={markRef} className="ss-lens-mark pointer-events-none absolute top-0 left-0" style={{ display: "none" }} />
+      <div
+        ref={markRef}
+        className="ss-lens-mark pointer-events-none absolute top-0 left-0"
+        style={{ display: "none" }}
+      />
       <div ref={popupRef} className="pointer-events-none absolute top-0 left-0 gap-2" style={{ display: "none" }}>
         {[
           [beforeRef, t("APP.SLIDER.ORIGINAL_TITLE")],
           [afterRef, t("APP.SLIDER.UPSCAYLED_TITLE")],
         ].map(([ref, label]) => (
           <figure key={label as string} className="ss-lens-box relative">
-            <canvas ref={ref as React.RefObject<HTMLCanvasElement>} style={{ width: BOX, height: BOX }} className="block" />
-            <figcaption className="ss-compare-label absolute bottom-2 left-1/2 -translate-x-1/2">{label as string}</figcaption>
+            <canvas
+              ref={ref as React.RefObject<HTMLCanvasElement>}
+              style={{ width: BOX, height: BOX }}
+              className="block"
+            />
+            <figcaption className="ss-compare-label absolute bottom-2 left-1/2 -translate-x-1/2">
+              {label as string}
+            </figcaption>
           </figure>
         ))}
       </div>

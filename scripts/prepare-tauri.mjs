@@ -12,6 +12,6 @@ const to = join(dir, "upscayl-bin-x86_64-pc-windows-msvc.exe");
 
 mkdirSync(dir, { recursive: true });
 if (!existsSync(to) || statSync(to).mtimeMs < statSync(from).mtimeMs) {
-  copyFileSync(from, to);
-  console.log("engine copied to src-tauri/binaries");
+	copyFileSync(from, to);
+	console.log("engine copied to src-tauri/binaries");
 }

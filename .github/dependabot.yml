@@ -1,11 +1,11 @@
 # Keeps the SHA-pinned GitHub Actions up to date (PRs into develop).
 version: 2
 updates:
-  - package-ecosystem: github-actions
-    directory: /
-    target-branch: develop
-    schedule:
-      interval: weekly
-    groups:
-      actions:
-        patterns: ["*"]
+    - package-ecosystem: github-actions
+      directory: /
+      target-branch: develop
+      schedule:
+          interval: weekly
+      groups:
+          actions:
+              patterns: ["*"]

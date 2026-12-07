@@ -6,61 +6,61 @@ const repo = "https://github.com/jorgeadev/sharpen-studio";
 const releases = `${repo}/releases`;
 
 const features = [
-  {
-    title: "Runs on your PC",
-    body: "Images never leave your computer. No account, no upload, no cloud, no telemetry.",
-  },
-  {
-    title: "Uses your graphics card",
-    body: "Real-ESRGAN models on Vulkan: NVIDIA, AMD and Intel GPUs all work, no CUDA needed.",
-  },
-  {
-    title: "Batch a whole folder",
-    body: "Queue hundreds of images, watch each one finish, stop any time and open the results.",
-  },
-  {
-    title: "Compare before you keep",
-    body: "Slider and lens views that stay smooth on 16000 px results, with zoom and pan.",
-  },
-  {
-    title: "Double upscale",
-    body: "Run a result through the model again for up to 16× the original size.",
-  },
-  {
-    title: "Presets and formats",
-    body: "Save your model, scale and format as a preset. PNG, JPG or WebP, metadata kept.",
-  },
+	{
+		title: "Runs on your PC",
+		body: "Images never leave your computer. No account, no upload, no cloud, no telemetry.",
+	},
+	{
+		title: "Uses your graphics card",
+		body: "Real-ESRGAN models on Vulkan: NVIDIA, AMD and Intel GPUs all work, no CUDA needed.",
+	},
+	{
+		title: "Batch a whole folder",
+		body: "Queue hundreds of images, watch each one finish, stop any time and open the results.",
+	},
+	{
+		title: "Compare before you keep",
+		body: "Slider and lens views that stay smooth on 16000 px results, with zoom and pan.",
+	},
+	{
+		title: "Double upscale",
+		body: "Run a result through the model again for up to 16× the original size.",
+	},
+	{
+		title: "Presets and formats",
+		body: "Save your model, scale and format as a preset. PNG, JPG or WebP, metadata kept.",
+	},
 ];
 
 const models = [
-  { id: "upscayl-standard-4x", name: "Upscayl Standard", tag: "All-round", body: "Suitable for most images." },
-  { id: "high-fidelity-4x", name: "High Fidelity", tag: "Realistic", body: "Realistic details and smooth textures." },
-  { id: "digital-art-4x", name: "Digital Art", tag: "Illustration", body: "For digital art and illustrations." },
-  { id: "remacri-4x", name: "Remacri", tag: "Photos", body: "Natural images with added sharpness.", nc: true },
+	{ id: "upscayl-standard-4x", name: "Upscayl Standard", tag: "All-round", body: "Suitable for most images." },
+	{ id: "high-fidelity-4x", name: "High Fidelity", tag: "Realistic", body: "Realistic details and smooth textures." },
+	{ id: "digital-art-4x", name: "Digital Art", tag: "Illustration", body: "For digital art and illustrations." },
+	{ id: "remacri-4x", name: "Remacri", tag: "Photos", body: "Natural images with added sharpness.", nc: true },
 ];
 const otherModels = ["Upscayl Lite (fastest)", "Ultramix", "Ultrasharp", "your own NCNN models"];
 
 const faq = [
-  {
-    q: "Is it free?",
-    a: "Yes. Sharpen Studio is free and open source under the AGPL-3.0 licence.",
-  },
-  {
-    q: "What do I need?",
-    a: "Windows 10 or 11 (64-bit) and a graphics card with Vulkan support, which is nearly every NVIDIA, AMD or Intel GPU from the last ten years.",
-  },
-  {
-    q: "Windows says the installer is from an unknown publisher.",
-    a: "The installer isn't code-signed yet. Choose “More info” then “Run anyway”. You can check the download against the SHA-256 on the release page.",
-  },
-  {
-    q: "Can I use the results commercially?",
-    a: "The app, yes. Three bundled models (Remacri, Ultramix and Ultrasharp) have non-commercial licences; the app marks them, so pick another model for paid work.",
-  },
-  {
-    q: "How is it related to Upscayl?",
-    a: "Sharpen Studio is a fork of Upscayl, rebuilt on Tauri for Windows with a new interface. The engine and several models come from the Upscayl project.",
-  },
+	{
+		q: "Is it free?",
+		a: "Yes. Sharpen Studio is free and open source under the AGPL-3.0 licence.",
+	},
+	{
+		q: "What do I need?",
+		a: "Windows 10 or 11 (64-bit) and a graphics card with Vulkan support, which is nearly every NVIDIA, AMD or Intel GPU from the last ten years.",
+	},
+	{
+		q: "Windows says the installer is from an unknown publisher.",
+		a: "The installer isn't code-signed yet. Choose “More info” then “Run anyway”. You can check the download against the SHA-256 on the release page.",
+	},
+	{
+		q: "Can I use the results commercially?",
+		a: "The app, yes. Three bundled models (Remacri, Ultramix and Ultrasharp) have non-commercial licences; the app marks them, so pick another model for paid work.",
+	},
+	{
+		q: "How is it related to Upscayl?",
+		a: "Sharpen Studio is a fork of Upscayl, rebuilt on Tauri for Windows with a new interface. The engine and several models come from the Upscayl project.",
+	},
 ];
 ---
 

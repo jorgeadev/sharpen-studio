@@ -183,17 +183,7 @@ export class Pyramid {
 				const dy0 = Math.round(dst.y + (iy - src.y) * ky);
 				const dx1 = Math.round(dst.x + (ix + iw - src.x) * kx);
 				const dy1 = Math.round(dst.y + (iy + ih - src.y) * ky);
-				ctx.drawImage(
-					tile,
-					(ix - tx) / level.factor,
-					(iy - ty) / level.factor,
-					iw / level.factor,
-					ih / level.factor,
-					dx0,
-					dy0,
-					dx1 - dx0,
-					dy1 - dy0,
-				);
+				ctx.drawImage(tile, (ix - tx) / level.factor, (iy - ty) / level.factor, iw / level.factor, ih / level.factor, dx0, dy0, dx1 - dx0, dy1 - dy0);
 			}
 		}
 	}

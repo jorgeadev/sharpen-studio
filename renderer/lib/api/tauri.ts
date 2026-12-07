@@ -22,8 +22,7 @@ type Handler = (payload: unknown) => void;
 
 export function createTauriBackend(): Backend {
 	const handlers = new Map<string, Set<Handler>>();
-	const emit = <E extends keyof BackendEvents>(event: E, payload?: BackendEvents[E]) =>
-		handlers.get(event)?.forEach((h) => h(payload));
+	const emit = <E extends keyof BackendEvents>(event: E, payload?: BackendEvents[E]) => handlers.get(event)?.forEach((h) => h(payload));
 
 	// Links with target=_blank would open inside the app window; send every
 	// http(s) link to the user's browser instead.
@@ -125,9 +124,7 @@ export function createTauriBackend(): Backend {
 		updates: {
 			check: () => invoke<UpdateInfo | null>("check_update"),
 			install: async (onProgress) => {
-				const unlisten = await listen<{ downloaded: number; total: number | null }>("update-progress", (e) =>
-					onProgress(e.payload.downloaded, e.payload.total),
-				);
+				const unlisten = await listen<{ downloaded: number; total: number | null }>("update-progress", (e) => onProgress(e.payload.downloaded, e.payload.total));
 				try {
 					await invoke("install_update");
 				} finally {

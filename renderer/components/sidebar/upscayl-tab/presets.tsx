@@ -3,14 +3,7 @@ import { useAtom, useAtomValue } from "jotai";
 import { useMemo, useState } from "react";
 import { customModelIdsAtom } from "@/atoms/models-list-atom";
 import { PRESET_NAME_MAX, type Preset, presetsAtom } from "@/atoms/presets-atom";
-import {
-	compressionAtom,
-	rememberOutputFolderAtom,
-	savedOutputPathAtom,
-	saveImageAsAtom,
-	scaleAtom,
-	selectedModelIdAtom,
-} from "@/atoms/user-settings-atom";
+import { compressionAtom, rememberOutputFolderAtom, savedOutputPathAtom, saveImageAsAtom, scaleAtom, selectedModelIdAtom } from "@/atoms/user-settings-atom";
 import useTranslation from "@/components/hooks/use-translation";
 import { Button, Select } from "@/components/sharpen/controls";
 import { toast } from "@/components/sharpen/glass";
@@ -149,12 +142,7 @@ export function Presets() {
 						]}
 					/>
 					{active ? (
-						<Button
-							size="sm"
-							variant="ghost"
-							onClick={() => remove(active)}
-							aria-label={t("APP.PRESETS.DELETE_LABEL", { name: active.name })}
-						>
+						<Button size="sm" variant="ghost" onClick={() => remove(active)} aria-label={t("APP.PRESETS.DELETE_LABEL", { name: active.name })}>
 							{t("APP.PRESETS.DELETE")}
 						</Button>
 					) : (

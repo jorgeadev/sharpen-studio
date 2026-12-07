@@ -30,21 +30,11 @@ const AutoUpdateToggle = () => {
 		<SettingRow
 			title={t("SETTINGS.AUTO_UPDATE.TITLE")}
 			description={t("SETTINGS.AUTO_UPDATE.DESCRIPTION")}
-			control={
-				<Toggle
-					label={t("SETTINGS.AUTO_UPDATE.TITLE")}
-					checked={autoUpdate}
-					onChange={() => setAutoUpdate((prev) => !prev)}
-				/>
-			}
+			control={<Toggle label={t("SETTINGS.AUTO_UPDATE.TITLE")} checked={autoUpdate} onChange={() => setAutoUpdate((prev) => !prev)} />}
 		>
 			{supported && (
 				<div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-					<Button
-						size="sm"
-						disabled={state.phase === "checking" || state.phase === "installing"}
-						onClick={() => void check()}
-					>
+					<Button size="sm" disabled={state.phase === "checking" || state.phase === "installing"} onClick={() => void check()}>
 						{t("UPDATES.CHECK_NOW")}
 					</Button>
 					{/* Always in the page, so screen readers hear each change. */}

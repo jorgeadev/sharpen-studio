@@ -37,14 +37,7 @@ export default defineConfig({
 			// The UI is served from the repo root, so keep the watcher off the
 			// Rust side: Cargo writes src-tauri/target while the dev server runs,
 			// and Windows locks the .exe being written (EBUSY crashes the watcher).
-			ignored: [
-				"**/src-tauri/**",
-				"**/renderer/out/**",
-				"**/resources/**",
-				"**/bench/**",
-				"**/docs/**",
-				"**/dist/**",
-			],
+			ignored: ["**/src-tauri/**", "**/renderer/out/**", "**/resources/**", "**/bench/**", "**/docs/**", "**/dist/**"],
 		},
 	},
 });

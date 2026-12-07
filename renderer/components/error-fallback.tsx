@@ -11,9 +11,7 @@ function ErrorFallback({ error }: FallbackProps) {
 				<p className="max-w-lg text-center text-lg font-semibold text-balance">
 					{message ? `An error "${message}" occurred in the app.` : "An error occurred in the app."}{" "}
 				</p>
-				<p className="mb-2 max-w-sm text-center text-balance">
-					Please check the console for more information by pressing F12 or Ctrl/⌘+Option+I.
-				</p>
+				<p className="mb-2 max-w-sm text-center text-balance">Please check the console for more information by pressing F12 or Ctrl/⌘+Option+I.</p>
 				<ResetSettingsButton hideLabel />
 			</div>
 		</div>

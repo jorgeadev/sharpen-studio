@@ -50,9 +50,7 @@ export default function useUpdates() {
 			if (!updates) return;
 			setState({ phase: "installing", info, percent: null });
 			try {
-				await updates.install((done, total) =>
-					setState({ phase: "installing", info, percent: total ? Math.round((done / total) * 100) : null }),
-				);
+				await updates.install((done, total) => setState({ phase: "installing", info, percent: total ? Math.round((done / total) * 100) : null }));
 			} catch (e) {
 				setState({ phase: "error", message: String(e), info });
 			}

@@ -18,31 +18,17 @@ export function InputGpuId({ gpuId, handleGpuIdChange }) {
 		<SettingRow
 			title={<label htmlFor="gpu-id">{t("SETTINGS.GPU_ID_INPUT.TITLE")}</label>}
 			description={t("SETTINGS.GPU_ID_INPUT.DESCRIPTION")}
-			control={
-				<input
-					id="gpu-id"
-					type="text"
-					placeholder={t("SETTINGS.GPU_ID_INPUT.PLACEHOLDER")}
-					className="ss-input w-48"
-					value={gpuId}
-					onChange={handleGpuIdChange}
-				/>
-			}
+			control={<input id="gpu-id" type="text" placeholder={t("SETTINGS.GPU_ID_INPUT.PLACEHOLDER")} className="ss-input w-48" value={gpuId} onChange={handleGpuIdChange} />}
 		>
 			{devices.length > 0 ? (
 				// The GPUs the engine found, with the ID to type for each.
-				<ul
-					className="ss-mono text-base-content/70 text-[11.5px]"
-					aria-label={t("SETTINGS.GPU_ID_INPUT.DEVICES")}
-				>
+				<ul className="ss-mono text-base-content/70 text-[11.5px]" aria-label={t("SETTINGS.GPU_ID_INPUT.DEVICES")}>
 					{devices.map((d) => (
 						<li key={d}>{d}</li>
 					))}
 				</ul>
 			) : (
-				api.platform === "win" && (
-					<p className="ss-row-description">{t("SETTINGS.GPU_ID_INPUT.ADDITIONAL_DESCRIPTION")}</p>
-				)
+				api.platform === "win" && <p className="ss-row-description">{t("SETTINGS.GPU_ID_INPUT.ADDITIONAL_DESCRIPTION")}</p>
 			)}
 		</SettingRow>
 	);

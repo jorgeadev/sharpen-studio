@@ -42,12 +42,7 @@ export type ButtonProps = Omit<GlassButtonProps, "material" | "size" | "tint"> &
 };
 
 export function Button({ variant = "default", size = "md", className = "", ...props }: ButtonProps) {
-	const look =
-		variant === "primary"
-			? "ss-btn ss-btn-primary bg-[#e2b269] text-[#191307]"
-			: variant === "ghost"
-				? "ss-btn ss-btn-ghost"
-				: "ss-btn";
+	const look = variant === "primary" ? "ss-btn ss-btn-primary bg-[#e2b269] text-[#191307]" : variant === "ghost" ? "ss-btn ss-btn-ghost" : "ss-btn";
 	return (
 		<GlassButton
 			material={variant === "primary" ? "tinted" : "clear"}
@@ -68,9 +63,7 @@ export function Button({ variant = "default", size = "md", className = "", ...pr
 function useAccessibleName(label: string, deps: unknown[]) {
 	const ref = useRef<HTMLSpanElement & HTMLDivElement>(null);
 	useLayoutEffect(() => {
-		ref.current
-			?.querySelectorAll("[role=switch], [role=checkbox], [role=slider]")
-			.forEach((el) => el.setAttribute("aria-label", label));
+		ref.current?.querySelectorAll("[role=switch], [role=checkbox], [role=slider]").forEach((el) => el.setAttribute("aria-label", label));
 	}, [label, ...deps]);
 	return ref;
 }
@@ -89,16 +82,7 @@ export function Toggle({ checked, onChange, disabled, label }: ToggleProps) {
 	const ref = useAccessibleName(label, [revision]);
 	return (
 		<span className="ss-toggle inline-flex" ref={ref}>
-			<Switch
-				key={revision}
-				label=""
-				checked={checked}
-				onChange={handle}
-				disabled={disabled}
-				color={AMBER}
-				theme="dark"
-				size="sm"
-			/>
+			<Switch key={revision} label="" checked={checked} onChange={handle} disabled={disabled} color={AMBER} theme="dark" size="sm" />
 		</span>
 	);
 }
@@ -115,16 +99,7 @@ export function CheckBox({ checked, onChange, disabled, label }: CheckBoxProps) 
 	const ref = useAccessibleName(label, [revision]);
 	return (
 		<span className="inline-flex" ref={ref}>
-			<Checkbox
-				key={revision}
-				label=""
-				checked={checked}
-				onChange={handle}
-				disabled={disabled}
-				color={AMBER}
-				theme="dark"
-				size="sm"
-			/>
+			<Checkbox key={revision} label="" checked={checked} onChange={handle} disabled={disabled} color={AMBER} theme="dark" size="sm" />
 		</span>
 	);
 }
@@ -189,16 +164,7 @@ type SelectProps = {
  * glass. Fills its row; caption and size match the sidebar (globals.css,
  * `.ss-select`).
  */
-export function Select({
-	label,
-	hideLabel = false,
-	options,
-	value,
-	onChange,
-	placeholder,
-	disabled,
-	className = "",
-}: SelectProps) {
+export function Select({ label, hideLabel = false, options, value, onChange, placeholder, disabled, className = "" }: SelectProps) {
 	return (
 		<GlassSelect
 			label={label}

@@ -3,14 +3,7 @@ import { Cpu, ImageDown, Info, LifeBuoy, RefreshCw, SlidersHorizontal, SwatchBoo
 import React, { useEffect, useRef, useState } from "react";
 import { logAtom } from "@/atoms/log-atom";
 import { settingsSectionAtom } from "@/atoms/ui-atom";
-import {
-	batchModeAtom,
-	compressionAtom,
-	customModelsPathAtom,
-	gpuIdAtom,
-	saveImageAsAtom,
-	scaleAtom,
-} from "@/atoms/user-settings-atom";
+import { batchModeAtom, compressionAtom, customModelsPathAtom, gpuIdAtom, saveImageAsAtom, scaleAtom } from "@/atoms/user-settings-atom";
 import useTranslation from "@/components/hooks/use-translation";
 import { Button } from "@/components/sharpen/controls";
 import { buildDiagnostics } from "@/lib/diagnostics";
@@ -57,10 +50,7 @@ export function SettingsNav() {
 	const t = useTranslation();
 	const [active, setActive] = useAtom(settingsSectionAtom);
 	return (
-		<nav
-			aria-label={t("SETTINGS.SECTIONS.NAV")}
-			className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-3"
-		>
+		<nav aria-label={t("SETTINGS.SECTIONS.NAV")} className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-3">
 			{SETTINGS_SECTIONS.map(({ id, key, Icon }) => (
 				<button
 					key={id}
@@ -107,8 +97,7 @@ export function SettingsPage() {
 				if (el && el.getBoundingClientRect().top <= top) current = id;
 			}
 			// At the very bottom, the last section (it may be too short to reach the top).
-			if (root.scrollTop + root.clientHeight >= root.scrollHeight - 2)
-				current = SETTINGS_SECTIONS[SETTINGS_SECTIONS.length - 1].id;
+			if (root.scrollTop + root.clientHeight >= root.scrollHeight - 2) current = SETTINGS_SECTIONS[SETTINGS_SECTIONS.length - 1].id;
 			setActive(current);
 		};
 		update();
@@ -145,21 +134,11 @@ export function SettingsPage() {
 				</SettingsSection>
 
 				<SettingsSection {...section("OUTPUT")}>
-					<SelectImageFormat
-						batchMode={batchMode}
-						saveImageAs={saveImageAs}
-						setExportType={(f: ImageFormat) => setSaveImageAs(f)}
-					/>
-					<CopyMetadataToggle
-						saveImageAs={saveImageAs}
-						setExportType={(f: ImageFormat) => setSaveImageAs(f)}
-					/>
+					<SelectImageFormat batchMode={batchMode} saveImageAs={saveImageAs} setExportType={(f: ImageFormat) => setSaveImageAs(f)} />
+					<CopyMetadataToggle saveImageAs={saveImageAs} setExportType={(f: ImageFormat) => setSaveImageAs(f)} />
 					<SelectImageScale scale={scale} setScale={setScale} />
 					<InputCustomResolution />
-					<InputCompression
-						compression={compression}
-						handleCompressionChange={(value: number) => setCompression(value)}
-					/>
+					<InputCompression compression={compression} handleCompressionChange={(value: number) => setCompression(value)} />
 					<SaveOutputFolderToggle />
 					<OverwriteToggle />
 				</SettingsSection>
@@ -177,10 +156,7 @@ export function SettingsPage() {
 				</SettingsSection>
 
 				<SettingsSection {...section("MODELS")}>
-					<CustomModelsFolderSelect
-						customModelsPath={customModelsPath}
-						setCustomModelsPath={setCustomModelsPath}
-					/>
+					<CustomModelsFolderSelect customModelsPath={customModelsPath} setCustomModelsPath={setCustomModelsPath} />
 				</SettingsSection>
 
 				<SettingsSection {...section("UPDATES")}>
@@ -188,17 +164,10 @@ export function SettingsPage() {
 				</SettingsSection>
 
 				<SettingsSection {...section("HELP")}>
-					<SettingRow
-						title={t("SETTINGS.SUPPORT.TITLE")}
-						description={t("SETTINGS.SUPPORT.DIAGNOSTICS_NOTE")}
-					>
+					<SettingRow title={t("SETTINGS.SUPPORT.TITLE")} description={t("SETTINGS.SUPPORT.DIAGNOSTICS_NOTE")}>
 						<div className="flex flex-wrap gap-2">
 							<Button size="sm" asChild>
-								<a
-									href="https://github.com/jorgeadev/sharpen-studio/issues"
-									target="_blank"
-									rel="noreferrer"
-								>
+								<a href="https://github.com/jorgeadev/sharpen-studio/issues" target="_blank" rel="noreferrer">
 									{t("SETTINGS.SUPPORT.DOCS_BUTTON_TITLE")}
 								</a>
 							</Button>
@@ -210,9 +179,7 @@ export function SettingsPage() {
 									setTimeout(() => setDiagnosticsCopied(false), 2000);
 								}}
 							>
-								{diagnosticsCopied
-									? t("SETTINGS.SUPPORT.DIAGNOSTICS_COPIED")
-									: t("SETTINGS.SUPPORT.DIAGNOSTICS_BUTTON_TITLE")}
+								{diagnosticsCopied ? t("SETTINGS.SUPPORT.DIAGNOSTICS_COPIED") : t("SETTINGS.SUPPORT.DIAGNOSTICS_BUTTON_TITLE")}
 							</Button>
 						</div>
 					</SettingRow>

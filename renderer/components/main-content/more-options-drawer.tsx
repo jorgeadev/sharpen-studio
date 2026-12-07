@@ -20,8 +20,7 @@ const formatDuration = (seconds: number): string => {
 };
 
 /** "Dec 6, 2026, 4:05 AM" in the interface's language; a dash before the first upscale. */
-const formatDate = (time: number, language: string): string =>
-	time ? new Date(time).toLocaleString(language, { dateStyle: "medium", timeStyle: "short" }) : "—";
+const formatDate = (time: number, language: string): string => (time ? new Date(time).toLocaleString(language, { dateStyle: "medium", timeStyle: "short" }) : "—");
 
 function Stat({ label, value, wide = false }: { label: string; value: string | number; wide?: boolean }) {
 	return (
@@ -66,11 +65,7 @@ const MoreOptionsDrawer = ({ resetImagePaths }: { resetImagePaths: () => void })
 			</EdgeTab>
 
 			{/* Closed, it is off screen: keep it out of the Tab order too. */}
-			<div
-				id="more-options"
-				className="flex h-full flex-col gap-7 overflow-y-auto p-6"
-				inert={!openSidebar || undefined}
-			>
+			<div id="more-options" className="flex h-full flex-col gap-7 overflow-y-auto p-6" inert={!openSidebar || undefined}>
 				<section className="flex flex-col gap-3">
 					<p className="ss-caption">{t("APP.MORE_OPTIONS_DRAWER.VIEW_TITLE")}</p>
 					<GlassTabs
@@ -93,31 +88,12 @@ const MoreOptionsDrawer = ({ resetImagePaths }: { resetImagePaths: () => void })
 					<p className="ss-caption">{t("APP.MORE_OPTIONS_DRAWER.STATS_TITLE")}</p>
 					<dl className="ss-stats">
 						<Stat label={t("APP.MORE_OPTIONS_DRAWER.TOTAL_UPSCAYLS")} value={userStats.totalUpscayls} />
-						<Stat
-							label={t("APP.MORE_OPTIONS_DRAWER.TOTAL_IMAGE_UPSCAYLS")}
-							value={userStats.imageUpscayls}
-						/>
-						<Stat
-							label={t("APP.MORE_OPTIONS_DRAWER.TOTAL_BATCH_UPSCAYLS")}
-							value={userStats.batchUpscayls}
-						/>
-						<Stat
-							label={t("APP.MORE_OPTIONS_DRAWER.TOTAL_DOUBLE_UPSCAYLS")}
-							value={userStats.doubleUpscayls}
-						/>
-						<Stat
-							label={t("APP.MORE_OPTIONS_DRAWER.AVERAGE_UPSCAYL_TIME")}
-							value={formatDuration(userStats.averageUpscaylTime / 1000)}
-						/>
-						<Stat
-							label={t("APP.MORE_OPTIONS_DRAWER.LAST_UPSCAYL_DURATION")}
-							value={formatDuration(userStats.lastUpscaylDuration / 1000)}
-						/>
-						<Stat
-							wide
-							label={t("APP.MORE_OPTIONS_DRAWER.LAST_USED_AT")}
-							value={formatDate(userStats.lastUsedAt, language)}
-						/>
+						<Stat label={t("APP.MORE_OPTIONS_DRAWER.TOTAL_IMAGE_UPSCAYLS")} value={userStats.imageUpscayls} />
+						<Stat label={t("APP.MORE_OPTIONS_DRAWER.TOTAL_BATCH_UPSCAYLS")} value={userStats.batchUpscayls} />
+						<Stat label={t("APP.MORE_OPTIONS_DRAWER.TOTAL_DOUBLE_UPSCAYLS")} value={userStats.doubleUpscayls} />
+						<Stat label={t("APP.MORE_OPTIONS_DRAWER.AVERAGE_UPSCAYL_TIME")} value={formatDuration(userStats.averageUpscaylTime / 1000)} />
+						<Stat label={t("APP.MORE_OPTIONS_DRAWER.LAST_UPSCAYL_DURATION")} value={formatDuration(userStats.lastUpscaylDuration / 1000)} />
+						<Stat wide label={t("APP.MORE_OPTIONS_DRAWER.LAST_USED_AT")} value={formatDate(userStats.lastUsedAt, language)} />
 					</dl>
 				</section>
 			</div>

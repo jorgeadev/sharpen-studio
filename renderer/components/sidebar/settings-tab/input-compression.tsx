@@ -12,11 +12,7 @@ export function InputCompression({ compression, handleCompressionChange }: Compr
 	const t = useAtomValue(translationAtom);
 
 	return (
-		<SettingRow
-			title={t("SETTINGS.IMAGE_COMPRESSION.TITLE")}
-			value={`${compression}%`}
-			description={compression > 0 ? t("SETTINGS.IMAGE_COMPRESSION.DESCRIPTION") : undefined}
-		>
+		<SettingRow title={t("SETTINGS.IMAGE_COMPRESSION.TITLE")} value={`${compression}%`} description={compression > 0 ? t("SETTINGS.IMAGE_COMPRESSION.DESCRIPTION") : undefined}>
 			<Range
 				label={t("SETTINGS.IMAGE_COMPRESSION.TITLE", { compression: String(compression) })}
 				value={Number(compression)}

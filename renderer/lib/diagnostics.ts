@@ -33,9 +33,7 @@ function setting(key: string): string {
 function flatten(info: Record<string, unknown> | null): string[] {
 	if (!info) return ["(not available)"];
 	return Object.entries(info).flatMap(([key, value]) =>
-		value && typeof value === "object"
-			? Object.entries(value as Record<string, unknown>).map(([k, v]) => `${key}.${k}: ${v}`)
-			: [`${key}: ${value}`],
+		value && typeof value === "object" ? Object.entries(value as Record<string, unknown>).map(([k, v]) => `${key}.${k}: ${v}`) : [`${key}: ${value}`],
 	);
 }
 
@@ -44,10 +42,7 @@ function flatten(info: Record<string, unknown> | null): string[] {
  * recent log. It only goes to the clipboard; nothing is sent anywhere.
  */
 export async function buildDiagnostics(log: string[]): Promise<string> {
-	const [version, info] = await Promise.all([
-		api.getAppVersion().catch(() => null),
-		api.getSystemInfo().catch(() => null),
-	]);
+	const [version, info] = await Promise.all([api.getAppVersion().catch(() => null), api.getSystemInfo().catch(() => null)]);
 	const customModels = localStorage.getItem("customModelsPath");
 	return [
 		`Sharpen Studio ${version ?? "unknown"} (${api.kind})`,

@@ -15,10 +15,7 @@ type EdgeTabProps = ButtonHTMLAttributes<HTMLButtonElement> & {
  * A slim tab that hangs from a panel edge: the sidebar toggle and the view
  * options drawer. Hairline on three sides, open on the edge it hangs from.
  */
-export const EdgeTab = forwardRef<HTMLButtonElement, EdgeTabProps>(function EdgeTab(
-	{ edge, active, hint, className, children, ...rest },
-	ref,
-) {
+export const EdgeTab = forwardRef<HTMLButtonElement, EdgeTabProps>(function EdgeTab({ edge, active, hint, className, children, ...rest }, ref) {
 	return (
 		<button
 			ref={ref}

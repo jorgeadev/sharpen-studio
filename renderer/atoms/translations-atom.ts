@@ -46,8 +46,7 @@ export const translationAtom = atom((get) => {
 
 	return (key: NestedKeyOf<Translations>, params: Record<string, string> = {}): string => {
 		// Fall back to English, then to the key, when a locale lacks a string
-		const template =
-			getNestedTranslation(translations[locale], key) ?? getNestedTranslation(translations.en, key) ?? key;
+		const template = getNestedTranslation(translations[locale], key) ?? getNestedTranslation(translations.en, key) ?? key;
 
 		// Replace placeholders with parameters, e.g., {name} => John
 		return Object.keys(params).reduce((str, paramKey) => str.replace(`{${paramKey}}`, params[paramKey]), template);

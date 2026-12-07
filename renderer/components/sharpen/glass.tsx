@@ -7,12 +7,7 @@
 import { X } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { GlassCard } from "@/components/liquid-glass/glass-card";
-import {
-	GlassDialog,
-	GlassDialogContent,
-	GlassDialogDescription,
-	GlassDialogTitle,
-} from "@/components/liquid-glass/glass-dialog";
+import { GlassDialog, GlassDialogContent, GlassDialogDescription, GlassDialogTitle } from "@/components/liquid-glass/glass-dialog";
 import { GlassPopover, GlassPopoverContent, GlassPopoverTrigger } from "@/components/liquid-glass/glass-popover";
 import { GlassToaster, toast as glassToast } from "@/components/liquid-glass/glass-toast";
 
@@ -67,12 +62,7 @@ export function Dialog({
 				className={`ss-dialog ${bare ? "ss-dialog-bare" : ""} ${className}`.trim()}
 				style={{ width: `min(${maxWidth}rem, calc(100% - 2rem))` } as CSSProperties}
 			>
-				<button
-					type="button"
-					className="ss-dialog-close"
-					aria-label={closeLabel}
-					onClick={() => onOpenChange(false)}
-				>
+				<button type="button" className="ss-dialog-close" aria-label={closeLabel} onClick={() => onOpenChange(false)}>
 					<X aria-hidden />
 				</button>
 				{hideTitle ? (
@@ -81,16 +71,8 @@ export function Dialog({
 				) : (
 					<div className={`flex flex-col gap-2 ${center ? "items-center text-center" : ""}`}>
 						{eyebrow}
-						<GlassDialogTitle className={`ss-dialog-title ${center ? "pr-0!" : ""}`}>
-							{title}
-						</GlassDialogTitle>
-						{description && (
-							<GlassDialogDescription
-								className={`ss-dialog-description mt-0! ${center ? "max-w-xl" : ""}`}
-							>
-								{description}
-							</GlassDialogDescription>
-						)}
+						<GlassDialogTitle className={`ss-dialog-title ${center ? "pr-0!" : ""}`}>{title}</GlassDialogTitle>
+						{description && <GlassDialogDescription className={`ss-dialog-description mt-0! ${center ? "max-w-xl" : ""}`}>{description}</GlassDialogDescription>}
 					</div>
 				)}
 				{children}
@@ -122,10 +104,7 @@ export function HelpPopover({
 }) {
 	return (
 		<GlassPopover tempo="quick">
-			<GlassPopoverTrigger
-				className={`ss-help ${tone === "warning" ? "ss-help-warning" : ""}`}
-				aria-label={label}
-			>
+			<GlassPopoverTrigger className={`ss-help ${tone === "warning" ? "ss-help-warning" : ""}`} aria-label={label}>
 				{tone === "warning" ? "!" : "?"}
 			</GlassPopoverTrigger>
 			<GlassPopoverContent className="ss-popover" over="edge" side="bottom" align="start">
@@ -163,11 +142,7 @@ export function Toaster({ labels, title }: { labels: { less: string; clear: stri
 /* -------------------------------------------------------------------- Card */
 
 /** A card of dark glass for notices and panels that float over the page. */
-export function Card({
-	children,
-	className = "",
-	...rest
-}: { children: ReactNode; className?: string } & Omit<React.HTMLAttributes<HTMLDivElement>, "className" | "children">) {
+export function Card({ children, className = "", ...rest }: { children: ReactNode; className?: string } & Omit<React.HTMLAttributes<HTMLDivElement>, "className" | "children">) {
 	return (
 		<GlassCard tint={0.7} blur={12} className={`ss-card ${className}`.trim()} {...rest}>
 			{children}

@@ -98,10 +98,7 @@ export interface Backend {
 }
 
 /** The startup GPU check (src-tauri/src/gpu.rs). */
-export type GpuCheck =
-	| { status: "ok"; devices: string[] }
-	| { status: "noVulkan" }
-	| { status: "failed"; message: string; devices: string[] };
+export type GpuCheck = { status: "ok"; devices: string[] } | { status: "noVulkan" } | { status: "failed"; message: string; devices: string[] };
 
 export type UpdateInfo = { version: string; currentVersion: string; notes: string | null };
 

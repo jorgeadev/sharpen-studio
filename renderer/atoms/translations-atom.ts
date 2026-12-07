@@ -11,30 +11,30 @@ type Locales = "en" | "es";
 type DeepPartial<T> = { [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K] };
 
 const translations: Record<Locales, DeepPartial<Translations>> = {
-  en,
-  es,
+	en,
+	es,
 };
 
 // Create a type for nested key paths
 type NestedKeyOf<Object> = Object extends object
-  ? {
-      [Key in keyof Object]: Key extends string | number ? Key | `${Key}.${NestedKeyOf<Object[Key]>}` : never;
-    }[keyof Object]
-  : never;
+	? {
+			[Key in keyof Object]: Key extends string | number ? Key | `${Key}.${NestedKeyOf<Object[Key]>}` : never;
+		}[keyof Object]
+	: never;
 
 // Utility function to access nested translation keys
 const getNestedTranslation = (obj: DeepPartial<Translations>, key: NestedKeyOf<Translations>): string | undefined => {
-  // Split the key into an array of nested parts
-  const keyParts = key.split(".");
+	// Split the key into an array of nested parts
+	const keyParts = key.split(".");
 
-  // Traverse the object using the key parts
-  const result = keyParts.reduce((currentObj, part) => {
-    // If currentObj is falsy or doesn't have the property, return undefined
-    return currentObj?.[part];
-  }, obj);
+	// Traverse the object using the key parts
+	const result = keyParts.reduce((currentObj, part) => {
+		// If currentObj is falsy or doesn't have the property, return undefined
+		return currentObj?.[part];
+	}, obj);
 
-  // Return the found translation, or undefined so the caller can fall back
-  return typeof result === "string" ? result : undefined;
+	// Return the found translation, or undefined so the caller can fall back
+	return typeof result === "string" ? result : undefined;
 };
 
 // Atom to store the current locale
@@ -42,14 +42,14 @@ export const localeAtom = atomWithStorage<Locales>("language", "en");
 
 // Atom to get the translation function based on the current locale
 export const translationAtom = atom((get) => {
-  const locale = get(localeAtom);
+	const locale = get(localeAtom);
 
-  return (key: NestedKeyOf<Translations>, params: Record<string, string> = {}): string => {
-    // Fall back to English, then to the key, when a locale lacks a string
-    const template =
-      getNestedTranslation(translations[locale], key) ?? getNestedTranslation(translations.en, key) ?? key;
+	return (key: NestedKeyOf<Translations>, params: Record<string, string> = {}): string => {
+		// Fall back to English, then to the key, when a locale lacks a string
+		const template =
+			getNestedTranslation(translations[locale], key) ?? getNestedTranslation(translations.en, key) ?? key;
 
-    // Replace placeholders with parameters, e.g., {name} => John
-    return Object.keys(params).reduce((str, paramKey) => str.replace(`{${paramKey}}`, params[paramKey]), template);
-  };
+		// Replace placeholders with parameters, e.g., {name} => John
+		return Object.keys(params).reduce((str, paramKey) => str.replace(`{${paramKey}}`, params[paramKey]), template);
+	};
 });

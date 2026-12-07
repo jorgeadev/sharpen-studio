@@ -6,52 +6,54 @@ import { api } from "@/lib/api";
 const REPO = "https://github.com/jorgeadev/sharpen-studio";
 
 function Link({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a className="ss-link" href={href} target="_blank" rel="noreferrer">
-      {children}
-    </a>
-  );
+	return (
+		<a className="ss-link" href={href} target="_blank" rel="noreferrer">
+			{children}
+		</a>
+	);
 }
 
 /** Settings → About: version, licence and credits (see NOTICE.md), as one row of its card. */
 export function About() {
-  const t = useAtomValue(translationAtom);
-  const version = useUpscaylVersion();
+	const t = useAtomValue(translationAtom);
+	const version = useUpscaylVersion();
 
-  return (
-    <section aria-label={t("SETTINGS.ABOUT.TITLE")}>
-      <div className="ss-setting-row flex flex-col gap-3 text-xs leading-relaxed">
-        <p>
-          <span className="text-sm font-semibold">{t("TITLE")}</span>{" "}
-          <span className="ss-mono text-base-content/60">
-            {version ? `v${version}` : ""} · {api.kind}
-          </span>
-        </p>
-        <p className="text-base-content/80">{t("SETTINGS.ABOUT.DESCRIPTION")}</p>
-        <p className="flex flex-wrap gap-x-3">
-          <Link href={REPO}>{t("FOOTER.SOURCE_CODE")}</Link>
-          <Link href={`${REPO}/blob/main/LICENSE`}>AGPL-3.0</Link>
-          <Link href={`${REPO}/blob/main/NOTICE.md`}>{t("SETTINGS.ABOUT.NOTICES")}</Link>
-        </p>
+	return (
+		<section aria-label={t("SETTINGS.ABOUT.TITLE")}>
+			<div className="ss-setting-row flex flex-col gap-3 text-xs leading-relaxed">
+				<p>
+					<span className="text-sm font-semibold">{t("TITLE")}</span>{" "}
+					<span className="ss-mono text-base-content/60">
+						{version ? `v${version}` : ""} · {api.kind}
+					</span>
+				</p>
+				<p className="text-base-content/80">{t("SETTINGS.ABOUT.DESCRIPTION")}</p>
+				<p className="flex flex-wrap gap-x-3">
+					<Link href={REPO}>{t("FOOTER.SOURCE_CODE")}</Link>
+					<Link href={`${REPO}/blob/main/LICENSE`}>AGPL-3.0</Link>
+					<Link href={`${REPO}/blob/main/NOTICE.md`}>{t("SETTINGS.ABOUT.NOTICES")}</Link>
+				</p>
 
-        <p className="ss-caption mt-1">{t("SETTINGS.ABOUT.CREDITS")}</p>
-        <ul className="text-base-content/80 flex flex-col gap-2">
-          <li>
-            {t("SETTINGS.ABOUT.BASED_ON")} <Link href="https://github.com/upscayl/upscayl">Upscayl</Link> · Nayam
-            Amarshe, TGS963 {t("SETTINGS.ABOUT.AND_CONTRIBUTORS")} (AGPL-3.0)
-          </li>
-          <li>
-            {t("SETTINGS.ABOUT.ENGINE")} <Link href="https://github.com/upscayl/upscayl-ncnn">upscayl-ncnn</Link>,{" "}
-            {t("SETTINGS.ABOUT.ENGINE_BASED_ON")} <Link href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN</Link>{" "}
-            · Xintao Wang (BSD-3-Clause)
-          </li>
-          <li>
-            {t("SETTINGS.ABOUT.MODELS")} HFA2k · Helaman; Remacri · FoolhardyVEVO; UltraSharp, UltraMix Balanced ·
-            Kim2091; Standard, Lite, Digital Art · Upscayl.{" "}
-            <Link href={`${REPO}/blob/main/MODEL_LICENSES.md`}>{t("SETTINGS.ABOUT.MODEL_LICENSES")}</Link>
-          </li>
-        </ul>
-      </div>
-    </section>
-  );
+				<p className="ss-caption mt-1">{t("SETTINGS.ABOUT.CREDITS")}</p>
+				<ul className="text-base-content/80 flex flex-col gap-2">
+					<li>
+						{t("SETTINGS.ABOUT.BASED_ON")} <Link href="https://github.com/upscayl/upscayl">Upscayl</Link> ·
+						Nayam Amarshe, TGS963 {t("SETTINGS.ABOUT.AND_CONTRIBUTORS")} (AGPL-3.0)
+					</li>
+					<li>
+						{t("SETTINGS.ABOUT.ENGINE")}{" "}
+						<Link href="https://github.com/upscayl/upscayl-ncnn">upscayl-ncnn</Link>,{" "}
+						{t("SETTINGS.ABOUT.ENGINE_BASED_ON")}{" "}
+						<Link href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN</Link> · Xintao Wang
+						(BSD-3-Clause)
+					</li>
+					<li>
+						{t("SETTINGS.ABOUT.MODELS")} HFA2k · Helaman; Remacri · FoolhardyVEVO; UltraSharp, UltraMix
+						Balanced · Kim2091; Standard, Lite, Digital Art · Upscayl.{" "}
+						<Link href={`${REPO}/blob/main/MODEL_LICENSES.md`}>{t("SETTINGS.ABOUT.MODEL_LICENSES")}</Link>
+					</li>
+				</ul>
+			</div>
+		</section>
+	);
 }

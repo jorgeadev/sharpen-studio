@@ -10,17 +10,17 @@ import { Toaster } from "./components/sharpen/glass";
 
 /** The glass toast stack, with its buttons in the app's language. */
 function AppToaster() {
-  const t = useTranslation();
-  return <Toaster title={t("TOASTS.TITLE")} labels={{ less: t("TOASTS.SHOW_LESS"), clear: t("TOASTS.CLEAR") }} />;
+	const t = useTranslation();
+	return <Toaster title={t("TOASTS.TITLE")} labels={{ less: t("TOASTS.SHOW_LESS"), clear: t("TOASTS.CLEAR") }} />;
 }
 
 createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <ErrorBoundary FallbackComponent={ErrorFallback}>
-      <Provider>
-        <App />
-        <AppToaster />
-      </Provider>
-    </ErrorBoundary>
-  </StrictMode>,
+	<StrictMode>
+		<ErrorBoundary FallbackComponent={ErrorFallback}>
+			<Provider>
+				<App />
+				<AppToaster />
+			</Provider>
+		</ErrorBoundary>
+	</StrictMode>,
 );

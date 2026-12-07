@@ -1,470 +1,470 @@
 {
-  "TITLE": "Sharpen Studio",
-  "HEADER": {
-    "GITHUB_BUTTON_TITLE": "Danos una estrella en GitHub 😁",
-    "DESCRIPTION": "Escalador de imágenes con IA"
-  },
-  "FOOTER": {
-    "COPYRIGHT": "Copyright ©",
-    "SOURCE_CODE": "Código fuente",
-    "BASED_ON": "Basado en"
-  },
-  "SETTINGS": {
-    "TITLE": "Ajustes",
-    "CHANGE_LANGUAGE": {
-      "TITLE": "Cambiar idioma"
-    },
-    "IMAGE_COMPRESSION": {
-      "TITLE": "Compresión de imagen",
-      "DESCRIPTION": "La compresión PNG es sin pérdida, por lo que puede que no reduzca el tamaño del archivo significativamente y los valores de compresión más altos podrían afectar el rendimiento. La compresión JPG y WebP es con pérdida."
-    },
-    "CUSTOM_MODELS": {
-      "TITLE": "Añadir modelos personalizados",
-      "BUTTON_FOLDER": "Seleccionar carpeta",
-      "DESCRIPTION": "Puedes añadir tus propios modelos fácilmente. Para más detalles:",
-      "LINK_TITLE": "Repositorio de Modelos Personalizados",
-      "LICENSE_WARNING_TITLE": "Revisa las licencias de los modelos",
-      "LICENSE_WARNING": "Los modelos personalizados tienen sus propias licencias. Muchos solo permiten uso personal. Revisa la licencia de cada modelo antes de usar sus resultados con fines comerciales."
-    },
-    "CUSTOM_INPUT_RESOLUTION": {
-      "TITLE": "Ancho de salida personalizado",
-      "RESTART": "Se aplica después de reiniciar.",
-      "DESCRIPTION": "Usa un ancho personalizado para las imágenes de salida. La altura se ajustará automáticamente. Al habilitar esto, se anulará la configuración de escala."
-    },
-    "GPU_ID_INPUT": {
-      "TITLE": "ID de GPU",
-      "DESCRIPTION": "Qué tarjeta gráfica usar, por su número en la lista de abajo. Déjalo vacío para usar la primera.",
-      "ADDITIONAL_DESCRIPTION": "Habilita el modo de rendimiento en Windows para obtener mejores resultados.",
-      "PLACEHOLDER": "Predeterminada (0)",
-      "DEVICES": "Tarjetas gráficas encontradas"
-    },
-    "IMAGE_FORMAT": {
-      "TITLE": "Guardar imagen como",
-      "PNG": "PNG",
-      "JPG": "JPG",
-      "WEBP": "WEBP"
-    },
-    "COPY_METADATA": {
-      "TITLE": "Copiar metadatos de imagen",
-      "DESCRIPTION": "Mantener los metadatos originales de la imagen (EXIF) en la imagen escalada.",
-      "SUGGEST_JPG_TITLE": "Cambio de formato recomendado",
-      "SUGGEST_JPG_DESCRIPTION": "Para una mejor compatibilidad de metadatos entre diferentes sistemas, recomendamos usar el formato JPG. ¿Desea cambiar?",
-      "CHANGE_TO_JPG": "Cambiar a JPG",
-      "KEEP_CURRENT_FORMAT": "Mantener {format}"
-    },
-    "IMAGE_SCALE": {
-      "TITLE": "Escala de imagen",
-      "DESCRIPTION": "Por encima de 4× (excepto 16× con doble escalado) solo se redimensiona la imagen, sin escalado con IA.",
-      "WARNING": "¡Cualquier cosa por encima de 5X puede causar problemas de rendimiento en algunos dispositivos!",
-      "ADDITIONAL_WARNING": "¡Esto puede causar problemas de rendimiento en algunos dispositivos!"
-    },
-    "LOG_AREA": {
-      "ON_COPY": "Copiado",
-      "BUTTON_TITLE": "Copiar registro",
-      "NO_LOGS": "Aún no hay registros",
-      "TITLE": "Registro"
-    },
-    "OVERWRITE_TOGGLE": {
-      "TITLE": "Sobrescribir escalado anterior",
-      "DESCRIPTION": "Si está activado, Sharpen Studio procesará la imagen de nuevo en lugar de cargarla directamente."
-    },
-    "RESET_SETTINGS": {
-      "BUTTON_TITLE": "Restablecer ajustes",
-      "ALERT": "Ajustes restablecidos. Reinicia Sharpen Studio para terminar.",
-      "DESCRIPTION": "Devuelve todos los ajustes a sus valores por defecto. Tus imágenes no se tocan."
-    },
-    "SAVE_OUTPUT_FOLDER": {
-      "TITLE": "Recordar carpeta de salida",
-      "DESCRIPTION": "Si está habilitado, la carpeta de salida se recordará entre sesiones."
-    },
-    "AUTO_UPDATE": {
-      "TITLE": "Buscar actualizaciones automáticamente",
-      "DESCRIPTION": "Buscar una versión nueva al abrir la aplicación. No se instala nada hasta que lo elijas."
-    },
-    "LANGUAGE": {
-      "TITLE": "Idioma",
-      "DESCRIPTION": "El idioma de toda la aplicación."
-    },
-    "CUSTOM_TILE_SIZE": {
-      "TITLE": "Tamaño de mosaico",
-      "DESCRIPTION": "La imagen se amplía en mosaicos cuadrados de este tamaño. 256 funciona en la mayoría de las tarjetas gráficas. Usa un número menor si se agota la memoria de la GPU, o 0 para que el motor elija (a veces daña parte de las imágenes grandes)."
-    },
-    "TURN_OFF_NOTIFICATIONS": {
-      "TITLE": "Desactivar notificaciones",
-      "DESCRIPTION": "Si está activado, Sharpen Studio no enviará notificaciones del sistema al terminar o fallar."
-    },
-    "SUPPORT": {
-      "TITLE": "¿Tienes problemas?",
-      "DOCS_BUTTON_TITLE": "Reportar un problema",
-      "DIAGNOSTICS_BUTTON_TITLE": "Copiar diagnóstico",
-      "DIAGNOSTICS_COPIED": "Copiado",
-      "DIAGNOSTICS_NOTE": "Copia al portapapeles la versión de la app, tu sistema, los ajustes y el registro reciente para reportar un error. No se envía nada. El registro puede incluir nombres de archivos, así que revísalo antes de compartirlo."
-    },
-    "TTA_MODE": {
-      "TITLE": "Modo TTA",
-      "DESCRIPTION": "Ejecuta el modelo sobre copias volteadas y giradas de la imagen y las promedia. Resultados algo más limpios, pero unas 8 veces más lento."
-    },
-    "SYSTEM_INFO": {
-      "TITLE": "Información del sistema",
-      "ARCH": "Arquitectura",
-      "CPUCOUNT": "Núcleos de CPU",
-      "GPU": "Tarjeta gráfica",
-      "PLATFORM": "Plataforma",
-      "RELEASE": "Sistema",
-      "SHELL": "Entorno de la app"
-    },
-    "ABOUT": {
-      "TITLE": "Acerca de",
-      "DESCRIPTION": "Un ampliador de imágenes con IA que funciona por completo en tu computadora. Tus imágenes nunca salen de ella. Software libre bajo la GNU AGPL-3.0.",
-      "NOTICES": "Avisos",
-      "CREDITS": "Créditos",
-      "BASED_ON": "Basado en",
-      "AND_CONTRIBUTORS": "y colaboradores",
-      "ENGINE": "Motor:",
-      "ENGINE_BASED_ON": "basado en",
-      "MODELS": "Modelos:",
-      "MODEL_LICENSES": "Licencias de los modelos"
-    },
-    "PAGE": {
-      "DESCRIPTION": "Preferencias para cada escalado. Los cambios se guardan al hacerlos."
-    },
-    "SECTIONS": {
-      "GENERAL": {
-        "TITLE": "General",
-        "DESCRIPTION": "Idioma y notificaciones."
-      },
-      "OUTPUT": {
-        "TITLE": "Salida",
-        "DESCRIPTION": "Formato, tamaño y dónde se guardan las imágenes escaladas."
-      },
-      "PERFORMANCE": {
-        "TITLE": "Rendimiento",
-        "DESCRIPTION": "Tarjeta gráfica, tamaño de mosaico y modos de calidad."
-      },
-      "MODELS": {
-        "TITLE": "Modelos",
-        "DESCRIPTION": "Añade tus propios modelos de IA."
-      },
-      "UPDATES": {
-        "TITLE": "Actualizaciones",
-        "DESCRIPTION": "Cómo se mantiene al día Sharpen Studio."
-      },
-      "HELP": {
-        "TITLE": "Ayuda y diagnóstico",
-        "DESCRIPTION": "Informar de un problema, registros y datos del sistema."
-      },
-      "ABOUT": {
-        "TITLE": "Acerca de",
-        "DESCRIPTION": "Versión, licencia y créditos."
-      },
-      "NAV": "Secciones de ajustes"
-    }
-  },
-  "APP": {
-    "TITLE": "Escalar",
-    "BATCH_MODE": {
-      "TITLE": "Modo por lotes",
-      "DESCRIPTION": "Escala todas las imágenes de una carpeta a la vez"
-    },
-    "FILE_SELECTION": {
-      "TITLE": "Paso 1 · Imagen",
-      "BATCH_MODE_TYPE": "Seleccionar carpeta",
-      "SINGLE_MODE_TYPE": "Seleccionar imagen"
-    },
-    "MODEL_SELECTION": {
-      "TITLE": "Paso 2 · Modelo de IA",
-      "DESCRIPTION": "Elige un modelo de IA",
-      "IMPORTED_CUSTOM_MODELS": "Modelos personalizados importados",
-      "BEFORE": "Antes",
-      "AFTER": "Después",
-      "SUBTITLE": "Elige un modelo para verlo en una imagen de ejemplo y arrastra el divisor para comparar.",
-      "USE": "Usar este modelo",
-      "IN_USE": "En uso",
-      "NON_COMMERCIAL": "No comercial",
-      "NON_COMMERCIAL_HINT": "La licencia de este modelo no permite trabajos de pago.",
-      "NO_PREVIEW": "Los modelos personalizados no tienen vista previa.",
-      "DIVIDER": "Divisor de antes y después",
-      "LIST": "Modelos de IA",
-      "MODELS": {
-        "upscayl-standard-4x": {
-          "NAME": "Upscayl Estándar",
-          "DESCRIPTION": "Adecuado para la mayoría de las imágenes.",
-          "TAG": "Versátil"
-        },
-        "upscayl-lite-4x": {
-          "NAME": "Upscayl Lite",
-          "DESCRIPTION": "Adecuado para la mayoría de las imágenes. Escalado de alta velocidad con mínima pérdida de calidad.",
-          "TAG": "El más rápido"
-        },
-        "remacri-4x": {
-          "NAME": "Remacri",
-          "DESCRIPTION": "Para imágenes naturales. Añade nitidez y detalle.",
-          "TAG": "Fotos"
-        },
-        "ultramix-balanced-4x": {
-          "NAME": "Ultramix",
-          "DESCRIPTION": "Para imágenes naturales con un equilibrio de nitidez y detalle.",
-          "TAG": "Fotos"
-        },
-        "ultrasharp-4x": {
-          "NAME": "Ultranítido",
-          "DESCRIPTION": "Para imágenes naturales con un enfoque en la nitidez.",
-          "TAG": "Fotos"
-        },
-        "digital-art-4x": {
-          "NAME": "Arte Digital",
-          "DESCRIPTION": "Para arte digital e ilustraciones.",
-          "TAG": "Ilustración"
-        },
-        "high-fidelity-4x": {
-          "NAME": "Alta Fidelidad",
-          "DESCRIPTION": "Para todo tipo de imágenes con un enfoque en detalles realistas y texturas suaves.",
-          "TAG": "Realista"
-        }
-      }
-    },
-    "DOUBLE_UPSCAYL": {
-      "TITLE": "Doble escalado",
-      "DESCRIPTION": "Ejecuta el modelo dos veces sobre la imagen. Puede tardar mucho más y causar problemas de rendimiento en escalas mayores de 4X."
-    },
-    "OUTPUT_PATH_SELECTION": {
-      "TITLE": "Paso 3 · Carpeta de salida",
-      "MAC_APP_STORE_ALERT": "Selecciona una carpeta de salida.",
-      "NOT_SELECTED": "No seleccionado",
-      "DEFAULT_IMG_PATH": "Se guarda junto a la imagen si no eliges una carpeta.",
-      "DEFAULT_FOLDER_PATH": "Se guarda en la carpeta si no eliges otra.",
-      "BUTTON_TITLE": "Establecer carpeta de salida"
-    },
-    "SCALE_SELECTION": {
-      "TITLE": "Paso 4 · Escalar",
-      "FROM_TITLE": "Escalar de ",
-      "TO_TITLE": " a ",
-      "NO_OUTPUT_FOLDER_ALERT": "Por favor, selecciona primero una carpeta de salida",
-      "START_BUTTON_TITLE": "Escalar",
-      "IN_PROGRESS_BUTTON_TITLE": "Escalando…"
-    },
-    "MORE_OPTIONS_DRAWER": {
-      "RESET_BUTTON_TITLE": "Restablecer imagen",
-      "LENS_VIEW_TITLE": "Lente",
-      "SLIDER_VIEW_TITLE": "Deslizador",
-      "TOTAL_UPSCAYLS": "Escalados",
-      "TOTAL_BATCH_UPSCAYLS": "Lotes",
-      "TOTAL_IMAGE_UPSCAYLS": "Imágenes sueltas",
-      "TOTAL_DOUBLE_UPSCAYLS": "Dobles",
-      "AVERAGE_UPSCAYL_TIME": "Tiempo medio",
-      "LAST_UPSCAYL_DURATION": "Última duración",
-      "LAST_USED_AT": "Último uso",
-      "TITLE": "Más opciones",
-      "VIEW_TITLE": "Vista",
-      "STATS_TITLE": "Estadísticas"
-    },
-    "PROGRESS_BAR": {
-      "BATCH_UPSCAYL_IN_PROGRESS_TITLE": "Escalado por lotes en progreso:",
-      "IN_PROGRESS_TITLE": "Afinando…",
-      "STOP_BUTTON_TITLE": "Detener",
-      "CAPTION": "Escalando",
-      "BATCH_CAPTION": "Escalado por lotes",
-      "PASS": "Doble escalado · pasada {pass} de 2",
-      "BATCH_POSITION": "Imagen {index} de {total}",
-      "BATCH_DONE": "{done} imágenes listas",
-      "ELAPSED": "Tiempo transcurrido",
-      "LOADING_MODEL": "Cargando el modelo de IA…"
-    },
-    "RESET_BUTTON_TITLE": "Restablecer",
-    "RIGHT_PANE_INFO": {
-      "SELECT_FOLDER": "Selecciona una carpeta",
-      "SELECT_IMAGE": "Selecciona una imagen",
-      "SELECT_FOLDER_DESCRIPTION": "Asegúrate de que la carpeta no contenga nada excepto imágenes PNG, JPG, JPEG y WEBP.",
-      "SELECT_IMAGES_DESCRIPTION": "Selecciona o arrastra y suelta una imagen PNG, JPG, JPEG o WEBP.",
-      "PASTE_IMAGE_DESCRIPTION": "Pulsa Ctrl+V para pegar una imagen del portapapeles."
-    },
-    "PROGRESS": {
-      "PROCESSING_TITLE": "Guardando la imagen…",
-      "SCALING_CONVERTING_TITLE": "Redimensionando y convirtiendo…",
-      "WAIT_TITLE": "Iniciando…",
-      "SUCCESS_TITLE": "Escalado completado",
-      "BATCH": {
-        "SELECTED_FOLDER_TITLE": "Carpeta seleccionada:",
-        "DONE_TITLE": "¡Todo listo!",
-        "OPEN_UPSCAYLED_FOLDER_TITLE": "Abrir carpeta de salida"
-      }
-    },
-    "SLIDER": {
-      "ORIGINAL_TITLE": "Original",
-      "UPSCAYLED_TITLE": "Escalado"
-    },
-    "DIALOG_BOX": {
-      "CLOSE": "Cerrar"
-    },
-    "BATCH_QUEUE": {
-      "TITLE": "Cola por lotes",
-      "SUMMARY_READY": "{total} imágenes listas. Haz clic en Escalar para empezar.",
-      "SUMMARY_RUNNING": "Escalando la imagen {current} de {total}",
-      "SUMMARY_FINISHED": "Terminado: {done} de {total} imágenes escaladas",
-      "SUMMARY_STOPPED": "Detenido: {done} de {total} imágenes escaladas",
-      "FAILED_COUNT": "{failed} con error",
-      "STATUS": {
-        "QUEUED": "En cola",
-        "RUNNING": "Escalando",
-        "DONE": "Hecho",
-        "FAILED": "Error",
-        "NOTPROCESSED": "Sin procesar"
-      }
-    },
-    "PRESETS": {
-      "TITLE": "Ajuste guardado",
-      "EMPTY": "Aún no hay ajustes guardados",
-      "CUSTOM": "Ajustes actuales",
-      "SAVE_AS": "Guardar ajustes",
-      "NAME_LABEL": "Nombre del ajuste",
-      "NAME_PLACEHOLDER": "p. ej. Fotos para imprimir",
-      "SAVE": "Guardar",
-      "CANCEL": "Cancelar",
-      "DELETE": "Eliminar",
-      "DELETE_LABEL": "Eliminar el ajuste {name}",
-      "SAVED": "Ajuste «{name}» guardado",
-      "DELETED": "Ajuste «{name}» eliminado",
-      "MISSING_MODEL_TITLE": "Modelo no encontrado",
-      "MISSING_MODEL": "Este ajuste usa {model}, que no está disponible. Se aplicaron los demás ajustes."
-    },
-    "SIDEBAR": {
-      "HIDE": "Ocultar la barra lateral",
-      "SHOW": "Mostrar la barra lateral"
-    },
-    "VIEWER": {
-      "LABEL": "Resultado. Desplaza la rueda para hacer zoom, arrastra para moverte y haz doble clic para alternar entre ajustar y píxeles reales.",
-      "TOOLBAR": "Zoom",
-      "ZOOM_IN": "Acercar",
-      "ZOOM_OUT": "Alejar",
-      "FIT": "Ajustar a la ventana",
-      "ACTUAL_PIXELS": "Píxeles reales",
-      "DIVIDER": "Divisor entre original y escalada",
-      "LOADING": "Cargando el resultado…",
-      "ERROR": "No se pudo mostrar esta imagen aquí. El archivo se guardó; abre su carpeta para verlo."
-    }
-  },
-  "ERRORS": {
-    "GPU_ERROR": {
-      "TITLE": "Error de GPU",
-      "DESCRIPTION": "Se encontró un problema con la GPU. Por favor, lee la documentación para solucionar problemas. ({data})"
-    },
-    "COPY_ERROR": {
-      "TITLE": "Error de copiado",
-      "DESCRIPTION": ""
-    },
-    "READ_WRITE_ERROR": {
-      "TITLE": "Error de lectura/escritura",
-      "DESCRIPTION": "Asegúrate de que la ruta sea correcta y que tengas los permisos adecuados de lectura/escritura \n({data})"
-    },
-    "TILE_SIZE_ERROR": {
-      "TITLE": "Error",
-      "DESCRIPTION": "El tamaño del mosaico es incorrecto. Cambia el tamaño del mosaico en los ajustes o configúralo en 0 ({data})"
-    },
-    "EXCEPTION_ERROR": {
-      "TITLE": "Error inesperado",
-      "DESCRIPTION": "Sharpen Studio encontró un error. Es posible que el motor de escalado no haya ejecutado el comando. Revisa los registros y abre un issue en el repositorio de GitHub de Sharpen Studio si necesitas ayuda."
-    },
-    "GENERIC_ERROR": {
-      "TITLE": "Error"
-    },
-    "NO_OUTPUT_FOLDER_ERROR": {
-      "TITLE": "Elige una carpeta de salida",
-      "DESCRIPTION": "Por favor, selecciona primero una carpeta de salida"
-    },
-    "INVALID_IMAGE_ERROR": {
-      "TITLE": "Imagen inválida",
-      "DESCRIPTION": "Por favor, selecciona/pega una imagen con una extensión válida como PNG, JPG, JPEG, JFIF o WEBP.",
-      "ADDITIONAL_DESCRIPTION": "Por favor, arrastra y suelta una imagen",
-      "CLIPBOARD_DESCRIPTION": "No hay ninguna imagen en el portapapeles para pegar."
-    },
-    "NO_IMAGE_ERROR": {
-      "TITLE": "No se ha seleccionado imagen",
-      "DESCRIPTION": "Por favor, selecciona una imagen para escalar"
-    },
-    "METADATA_ERROR": {
-      "TITLE": "Error al copiar metadatos",
-      "DESCRIPTION": "No se pudieron copiar los metadatos de la imagen original a la imagen generada. ({data})"
-    },
-    "OPEN_DOCS_TITLE": "Abrir documentación",
-    "OPEN_DOCS_BUTTON_TITLE": "Solucionar problemas"
-  },
-  "WARNING": {
-    "GENERIC_WARNING": {
-      "TITLE": "Advertencia"
-    },
-    "METADATA_FORMAT": {
-      "TITLE": "Advertencia de metadatos",
-      "DESCRIPTION": "En algunos sistemas, los metadatos pueden no ser visibles en formatos distintos a JPG. Usa herramientas específicas para ver los metadatos si es necesario."
-    }
-  },
-  "ONBOARDING_DIALOG": {
-    "NEXT_BUTTON_TITLE": "Siguiente",
-    "BACK_BUTTON_TITLE": "Atrás",
-    "SKIP_BUTTON_TITLE": "Omitir",
-    "GET_STARTED_BUTTON_TITLE": "Empezar",
-    "WELCOME": {
-      "TITLE": "Bienvenido a Sharpen Studio",
-      "DESCRIPTION": "Haz que las imágenes pequeñas o borrosas sean más grandes y nítidas con IA. Cuatro notas rápidas antes de empezar."
-    },
-    "OFFLINE": {
-      "TITLE": "Todo se queda en tu computadora",
-      "DESCRIPTION": "Sharpen Studio funciona sin conexión. Nunca necesita internet para ampliar imágenes.",
-      "NO_ACCOUNT": "Sin cuenta y sin inicio de sesión.",
-      "NO_UPLOAD": "Tus imágenes nunca se suben. No se recopila nada sobre ellas.",
-      "GPU": "La ampliación usa tu tarjeta gráfica. Funciona mejor con una tarjeta compatible con Vulkan y un controlador actualizado.",
-      "UPDATES": "La app solo se conecta a internet para buscar una versión nueva."
-    },
-    "FILES": {
-      "TITLE": "Dónde se guardan tus imágenes",
-      "DESCRIPTION": "Tus originales nunca se modifican. Cada resultado es un archivo nuevo.",
-      "EXAMPLE": "Ejemplo",
-      "FOLDER": "Imágenes\\Vacaciones\\",
-      "NEW": "nuevo",
-      "SAME_FOLDER": "Por defecto, el resultado se guarda junto al original, con la escala y el modelo en su nombre.",
-      "BATCH": "En modo por lotes, los resultados van a una carpeta nueva dentro de la carpeta de salida.",
-      "CHANGE": "Para guardarlos en otro lugar, usa Establecer carpeta de salida en el paso 3 de la pestaña Escalar."
-    },
-    "MODELS": {
-      "TITLE": "Elegir un modelo",
-      "DESCRIPTION": "Cada modelo sirve para un tipo de imagen. Si no estás seguro, empieza con Upscayl Standard.",
-      "STANDARD": "La mayoría de las imágenes. Una buena primera opción.",
-      "LITE": "Más rápido, con un poco menos de detalle.",
-      "HIGH_FIDELITY": "Fotos, con detalle realista y texturas suaves.",
-      "DIGITAL_ART": "Dibujos, ilustraciones y anime.",
-      "NON_COMMERCIAL": "Los modelos marcados como No Comercial no se pueden usar para trabajos pagados.",
-      "COMPARE": "Puedes comparar cada modelo con ejemplos de antes y después al elegirlo en el paso 2."
-    }
-  },
-  "GPU_CHECK": {
-    "CAPTION": "Comprobación gráfica",
-    "NO_VULKAN_TITLE": "Tu controlador gráfico necesita una actualización",
-    "NO_VULKAN": "Sharpen Studio escala las imágenes en tu tarjeta gráfica mediante Vulkan, y Vulkan no está instalado en esta computadora. Viene con el controlador gráfico: instala el más reciente del fabricante de tu tarjeta y vuelve a comprobar.",
-    "FAILED_TITLE": "Tu tarjeta gráfica no pudo hacer un escalado de prueba",
-    "FAILED": "Sharpen Studio probó un escalado muy pequeño en tu tarjeta gráfica y no funcionó. Actualizar el controlador gráfico lo resuelve en la mayoría de los casos. Si sigue fallando, copia el diagnóstico y reporta el problema.",
-    "DRIVERS": "Controladores más recientes:",
-    "CHECK_AGAIN": "Comprobar de nuevo",
-    "CHECKING": "Comprobando…",
-    "DISMISS": "Cerrar"
-  },
-  "UPDATES": {
-    "CAPTION": "Actualización",
-    "AVAILABLE_TITLE": "Sharpen Studio {version} está disponible",
-    "AVAILABLE": "La aplicación se cierra un momento mientras se instala la actualización y luego se vuelve a abrir. Tu configuración se conserva.",
-    "RESTART": "Reiniciar y actualizar",
-    "LATER": "Más tarde",
-    "TRY_AGAIN": "Intentar de nuevo",
-    "INSTALLING": "Descargando y verificando la actualización…",
-    "CHECK_NOW": "Buscar actualizaciones",
-    "CHECKING": "Buscando…",
-    "UP_TO_DATE": "Tienes la versión más reciente.",
-    "ERRORS": {
-      "OFFLINE": "No se pudo conectar con el servidor de actualizaciones. Revisa tu conexión a internet e inténtalo de nuevo.",
-      "FAILED": "No se pudo buscar actualizaciones. Inténtalo más tarde."
-    }
-  },
-  "TOASTS": {
-    "TITLE": "Notificaciones",
-    "SHOW_LESS": "Mostrar menos",
-    "CLEAR": "Borrar"
-  }
+	"TITLE": "Sharpen Studio",
+	"HEADER": {
+		"GITHUB_BUTTON_TITLE": "Danos una estrella en GitHub 😁",
+		"DESCRIPTION": "Escalador de imágenes con IA"
+	},
+	"FOOTER": {
+		"COPYRIGHT": "Copyright ©",
+		"SOURCE_CODE": "Código fuente",
+		"BASED_ON": "Basado en"
+	},
+	"SETTINGS": {
+		"TITLE": "Ajustes",
+		"CHANGE_LANGUAGE": {
+			"TITLE": "Cambiar idioma"
+		},
+		"IMAGE_COMPRESSION": {
+			"TITLE": "Compresión de imagen",
+			"DESCRIPTION": "La compresión PNG es sin pérdida, por lo que puede que no reduzca el tamaño del archivo significativamente y los valores de compresión más altos podrían afectar el rendimiento. La compresión JPG y WebP es con pérdida."
+		},
+		"CUSTOM_MODELS": {
+			"TITLE": "Añadir modelos personalizados",
+			"BUTTON_FOLDER": "Seleccionar carpeta",
+			"DESCRIPTION": "Puedes añadir tus propios modelos fácilmente. Para más detalles:",
+			"LINK_TITLE": "Repositorio de Modelos Personalizados",
+			"LICENSE_WARNING_TITLE": "Revisa las licencias de los modelos",
+			"LICENSE_WARNING": "Los modelos personalizados tienen sus propias licencias. Muchos solo permiten uso personal. Revisa la licencia de cada modelo antes de usar sus resultados con fines comerciales."
+		},
+		"CUSTOM_INPUT_RESOLUTION": {
+			"TITLE": "Ancho de salida personalizado",
+			"RESTART": "Se aplica después de reiniciar.",
+			"DESCRIPTION": "Usa un ancho personalizado para las imágenes de salida. La altura se ajustará automáticamente. Al habilitar esto, se anulará la configuración de escala."
+		},
+		"GPU_ID_INPUT": {
+			"TITLE": "ID de GPU",
+			"DESCRIPTION": "Qué tarjeta gráfica usar, por su número en la lista de abajo. Déjalo vacío para usar la primera.",
+			"ADDITIONAL_DESCRIPTION": "Habilita el modo de rendimiento en Windows para obtener mejores resultados.",
+			"PLACEHOLDER": "Predeterminada (0)",
+			"DEVICES": "Tarjetas gráficas encontradas"
+		},
+		"IMAGE_FORMAT": {
+			"TITLE": "Guardar imagen como",
+			"PNG": "PNG",
+			"JPG": "JPG",
+			"WEBP": "WEBP"
+		},
+		"COPY_METADATA": {
+			"TITLE": "Copiar metadatos de imagen",
+			"DESCRIPTION": "Mantener los metadatos originales de la imagen (EXIF) en la imagen escalada.",
+			"SUGGEST_JPG_TITLE": "Cambio de formato recomendado",
+			"SUGGEST_JPG_DESCRIPTION": "Para una mejor compatibilidad de metadatos entre diferentes sistemas, recomendamos usar el formato JPG. ¿Desea cambiar?",
+			"CHANGE_TO_JPG": "Cambiar a JPG",
+			"KEEP_CURRENT_FORMAT": "Mantener {format}"
+		},
+		"IMAGE_SCALE": {
+			"TITLE": "Escala de imagen",
+			"DESCRIPTION": "Por encima de 4× (excepto 16× con doble escalado) solo se redimensiona la imagen, sin escalado con IA.",
+			"WARNING": "¡Cualquier cosa por encima de 5X puede causar problemas de rendimiento en algunos dispositivos!",
+			"ADDITIONAL_WARNING": "¡Esto puede causar problemas de rendimiento en algunos dispositivos!"
+		},
+		"LOG_AREA": {
+			"ON_COPY": "Copiado",
+			"BUTTON_TITLE": "Copiar registro",
+			"NO_LOGS": "Aún no hay registros",
+			"TITLE": "Registro"
+		},
+		"OVERWRITE_TOGGLE": {
+			"TITLE": "Sobrescribir escalado anterior",
+			"DESCRIPTION": "Si está activado, Sharpen Studio procesará la imagen de nuevo en lugar de cargarla directamente."
+		},
+		"RESET_SETTINGS": {
+			"BUTTON_TITLE": "Restablecer ajustes",
+			"ALERT": "Ajustes restablecidos. Reinicia Sharpen Studio para terminar.",
+			"DESCRIPTION": "Devuelve todos los ajustes a sus valores por defecto. Tus imágenes no se tocan."
+		},
+		"SAVE_OUTPUT_FOLDER": {
+			"TITLE": "Recordar carpeta de salida",
+			"DESCRIPTION": "Si está habilitado, la carpeta de salida se recordará entre sesiones."
+		},
+		"AUTO_UPDATE": {
+			"TITLE": "Buscar actualizaciones automáticamente",
+			"DESCRIPTION": "Buscar una versión nueva al abrir la aplicación. No se instala nada hasta que lo elijas."
+		},
+		"LANGUAGE": {
+			"TITLE": "Idioma",
+			"DESCRIPTION": "El idioma de toda la aplicación."
+		},
+		"CUSTOM_TILE_SIZE": {
+			"TITLE": "Tamaño de mosaico",
+			"DESCRIPTION": "La imagen se amplía en mosaicos cuadrados de este tamaño. 256 funciona en la mayoría de las tarjetas gráficas. Usa un número menor si se agota la memoria de la GPU, o 0 para que el motor elija (a veces daña parte de las imágenes grandes)."
+		},
+		"TURN_OFF_NOTIFICATIONS": {
+			"TITLE": "Desactivar notificaciones",
+			"DESCRIPTION": "Si está activado, Sharpen Studio no enviará notificaciones del sistema al terminar o fallar."
+		},
+		"SUPPORT": {
+			"TITLE": "¿Tienes problemas?",
+			"DOCS_BUTTON_TITLE": "Reportar un problema",
+			"DIAGNOSTICS_BUTTON_TITLE": "Copiar diagnóstico",
+			"DIAGNOSTICS_COPIED": "Copiado",
+			"DIAGNOSTICS_NOTE": "Copia al portapapeles la versión de la app, tu sistema, los ajustes y el registro reciente para reportar un error. No se envía nada. El registro puede incluir nombres de archivos, así que revísalo antes de compartirlo."
+		},
+		"TTA_MODE": {
+			"TITLE": "Modo TTA",
+			"DESCRIPTION": "Ejecuta el modelo sobre copias volteadas y giradas de la imagen y las promedia. Resultados algo más limpios, pero unas 8 veces más lento."
+		},
+		"SYSTEM_INFO": {
+			"TITLE": "Información del sistema",
+			"ARCH": "Arquitectura",
+			"CPUCOUNT": "Núcleos de CPU",
+			"GPU": "Tarjeta gráfica",
+			"PLATFORM": "Plataforma",
+			"RELEASE": "Sistema",
+			"SHELL": "Entorno de la app"
+		},
+		"ABOUT": {
+			"TITLE": "Acerca de",
+			"DESCRIPTION": "Un ampliador de imágenes con IA que funciona por completo en tu computadora. Tus imágenes nunca salen de ella. Software libre bajo la GNU AGPL-3.0.",
+			"NOTICES": "Avisos",
+			"CREDITS": "Créditos",
+			"BASED_ON": "Basado en",
+			"AND_CONTRIBUTORS": "y colaboradores",
+			"ENGINE": "Motor:",
+			"ENGINE_BASED_ON": "basado en",
+			"MODELS": "Modelos:",
+			"MODEL_LICENSES": "Licencias de los modelos"
+		},
+		"PAGE": {
+			"DESCRIPTION": "Preferencias para cada escalado. Los cambios se guardan al hacerlos."
+		},
+		"SECTIONS": {
+			"GENERAL": {
+				"TITLE": "General",
+				"DESCRIPTION": "Idioma y notificaciones."
+			},
+			"OUTPUT": {
+				"TITLE": "Salida",
+				"DESCRIPTION": "Formato, tamaño y dónde se guardan las imágenes escaladas."
+			},
+			"PERFORMANCE": {
+				"TITLE": "Rendimiento",
+				"DESCRIPTION": "Tarjeta gráfica, tamaño de mosaico y modos de calidad."
+			},
+			"MODELS": {
+				"TITLE": "Modelos",
+				"DESCRIPTION": "Añade tus propios modelos de IA."
+			},
+			"UPDATES": {
+				"TITLE": "Actualizaciones",
+				"DESCRIPTION": "Cómo se mantiene al día Sharpen Studio."
+			},
+			"HELP": {
+				"TITLE": "Ayuda y diagnóstico",
+				"DESCRIPTION": "Informar de un problema, registros y datos del sistema."
+			},
+			"ABOUT": {
+				"TITLE": "Acerca de",
+				"DESCRIPTION": "Versión, licencia y créditos."
+			},
+			"NAV": "Secciones de ajustes"
+		}
+	},
+	"APP": {
+		"TITLE": "Escalar",
+		"BATCH_MODE": {
+			"TITLE": "Modo por lotes",
+			"DESCRIPTION": "Escala todas las imágenes de una carpeta a la vez"
+		},
+		"FILE_SELECTION": {
+			"TITLE": "Paso 1 · Imagen",
+			"BATCH_MODE_TYPE": "Seleccionar carpeta",
+			"SINGLE_MODE_TYPE": "Seleccionar imagen"
+		},
+		"MODEL_SELECTION": {
+			"TITLE": "Paso 2 · Modelo de IA",
+			"DESCRIPTION": "Elige un modelo de IA",
+			"IMPORTED_CUSTOM_MODELS": "Modelos personalizados importados",
+			"BEFORE": "Antes",
+			"AFTER": "Después",
+			"SUBTITLE": "Elige un modelo para verlo en una imagen de ejemplo y arrastra el divisor para comparar.",
+			"USE": "Usar este modelo",
+			"IN_USE": "En uso",
+			"NON_COMMERCIAL": "No comercial",
+			"NON_COMMERCIAL_HINT": "La licencia de este modelo no permite trabajos de pago.",
+			"NO_PREVIEW": "Los modelos personalizados no tienen vista previa.",
+			"DIVIDER": "Divisor de antes y después",
+			"LIST": "Modelos de IA",
+			"MODELS": {
+				"upscayl-standard-4x": {
+					"NAME": "Upscayl Estándar",
+					"DESCRIPTION": "Adecuado para la mayoría de las imágenes.",
+					"TAG": "Versátil"
+				},
+				"upscayl-lite-4x": {
+					"NAME": "Upscayl Lite",
+					"DESCRIPTION": "Adecuado para la mayoría de las imágenes. Escalado de alta velocidad con mínima pérdida de calidad.",
+					"TAG": "El más rápido"
+				},
+				"remacri-4x": {
+					"NAME": "Remacri",
+					"DESCRIPTION": "Para imágenes naturales. Añade nitidez y detalle.",
+					"TAG": "Fotos"
+				},
+				"ultramix-balanced-4x": {
+					"NAME": "Ultramix",
+					"DESCRIPTION": "Para imágenes naturales con un equilibrio de nitidez y detalle.",
+					"TAG": "Fotos"
+				},
+				"ultrasharp-4x": {
+					"NAME": "Ultranítido",
+					"DESCRIPTION": "Para imágenes naturales con un enfoque en la nitidez.",
+					"TAG": "Fotos"
+				},
+				"digital-art-4x": {
+					"NAME": "Arte Digital",
+					"DESCRIPTION": "Para arte digital e ilustraciones.",
+					"TAG": "Ilustración"
+				},
+				"high-fidelity-4x": {
+					"NAME": "Alta Fidelidad",
+					"DESCRIPTION": "Para todo tipo de imágenes con un enfoque en detalles realistas y texturas suaves.",
+					"TAG": "Realista"
+				}
+			}
+		},
+		"DOUBLE_UPSCAYL": {
+			"TITLE": "Doble escalado",
+			"DESCRIPTION": "Ejecuta el modelo dos veces sobre la imagen. Puede tardar mucho más y causar problemas de rendimiento en escalas mayores de 4X."
+		},
+		"OUTPUT_PATH_SELECTION": {
+			"TITLE": "Paso 3 · Carpeta de salida",
+			"MAC_APP_STORE_ALERT": "Selecciona una carpeta de salida.",
+			"NOT_SELECTED": "No seleccionado",
+			"DEFAULT_IMG_PATH": "Se guarda junto a la imagen si no eliges una carpeta.",
+			"DEFAULT_FOLDER_PATH": "Se guarda en la carpeta si no eliges otra.",
+			"BUTTON_TITLE": "Establecer carpeta de salida"
+		},
+		"SCALE_SELECTION": {
+			"TITLE": "Paso 4 · Escalar",
+			"FROM_TITLE": "Escalar de ",
+			"TO_TITLE": " a ",
+			"NO_OUTPUT_FOLDER_ALERT": "Por favor, selecciona primero una carpeta de salida",
+			"START_BUTTON_TITLE": "Escalar",
+			"IN_PROGRESS_BUTTON_TITLE": "Escalando…"
+		},
+		"MORE_OPTIONS_DRAWER": {
+			"RESET_BUTTON_TITLE": "Restablecer imagen",
+			"LENS_VIEW_TITLE": "Lente",
+			"SLIDER_VIEW_TITLE": "Deslizador",
+			"TOTAL_UPSCAYLS": "Escalados",
+			"TOTAL_BATCH_UPSCAYLS": "Lotes",
+			"TOTAL_IMAGE_UPSCAYLS": "Imágenes sueltas",
+			"TOTAL_DOUBLE_UPSCAYLS": "Dobles",
+			"AVERAGE_UPSCAYL_TIME": "Tiempo medio",
+			"LAST_UPSCAYL_DURATION": "Última duración",
+			"LAST_USED_AT": "Último uso",
+			"TITLE": "Más opciones",
+			"VIEW_TITLE": "Vista",
+			"STATS_TITLE": "Estadísticas"
+		},
+		"PROGRESS_BAR": {
+			"BATCH_UPSCAYL_IN_PROGRESS_TITLE": "Escalado por lotes en progreso:",
+			"IN_PROGRESS_TITLE": "Afinando…",
+			"STOP_BUTTON_TITLE": "Detener",
+			"CAPTION": "Escalando",
+			"BATCH_CAPTION": "Escalado por lotes",
+			"PASS": "Doble escalado · pasada {pass} de 2",
+			"BATCH_POSITION": "Imagen {index} de {total}",
+			"BATCH_DONE": "{done} imágenes listas",
+			"ELAPSED": "Tiempo transcurrido",
+			"LOADING_MODEL": "Cargando el modelo de IA…"
+		},
+		"RESET_BUTTON_TITLE": "Restablecer",
+		"RIGHT_PANE_INFO": {
+			"SELECT_FOLDER": "Selecciona una carpeta",
+			"SELECT_IMAGE": "Selecciona una imagen",
+			"SELECT_FOLDER_DESCRIPTION": "Asegúrate de que la carpeta no contenga nada excepto imágenes PNG, JPG, JPEG y WEBP.",
+			"SELECT_IMAGES_DESCRIPTION": "Selecciona o arrastra y suelta una imagen PNG, JPG, JPEG o WEBP.",
+			"PASTE_IMAGE_DESCRIPTION": "Pulsa Ctrl+V para pegar una imagen del portapapeles."
+		},
+		"PROGRESS": {
+			"PROCESSING_TITLE": "Guardando la imagen…",
+			"SCALING_CONVERTING_TITLE": "Redimensionando y convirtiendo…",
+			"WAIT_TITLE": "Iniciando…",
+			"SUCCESS_TITLE": "Escalado completado",
+			"BATCH": {
+				"SELECTED_FOLDER_TITLE": "Carpeta seleccionada:",
+				"DONE_TITLE": "¡Todo listo!",
+				"OPEN_UPSCAYLED_FOLDER_TITLE": "Abrir carpeta de salida"
+			}
+		},
+		"SLIDER": {
+			"ORIGINAL_TITLE": "Original",
+			"UPSCAYLED_TITLE": "Escalado"
+		},
+		"DIALOG_BOX": {
+			"CLOSE": "Cerrar"
+		},
+		"BATCH_QUEUE": {
+			"TITLE": "Cola por lotes",
+			"SUMMARY_READY": "{total} imágenes listas. Haz clic en Escalar para empezar.",
+			"SUMMARY_RUNNING": "Escalando la imagen {current} de {total}",
+			"SUMMARY_FINISHED": "Terminado: {done} de {total} imágenes escaladas",
+			"SUMMARY_STOPPED": "Detenido: {done} de {total} imágenes escaladas",
+			"FAILED_COUNT": "{failed} con error",
+			"STATUS": {
+				"QUEUED": "En cola",
+				"RUNNING": "Escalando",
+				"DONE": "Hecho",
+				"FAILED": "Error",
+				"NOTPROCESSED": "Sin procesar"
+			}
+		},
+		"PRESETS": {
+			"TITLE": "Ajuste guardado",
+			"EMPTY": "Aún no hay ajustes guardados",
+			"CUSTOM": "Ajustes actuales",
+			"SAVE_AS": "Guardar ajustes",
+			"NAME_LABEL": "Nombre del ajuste",
+			"NAME_PLACEHOLDER": "p. ej. Fotos para imprimir",
+			"SAVE": "Guardar",
+			"CANCEL": "Cancelar",
+			"DELETE": "Eliminar",
+			"DELETE_LABEL": "Eliminar el ajuste {name}",
+			"SAVED": "Ajuste «{name}» guardado",
+			"DELETED": "Ajuste «{name}» eliminado",
+			"MISSING_MODEL_TITLE": "Modelo no encontrado",
+			"MISSING_MODEL": "Este ajuste usa {model}, que no está disponible. Se aplicaron los demás ajustes."
+		},
+		"SIDEBAR": {
+			"HIDE": "Ocultar la barra lateral",
+			"SHOW": "Mostrar la barra lateral"
+		},
+		"VIEWER": {
+			"LABEL": "Resultado. Desplaza la rueda para hacer zoom, arrastra para moverte y haz doble clic para alternar entre ajustar y píxeles reales.",
+			"TOOLBAR": "Zoom",
+			"ZOOM_IN": "Acercar",
+			"ZOOM_OUT": "Alejar",
+			"FIT": "Ajustar a la ventana",
+			"ACTUAL_PIXELS": "Píxeles reales",
+			"DIVIDER": "Divisor entre original y escalada",
+			"LOADING": "Cargando el resultado…",
+			"ERROR": "No se pudo mostrar esta imagen aquí. El archivo se guardó; abre su carpeta para verlo."
+		}
+	},
+	"ERRORS": {
+		"GPU_ERROR": {
+			"TITLE": "Error de GPU",
+			"DESCRIPTION": "Se encontró un problema con la GPU. Por favor, lee la documentación para solucionar problemas. ({data})"
+		},
+		"COPY_ERROR": {
+			"TITLE": "Error de copiado",
+			"DESCRIPTION": ""
+		},
+		"READ_WRITE_ERROR": {
+			"TITLE": "Error de lectura/escritura",
+			"DESCRIPTION": "Asegúrate de que la ruta sea correcta y que tengas los permisos adecuados de lectura/escritura \n({data})"
+		},
+		"TILE_SIZE_ERROR": {
+			"TITLE": "Error",
+			"DESCRIPTION": "El tamaño del mosaico es incorrecto. Cambia el tamaño del mosaico en los ajustes o configúralo en 0 ({data})"
+		},
+		"EXCEPTION_ERROR": {
+			"TITLE": "Error inesperado",
+			"DESCRIPTION": "Sharpen Studio encontró un error. Es posible que el motor de escalado no haya ejecutado el comando. Revisa los registros y abre un issue en el repositorio de GitHub de Sharpen Studio si necesitas ayuda."
+		},
+		"GENERIC_ERROR": {
+			"TITLE": "Error"
+		},
+		"NO_OUTPUT_FOLDER_ERROR": {
+			"TITLE": "Elige una carpeta de salida",
+			"DESCRIPTION": "Por favor, selecciona primero una carpeta de salida"
+		},
+		"INVALID_IMAGE_ERROR": {
+			"TITLE": "Imagen inválida",
+			"DESCRIPTION": "Por favor, selecciona/pega una imagen con una extensión válida como PNG, JPG, JPEG, JFIF o WEBP.",
+			"ADDITIONAL_DESCRIPTION": "Por favor, arrastra y suelta una imagen",
+			"CLIPBOARD_DESCRIPTION": "No hay ninguna imagen en el portapapeles para pegar."
+		},
+		"NO_IMAGE_ERROR": {
+			"TITLE": "No se ha seleccionado imagen",
+			"DESCRIPTION": "Por favor, selecciona una imagen para escalar"
+		},
+		"METADATA_ERROR": {
+			"TITLE": "Error al copiar metadatos",
+			"DESCRIPTION": "No se pudieron copiar los metadatos de la imagen original a la imagen generada. ({data})"
+		},
+		"OPEN_DOCS_TITLE": "Abrir documentación",
+		"OPEN_DOCS_BUTTON_TITLE": "Solucionar problemas"
+	},
+	"WARNING": {
+		"GENERIC_WARNING": {
+			"TITLE": "Advertencia"
+		},
+		"METADATA_FORMAT": {
+			"TITLE": "Advertencia de metadatos",
+			"DESCRIPTION": "En algunos sistemas, los metadatos pueden no ser visibles en formatos distintos a JPG. Usa herramientas específicas para ver los metadatos si es necesario."
+		}
+	},
+	"ONBOARDING_DIALOG": {
+		"NEXT_BUTTON_TITLE": "Siguiente",
+		"BACK_BUTTON_TITLE": "Atrás",
+		"SKIP_BUTTON_TITLE": "Omitir",
+		"GET_STARTED_BUTTON_TITLE": "Empezar",
+		"WELCOME": {
+			"TITLE": "Bienvenido a Sharpen Studio",
+			"DESCRIPTION": "Haz que las imágenes pequeñas o borrosas sean más grandes y nítidas con IA. Cuatro notas rápidas antes de empezar."
+		},
+		"OFFLINE": {
+			"TITLE": "Todo se queda en tu computadora",
+			"DESCRIPTION": "Sharpen Studio funciona sin conexión. Nunca necesita internet para ampliar imágenes.",
+			"NO_ACCOUNT": "Sin cuenta y sin inicio de sesión.",
+			"NO_UPLOAD": "Tus imágenes nunca se suben. No se recopila nada sobre ellas.",
+			"GPU": "La ampliación usa tu tarjeta gráfica. Funciona mejor con una tarjeta compatible con Vulkan y un controlador actualizado.",
+			"UPDATES": "La app solo se conecta a internet para buscar una versión nueva."
+		},
+		"FILES": {
+			"TITLE": "Dónde se guardan tus imágenes",
+			"DESCRIPTION": "Tus originales nunca se modifican. Cada resultado es un archivo nuevo.",
+			"EXAMPLE": "Ejemplo",
+			"FOLDER": "Imágenes\\Vacaciones\\",
+			"NEW": "nuevo",
+			"SAME_FOLDER": "Por defecto, el resultado se guarda junto al original, con la escala y el modelo en su nombre.",
+			"BATCH": "En modo por lotes, los resultados van a una carpeta nueva dentro de la carpeta de salida.",
+			"CHANGE": "Para guardarlos en otro lugar, usa Establecer carpeta de salida en el paso 3 de la pestaña Escalar."
+		},
+		"MODELS": {
+			"TITLE": "Elegir un modelo",
+			"DESCRIPTION": "Cada modelo sirve para un tipo de imagen. Si no estás seguro, empieza con Upscayl Standard.",
+			"STANDARD": "La mayoría de las imágenes. Una buena primera opción.",
+			"LITE": "Más rápido, con un poco menos de detalle.",
+			"HIGH_FIDELITY": "Fotos, con detalle realista y texturas suaves.",
+			"DIGITAL_ART": "Dibujos, ilustraciones y anime.",
+			"NON_COMMERCIAL": "Los modelos marcados como No Comercial no se pueden usar para trabajos pagados.",
+			"COMPARE": "Puedes comparar cada modelo con ejemplos de antes y después al elegirlo en el paso 2."
+		}
+	},
+	"GPU_CHECK": {
+		"CAPTION": "Comprobación gráfica",
+		"NO_VULKAN_TITLE": "Tu controlador gráfico necesita una actualización",
+		"NO_VULKAN": "Sharpen Studio escala las imágenes en tu tarjeta gráfica mediante Vulkan, y Vulkan no está instalado en esta computadora. Viene con el controlador gráfico: instala el más reciente del fabricante de tu tarjeta y vuelve a comprobar.",
+		"FAILED_TITLE": "Tu tarjeta gráfica no pudo hacer un escalado de prueba",
+		"FAILED": "Sharpen Studio probó un escalado muy pequeño en tu tarjeta gráfica y no funcionó. Actualizar el controlador gráfico lo resuelve en la mayoría de los casos. Si sigue fallando, copia el diagnóstico y reporta el problema.",
+		"DRIVERS": "Controladores más recientes:",
+		"CHECK_AGAIN": "Comprobar de nuevo",
+		"CHECKING": "Comprobando…",
+		"DISMISS": "Cerrar"
+	},
+	"UPDATES": {
+		"CAPTION": "Actualización",
+		"AVAILABLE_TITLE": "Sharpen Studio {version} está disponible",
+		"AVAILABLE": "La aplicación se cierra un momento mientras se instala la actualización y luego se vuelve a abrir. Tu configuración se conserva.",
+		"RESTART": "Reiniciar y actualizar",
+		"LATER": "Más tarde",
+		"TRY_AGAIN": "Intentar de nuevo",
+		"INSTALLING": "Descargando y verificando la actualización…",
+		"CHECK_NOW": "Buscar actualizaciones",
+		"CHECKING": "Buscando…",
+		"UP_TO_DATE": "Tienes la versión más reciente.",
+		"ERRORS": {
+			"OFFLINE": "No se pudo conectar con el servidor de actualizaciones. Revisa tu conexión a internet e inténtalo de nuevo.",
+			"FAILED": "No se pudo buscar actualizaciones. Inténtalo más tarde."
+		}
+	},
+	"TOASTS": {
+		"TITLE": "Notificaciones",
+		"SHOW_LESS": "Mostrar menos",
+		"CLEAR": "Borrar"
+	}
 }

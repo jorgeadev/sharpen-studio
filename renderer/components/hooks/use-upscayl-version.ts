@@ -2,13 +2,13 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 
 const useUpscaylVersion = () => {
-  const [version, setVersion] = useState<string | null>(null);
+	const [version, setVersion] = useState<string | null>(null);
 
-  useEffect(() => {
-    api.getAppVersion().then(setVersion);
-  }, []);
+	useEffect(() => {
+		api.getAppVersion().then(setVersion);
+	}, []);
 
-  return version;
+	return version;
 };
 
 export default useUpscaylVersion;

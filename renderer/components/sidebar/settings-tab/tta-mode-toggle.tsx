@@ -5,16 +5,18 @@ import { Toggle } from "@/components/sharpen/controls";
 import { SettingRow } from "./setting-row";
 
 const TTAModeToggle = () => {
-  const [ttaMode, setTTAMode] = useAtom(ttaModeAtom);
-  const t = useAtomValue(translationAtom);
+	const [ttaMode, setTTAMode] = useAtom(ttaModeAtom);
+	const t = useAtomValue(translationAtom);
 
-  return (
-    <SettingRow
-      title={t("SETTINGS.TTA_MODE.TITLE")}
-      description={t("SETTINGS.TTA_MODE.DESCRIPTION")}
-      control={<Toggle label={t("SETTINGS.TTA_MODE.TITLE")} checked={ttaMode} onChange={() => setTTAMode(!ttaMode)} />}
-    />
-  );
+	return (
+		<SettingRow
+			title={t("SETTINGS.TTA_MODE.TITLE")}
+			description={t("SETTINGS.TTA_MODE.DESCRIPTION")}
+			control={
+				<Toggle label={t("SETTINGS.TTA_MODE.TITLE")} checked={ttaMode} onChange={() => setTTAMode(!ttaMode)} />
+			}
+		/>
+	);
 };
 
 export default TTAModeToggle;

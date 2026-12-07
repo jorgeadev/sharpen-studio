@@ -2,28 +2,28 @@ name: Feature request
 description: Suggest an improvement for Sharpen Studio
 labels: [enhancement]
 body:
-  - type: checkboxes
-    attributes:
-      label: Checklist
-      options:
-        - label: I have searched the [existing issues](https://github.com/jorgeadev/sharpen-studio/issues?q=) for this idea.
+    - type: checkboxes
+      attributes:
+          label: Checklist
+          options:
+              - label: I have searched the [existing issues](https://github.com/jorgeadev/sharpen-studio/issues?q=) for this idea.
+                required: true
+
+    - type: textarea
+      attributes:
+          label: Problem
+          description: What are you trying to do, and what gets in the way today?
+      validations:
           required: true
 
-  - type: textarea
-    attributes:
-      label: Problem
-      description: What are you trying to do, and what gets in the way today?
-    validations:
-      required: true
+    - type: textarea
+      attributes:
+          label: Proposed solution
+          description: How would you like Sharpen Studio to handle it?
+      validations:
+          required: true
 
-  - type: textarea
-    attributes:
-      label: Proposed solution
-      description: How would you like Sharpen Studio to handle it?
-    validations:
-      required: true
-
-  - type: textarea
-    attributes:
-      label: Alternatives or workarounds
-      description: Anything you do today instead.
+    - type: textarea
+      attributes:
+          label: Alternatives or workarounds
+          description: Anything you do today instead.

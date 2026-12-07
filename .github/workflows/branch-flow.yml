@@ -6,29 +6,29 @@ name: Branch flow
 # The "Source branch" check is required by the main ruleset.
 
 on:
-  pull_request:
-    branches: [main]
+    pull_request:
+        branches: [main]
 
 permissions: {}
 
 jobs:
-  source-branch:
-    name: Source branch
-    runs-on: ubuntu-latest
-    steps:
-      - name: Allow only develop or hotfix/* into main
-        env:
-          HEAD_REF: ${{ github.head_ref }}
-          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
-          BASE_REPO: ${{ github.repository }}
-        run: |
-          if [[ "$HEAD_REPO" != "$BASE_REPO" ]]; then
-            echo "::error::Pull requests into main must come from this repository's develop branch."
-            exit 1
-          fi
-          if [[ "$HEAD_REF" == "develop" || "$HEAD_REF" == hotfix/* ]]; then
-            echo "OK: $HEAD_REF -> main"
-          else
-            echo "::error::'$HEAD_REF' cannot merge into main. Merge it into develop first, then open develop -> main."
-            exit 1
-          fi
+    source-branch:
+        name: Source branch
+        runs-on: ubuntu-latest
+        steps:
+            - name: Allow only develop or hotfix/* into main
+              env:
+                  HEAD_REF: ${{ github.head_ref }}
+                  HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+                  BASE_REPO: ${{ github.repository }}
+              run: |
+                  if [[ "$HEAD_REPO" != "$BASE_REPO" ]]; then
+                    echo "::error::Pull requests into main must come from this repository's develop branch."
+                    exit 1
+                  fi
+                  if [[ "$HEAD_REF" == "develop" || "$HEAD_REF" == hotfix/* ]]; then
+                    echo "OK: $HEAD_REF -> main"
+                  else
+                    echo "::error::'$HEAD_REF' cannot merge into main. Merge it into develop first, then open develop -> main."
+                    exit 1
+                  fi

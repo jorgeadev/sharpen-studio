@@ -5,9 +5,9 @@ import type { Backend } from "./types";
 export type * from "./types";
 
 function pickBackend(): Backend {
-  if (typeof window === "undefined") return createMockBackend();
-  if ("__TAURI_INTERNALS__" in window) return createTauriBackend();
-  return createMockBackend();
+	if (typeof window === "undefined") return createMockBackend();
+	if ("__TAURI_INTERNALS__" in window) return createTauriBackend();
+	return createMockBackend();
 }
 
 /** The one backend the UI talks to, chosen once at startup. */
